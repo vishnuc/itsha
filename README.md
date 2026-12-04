@@ -253,6 +253,9 @@ Everything stays locally in your browser's storage. Clearing site data deletes i
 **Why aren't sync, AI, or sharing included?**
 Cloud accounts, cross-device sync, AI, friends/sharing, Vault, and mobile apps are part of the hosted service at [itsha.com](https://itsha.com). External embeds (such as YouTube) still contact their own providers when you add them.
 
+**Can I connect Claude, ChatGPT or other AI apps (MCP)?**
+Not to the self-hosted edition: its data lives only in your browser, so there is no server for an AI app to reach. MCP works with a **free Itsha Cloud account** — [Get Itsha Cloud → itsha.com](https://itsha.com), then connect Itsha from Claude, ChatGPT or any MCP client.
+
 **Are iOS, Android, or desktop apps in this repository?**
 No. This repository is for web self-hosting only.
 
