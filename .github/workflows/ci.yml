@@ -10,14 +10,11 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
         with:
           node-version: '22'
+      - name: Secret scan
+        run: |
+          if grep -rIEn --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=dist '(sk-[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|[-]{5}BEGIN .*PRIVATE KEY)' .; then
+            echo "Possible secret found"; exit 1
+          fi
       - run: npm install --ignore-scripts
       - run: npm run typecheck
       - run: npm run build
-      - name: Secret scan
-        run: |
-          command -v rg
-          set +e
-          rg --hidden --glob '!node_modules/**' --glob '!.git/**' '(sk-[A-Za-z0-9_-]{20,}|AIza[A-Za-z0-9_-]{20,}|ghp_[A-Za-z0-9]{20,}|[-]{5}BEGIN .*PRIVATE KEY)' .
-          oss_scan_status=$?
-          set -e
-          if [ "$oss_scan_status" -ne 1 ]; then exit 1; fi

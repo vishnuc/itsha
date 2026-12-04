@@ -2406,8 +2406,6 @@ export function Workspace({ userLabel, controls, notice, tools, local_e3c260f121
         return false;
     }, [existingWidget]);
     const beginDrag = useCallback((e: ReactPointerEvent<HTMLElement>, payload: Drag) => {
-        if (!payload.tid && !payload.movePanel && isItshaKey(payload.widget))
-            return;
         if (!payload.tid && !payload.movePanel && blockWidget(payload.widget))
             return;
         if (!payload.tid && !payload.movePanel && !payload.moveUid && spaceAccess().access !== "owner")
@@ -3010,10 +3008,6 @@ export function Workspace({ userLabel, controls, notice, tools, local_e3c260f121
         return () => window.removeEventListener("keydown", onKey);
     }, [drag, endDrag]);
     const addByClick = useCallback((wkey: string, into?: string, deckDrop = false, ownTab = false, named = false) => {
-        if (isItshaKey(wkey)) {
-            local_191911aaaab0(undefined);
-            return false;
-        }
         if (didDragRef.current && !deckDrop)
             return false;
         if (!existingWidget(wkey) && blockWidget(wkey))
