@@ -144,11 +144,5 @@ export function arrangeWindows(windows: FloatWin[], width: number, height: numbe
     });
 }
 export function arrangeAddedWindows(windows: FloatWin[], width: number, height: number): FloatWin[] {
-    if (windows.length > 2)
-        return arrangeWindows(windows, width, height);
-    if (!Number.isFinite(width) || !Number.isFinite(height) || width <= 0 || height <= 0)
-        return windows;
-    const margin = 8, gap = readTileGap();
-    const w = Math.max(1, (width - margin * 2 - gap) / 2), h = Math.max(1, height - margin * 2);
-    return windows.map((win, i) => clampFloat({ ...win, x: margin + i * (w + gap), y: margin, w, h }, width, height));
+    return arrangeWindows(windows, width, height);
 }

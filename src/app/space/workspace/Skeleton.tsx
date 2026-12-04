@@ -1,4 +1,4 @@
-import { isPanel, singlePanel, type LayoutNode } from "./tree.ts";
+import { isPanel, type LayoutNode } from "./tree.ts";
 import "./skeleton.css";
 function Cells({ node }: {
     node: LayoutNode;
@@ -25,7 +25,7 @@ export function Skeleton({ layout, tiled }: {
         <i className="sk-btn"/>
       </div>
       
-      <div className="sk-area" data-single-tile={tiled && singlePanel(layout) ? "" : undefined}>{layout && tiled ? <Cells node={layout}/> : null}</div>
+      <div className="sk-area">{layout && tiled ? <Cells node={layout}/> : null}</div>
       
       <div className="sk-mt"/>
     </div>);

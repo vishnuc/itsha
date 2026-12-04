@@ -136,11 +136,11 @@ export function Picker(props: Props) {
                 </button>)}
             </div>
           </div>
-          {tab === "browse" && !q && groups.length > 1 && (<ScrollRow className="tw-picker-groups" aria-label="App categories">
-              <button type="button" className={`tw-picker-group-pill${group === "all" ? " on" : ""}`} aria-pressed={group === "all"} onClick={() => setGroup("all")}>
+          {tab === "browse" && !q && groups.length > 1 && (<ScrollRow className="tw-picker-category-row" contentClassName="tw-picker-categories" selectedKey={group} waitForInitialLayout role="group" aria-label="App categories">
+              <button type="button" aria-pressed={group === "all"} {...keepKeyboard} onClick={() => setGroup("all")}>
                 All
               </button>
-              {groups.map((g) => (<button key={g.id} type="button" className={`tw-picker-group-pill${group === g.id ? " on" : ""}`} aria-pressed={group === g.id} onClick={() => setGroup(g.id)}>
+              {groups.map((g) => (<button key={g.id} type="button" aria-pressed={group === g.id} {...keepKeyboard} onClick={() => setGroup(g.id)}>
                   <WIcon d={g.icon}/>
                   <span>{g.name}</span>
                 </button>))}

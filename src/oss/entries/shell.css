@@ -28,8 +28,17 @@ html, body, #root {
   height: 100%;
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-geist-sans);
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
   text-rendering: optimizeLegibility;
+}
+
+ 
+.tw {
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+:where(button, input, select, textarea) {
+  font: inherit;
 }
 
 button, a {
@@ -60,12 +69,14 @@ html:root[data-space-navbar-position]:is([data-space-app], [data-space-boot]) *:
 .workspace-menu-list > a.workspace-menu-link {
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-shrink: 0;
+  gap: 12px;
   width: 100%;
+  min-height: 64px;
   box-sizing: border-box;
-  padding: 10px 12px;
+  padding: 12px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: transparent;
   color: var(--ws-text);
   font: inherit;
@@ -76,6 +87,11 @@ html:root[data-space-navbar-position]:is([data-space-app], [data-space-boot]) *:
 
 :where(:root:not([data-ws-touch])) .workspace-menu-list > a.workspace-menu-link:hover {
   background: var(--ws-hover);
+}
+
+ 
+.tw .tw-picker-tabs .tw-pbody > .tw-picker-category-row {
+  margin: 8px 12px 0;
 }
 
 .tw-cloud-promo {

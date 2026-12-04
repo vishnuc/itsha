@@ -189,7 +189,7 @@ import { useSwipeNav, type SwipeHost } from "./swipe-nav.ts";
 import { bindDrawerStyle } from "./style-state.ts";
 import { navbarProjectedStyle, navbarRestingArea, setNavbarProjectionBase, disposeNavbarProjection, type NavbarProjectedRect } from "./navbar-motion.ts";
 import { setNavbarExtent, finishNavbarMotion, disposeNavbarExtent, navbarFlightPending, navbarGeometryChanged, boardSettling, boardObserverPriority, afterBoardMotion } from "./board-motion.ts";
-import { arrangeAddedWindows, arrangeTiles, arrangeWindows, layoutPanels } from "./auto-arrange.ts";
+import { arrangeTiles, arrangeWindows, layoutPanels } from "./auto-arrange.ts";
 import { additionIssue, additionPanel, capacityIssue } from "./workspace-capacity.ts";
 import { trackEvent } from "../../../local/adapters/unit_68f9db7fe6dff8bc.ts";
 import { appKind, trackAppOpen } from "../../../local/adapters/unit_844f916d967a9e08.ts";
@@ -1244,7 +1244,7 @@ export function Workspace({ userLabel, controls, notice, tools, local_e3c260f121
             return;
         const seeded = seedFloats(layoutRef.current, new Map(), el.clientWidth, el.clientHeight);
         seedOnlyRef.current = true;
-        if (!setFloats((mobileRef.current ? arrangeWindows : arrangeAddedWindows)(seeded, el.clientWidth, el.clientHeight)))
+        if (!setFloats(arrangeWindows(seeded, el.clientWidth, el.clientHeight)))
             seedOnlyRef.current = false;
     }, [setFloats]);
     const setArrangementPolicy = useCallback((automatic: boolean) => {
@@ -2638,12 +2638,6 @@ export function Workspace({ userLabel, controls, notice, tools, local_e3c260f121
         }
         if (effMaxUidRef.current)
             return only(null);
-        const sole = !mobileRef.current && singlePanel(layoutNow);
-        if (sole && x >= ar.left + ar.width / 2) {
-            const z: Zone = { targetUid: sole.uid, side: "right", rect: ar };
-            const next = applyDrop(layoutNow, d, z);
-            return only({ ...z, noop: !next || shape(next.layout) === shape(layoutNow) });
-        }
         const M = ROOT_EDGE;
         if (x - ar.left < M)
             return atRoot("left");
@@ -3047,7 +3041,7 @@ export function Workspace({ userLabel, controls, notice, tools, local_e3c260f121
             const fresh = { ...panel([mkTab(wkey)]), ...cascade(now.length, size?.width ?? 0, size?.height ?? 0) };
             const windows = [...now, fresh];
             const next = size && autoArrangeRef.current
-                ? (mobile ? arrangeWindows : arrangeAddedWindows)(windows, size.width, size.height) : windows;
+                ? arrangeWindows(windows, size.width, size.height) : windows;
             return trackAdded(placeFloats(next));
         }
         const current = layoutRef.current;
@@ -4442,14 +4436,14 @@ export function Workspace({ userLabel, controls, notice, tools, local_e3c260f121
       
       {soundSrc && <audio ref={soundElRef} preload="auto" aria-hidden="true"/>}
       <div className="workspace-tabbed-content" inert={shellMobile && mobileMenu}>
-      <div className="tw-area" ref={areaRef} data-single-tile={mode === "tiled" && !mobile && !effMaxUid && singlePanel(layout) ? "" : undefined}>
+      <div className="tw-area" ref={areaRef}>
         {boardPanels}
 
         {!isPublicView() && mobile && (!shellMobile || !mobileMenu) && activeMobileGroup && <MobileLayoutDividers key={activeMobileGroup.id} live layout={activeMobileGroup.layout} width={mobileArea.w} height={mobileArea.h} onPreview={previewMobileSize} onCommit={next => mobileLayout.onChange(mobileLayout.groups.map(group => group.id === activeMobileGroup.id
                 ? { ...group, layout: next } : group))}/>}
 
         
-        {drag && zone && preview && (!zone.noop || preview.strip) && <Ghost preview={preview} singleTile={!mobile && !effMaxUid && !!singlePanel(preview.layout)}/>}
+        {drag && zone && preview && (!zone.noop || preview.strip) && <Ghost preview={preview}/>}
         
         {drag && zoneMap && <ZoneMap map={zoneMap}/>}
         

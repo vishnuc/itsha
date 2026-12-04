@@ -15,7 +15,6 @@
 .sk-cell { display: flex; flex-basis: 0; min-width: 0; min-height: 0; }
 .sk-panel { flex: 1; min-width: 0; min-height: 0; border-radius: 7px;
   background: currentColor; opacity: .05; animation: sk-pulse 1.4s ease-in-out infinite; }
-:root:not([data-space-phone]) .sk-area[data-single-tile] > * { flex: 0 0 calc((100% - var(--ws-tile-gap, 8px)) / 2); }
  
 @keyframes sk-pulse { 0%, 100% { opacity: .05 } 50% { opacity: .09 } }
 @media (prefers-reduced-motion: reduce) { .sk i, .sk-panel { animation: none } }

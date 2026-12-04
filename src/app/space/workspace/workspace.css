@@ -1208,8 +1208,6 @@
 .tw-area { position: relative; flex: 1; min-height: 0; padding: var(--ws-gap); display: flex;
   overflow: clip; background-color: var(--ws-board); }
 .tw-area > .tw-panel, .tw-area > .tw-split { flex: 1; min-width: 0; min-height: 0; }
- 
-.tw-area[data-single-tile] > :is(.tw-panel, .tw-split) { flex: 0 0 calc((100% - var(--ws-gap)) / 2); }
 .tw-area > .tw-empty { flex: 1; }
  
 [data-space-focus-handoff] { position:fixed; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; pointer-events:none; }
@@ -2148,7 +2146,6 @@ body.tw-dragging .tw-tab, body.tw-dragging .tw-tab-add { pointer-events: none; }
 .tw-ghost { position: absolute; inset: var(--ws-gap); z-index: 20; pointer-events: none; display: flex;
   background: var(--ws-ghost-veil); border-radius: 10px; animation: tw-fade .1s ease-out; }
 .tw-ghost > * { flex: 1; min-width: 0; min-height: 0; }
-.tw-ghost[data-single-tile] > * { flex: 0 0 calc((100% - var(--ws-gap)) / 2); }
  
 .ghs { display: flex; width: 100%; height: 100%; min-width: 0; min-height: 0; gap: var(--ws-gap); }
 .ghs.row { flex-direction: row; }
