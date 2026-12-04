@@ -1,0 +1,6 @@
+.iv-overview { display:flex; flex-wrap:wrap; justify-content:space-between; gap:18px; padding:2px 2px 20px; margin-bottom:18px; border-bottom:1px solid var(--ws-hair); }
+.iv-overview>div { min-width:0; flex:1 1 130px; }
+.iv-overview span { display:block; color:var(--ws-muted); font-size:.6875rem; line-height:1.5; margin-bottom:5px; }
+.iv-overview strong { display:block; color:var(--ws-text); font-size:1.125rem; font-weight:550; line-height:1.3; overflow-wrap:anywhere; font-variant-numeric:tabular-nums; }
+.iv-overview>div:last-child { text-align:right; }
+@container maker (max-width:320px) { .iv-overview>div:last-child { text-align:left; } }

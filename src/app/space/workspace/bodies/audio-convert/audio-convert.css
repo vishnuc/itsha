@@ -1,0 +1,8 @@
+ 
+.ac { container-type:inline-size; font:calc(.8125rem * var(--ws-font-scale,1)) var(--ot-sans); background:var(--ws-card); color:var(--ws-text); }
+.ac .ac-file { display:none; }
+ 
+.ac-options { border:1px solid var(--ws-hair); border-radius:12px; padding:4px; margin:12px 0; }
+.ac-hint { margin:6px 8px 10px; color:var(--ws-muted); font-size:.86em; line-height:1.5; }
+.ac-choice+.ac-choice { border-top:1px solid var(--ws-hair); }
+.ac-choice>.ot-rows { margin:0 4px 6px 14px; padding-left:6px; border-left:1px solid var(--ws-hair); }

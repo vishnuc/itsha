@@ -1,0 +1,39 @@
+ 
+.ws-ptabs { position: relative; display: flex; flex: none; width: 100%; min-width: 0; height: 44px; margin: 0; padding: 0;
+  border-bottom: 1px solid var(--ws-hair); box-sizing: border-box; container: ws-ptabs / inline-size; }
+.ws-ptabs > button { --ws-twin-weight: calc(var(--ws-weight) + 200); position: relative; display: flex; align-items: stretch; justify-content: center;
+  flex: 1 1 0; min-width: 0; height: 100%; margin: 0; padding: 0 6px; border: 0; border-radius: 0; background: transparent; box-shadow: none;
+  color: var(--ws-muted); font: inherit; font-size: calc(.8125rem * var(--ws-font-scale, 1)); font-weight: calc(var(--ws-weight) + 100);
+  line-height: 1.2; letter-spacing: normal; white-space: nowrap; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.ws-ptabs > button[aria-selected="true"] { color: var(--ws-accent-ink); font-weight: calc(var(--ws-weight) + 200); }
+.ws-ptabs .ws-ptab-label { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 0; max-width: 100%; }
+.ws-ptabs .ws-ptab-label > svg { flex: none; width: 16px; height: 16px; }
+.ws-ptabs .ws-ptab-label > .ws-twin { flex: 0 1 auto; min-width: 0; text-align: left; }
+.ws-ptabs::after { content: ""; position: absolute; left: 0; bottom: -1px; width: var(--tab-ind-w, 0px); height: 2px; border-radius: 2px 2px 0 0;
+  background: var(--ws-accent-ink); transform: translateX(var(--tab-ind-x, 0px)); pointer-events: none; }
+.ws-ptabs > button:active { opacity: .72; }
+@media (any-hover: hover) {
+  :where(:root:not([data-ws-touch])) .ws-ptabs > button:not([aria-selected="true"]):hover { color: var(--ws-text); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ws-ptabs[data-tab-ind]::after { transition: transform 220ms cubic-bezier(.22, 1, .36, 1), width 220ms cubic-bezier(.22, 1, .36, 1); }
+}
+ 
+.ws-ptabs .ws-ptab-label > .ws-ptab-short { display: none; }
+@container ws-ptabs (max-width: 480px) {
+  .ws-ptabs .ws-ptab-label > .ws-ptab-long { display: none; }
+  .ws-ptabs .ws-ptab-label > .ws-ptab-short { display: inline-flex; }
+}
+ 
+@container ws-ptabs (max-width: 400px) {
+  .ws-ptabs > button { padding-inline: 4px; font-size: calc(.78125rem * var(--ws-font-scale, 1)); }
+  .ws-ptabs .ws-ptab-label { gap: 5px; }
+}
+@container ws-ptabs (max-width: 330px) {
+  .ws-ptabs > button { padding-inline: 2px; font-size: calc(.75rem * var(--ws-font-scale, 1)); }
+  .ws-ptabs .ws-ptab-label { gap: 4px; }
+  .ws-ptabs .ws-ptab-label > svg { width: 14px; height: 14px; }
+}
+@container ws-ptabs (max-width: 250px) {
+  .ws-ptabs .ws-ptab-label > svg { display: none; }
+}

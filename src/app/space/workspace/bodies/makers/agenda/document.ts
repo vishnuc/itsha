@@ -1,0 +1,11 @@
+import { escapeHtml, writtenDate, writtenTime, type MakerDocument } from "../kit-render.ts";
+const goalLabel = (goal: string) => goal.charAt(0).toUpperCase() + goal.slice(1);
+import { agendaTimes, type AgendaDoc } from "./model.ts";
+export function agendaText(doc: AgendaDoc) {
+    const { starts, total } = agendaTimes(doc);
+    return [doc.title, [writtenDate(doc.date), writtenTime(doc.start), doc.place].filter(Boolean).join(" · "), doc.attendees && `Attendees: ${doc.attendees}`, `Total: ${total} min${doc.planned ? ` / planned: ${doc.planned} min` : ""}`, ...doc.items.map((item, i) => `${starts[i]} — ${item.topic || "Untitled"} (${item.minutes} min, ${goalLabel(item.goal)}${item.owner ? `, ${item.owner}` : ""})${item.done ? " [done]" : ""}${item.notes ? `\n${item.notes}` : ""}`)].filter(Boolean).join("\n\n");
+}
+export function agendaDocument(doc: AgendaDoc): MakerDocument {
+    const { starts, total } = agendaTimes(doc), e = escapeHtml, lines = (s: string) => e(s).replace(/\n/g, "<br>");
+    return { title: doc.title, page: { size: doc.page, margin: 18 }, html: `<h1>${e(doc.title)}</h1><p>${[writtenDate(doc.date), writtenTime(doc.start), doc.place].filter(Boolean).map(e).join(" · ")}</p>${doc.attendees.trim() ? `<p>Attendees: ${lines(doc.attendees)}</p>` : ""}<p>Total: ${total} min${doc.planned ? ` / planned: ${doc.planned} min` : ""}</p><table><thead><tr><th>Start</th><th>Topic</th><th>Owner</th><th>Goal</th><th>Min</th></tr></thead><tbody>${doc.items.map((item, i) => `<tr><td>${e(starts[i])}</td><td><strong>${e(item.topic || "Untitled")}</strong>${item.done ? " ✓" : ""}${item.notes ? `<p>${lines(item.notes)}</p>` : ""}</td><td>${e(item.owner)}</td><td>${e(goalLabel(item.goal))}</td><td>${item.minutes}</td></tr>`).join("")}</tbody></table>`, css: "body{font:11pt/1.5 Arial,sans-serif}h1{font-size:24pt;line-height:1.2;margin:0 0 12pt;overflow-wrap:anywhere}table{table-layout:fixed}th:first-child{width:15%}th:nth-child(2){width:42%}th:nth-child(3){width:20%}th:nth-child(4){width:15%}th:last-child{width:8%}p,td{overflow-wrap:anywhere}th,td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid #ddd}th{font-size:10px;text-transform:uppercase}td p{margin:4px 0;white-space:normal}" };
+}

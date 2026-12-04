@@ -1,0 +1,27 @@
+ 
+.dch-editor { min-height:100%; }
+.dch-editor[data-dropping] { background:var(--ws-hover); }
+.dch-actions { display:flex; flex-wrap:wrap; gap:8px; padding:8px 12px; }
+.dch-actions .stu-btn { flex:1 1 auto; }
+.dch-scroll { overflow:auto; max-height:560px; overscroll-behavior:contain; }
+.dch-scroll table { border-collapse:collapse; font-size:inherit; width:100%; }
+.dch-grid { table-layout:fixed; width:max-content !important; min-width:100%; }
+.dch-grid th,.dch-grid td { border:1px solid var(--ws-hair); padding:0; width:144px; }
+.dch-grid th:first-child { width:64px; }
+.dch-grid thead { position:sticky; top:0; background:color-mix(in srgb, var(--ws-text) 3.5%, var(--ws-card)); z-index:1; }
+.dch-grid th>div { display:flex; align-items:center; }
+.dch-grid td:focus-within, .dch-grid th:focus-within { background:color-mix(in srgb, var(--ws-primary) 7%, transparent); }
+.dch-grid input { width:100%; min-width:0; box-sizing:border-box; min-height:var(--mk-target); border:0; padding:0 12px; background:none; color:var(--ws-text); font:inherit; font-variant-numeric:tabular-nums; }
+.dch-grid button { min-width:var(--mk-target); min-height:var(--mk-target); border:0; background:none; color:var(--ws-muted); display:flex; align-items:center; justify-content:center; gap:4px; cursor:pointer; padding:4px; }
+.dch-grid button svg { width:15px; height:15px; }
+.dch-grid tbody th button { width:100%; font:inherit; font-size:11px; }
+.dch-caption { padding:8px 12px; text-align:left; color:var(--ws-muted); caption-side:bottom; }
+.dch-art { background:white; border:1px solid var(--ws-hair); border-radius:14px; box-shadow:var(--stu-lift); overflow:hidden; }
+.dch-art>svg { display:block; width:100%; height:auto; }
+.dch-fallback { margin-top:16px; color:var(--ws-text); }
+.dch-fallback summary { min-height:var(--mk-target); display:flex; align-items:center; cursor:pointer; }
+.dch-fallback th,.dch-fallback td { padding:10px; text-align:left; border-bottom:1px solid var(--ws-hair); overflow-wrap:anywhere; min-width:100px; }
+.dch-fallback caption { padding:8px; color:var(--ws-muted); text-align:left; }
+.mk[data-coarse] .dch-grid input { font-size:16px; }
+@container maker (min-width:780px) { .dch-art { min-width:0; } }
+@container maker (max-width:420px) { .dch-grid th,.dch-grid td { width:128px; } }

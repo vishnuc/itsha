@@ -1,0 +1,10 @@
+ 
+.wrs-list { display:flex; flex-direction:column; gap:12px; padding:10px; min-width:0; }
+.wrs-head { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:4px 8px; padding:5px 8px 5px 12px; }
+.wrs-head > span { color:var(--ws-muted); font-size:.8em; font-weight:600; }
+.wrs-actions { display:flex; align-items:center; margin-left:auto; }
+.wrs-fields { min-width:0; }
+.wrs-fields > .mk-field + .mk-field, .wrs-fields > .mk-choice { border-top:1px solid var(--ws-hair); }
+.wrs-add { display:flex; padding:2px 0; }
+.wrs-list > .stu-note { margin:2px; }
+.wrs-add .stu-btn { max-width:100%; white-space:normal; }

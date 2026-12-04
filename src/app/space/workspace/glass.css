@@ -1,0 +1,1728 @@
+ 
+
+ 
+.tw.tw-glass.tw-unified-nav .local_7eb078bb5d8f {
+  background: var(--ws-fill);
+}
+ 
+.tw.tw-glass.tw-unified-nav .local_7eb078bb5d8f::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  backdrop-filter: var(--ws-drawer-frost, var(--ws-sheet-frost));
+}
+.tw.tw-glass.tw-unified-nav .local_358203e6318d {
+  padding: 2px; box-sizing: border-box;
+  mask-image: linear-gradient(#000 0 0), linear-gradient(#000 0 0);
+  mask-clip: content-box, border-box;
+  mask-composite: exclude;
+}
+
+ 
+.tw.tw-glass.tw-unified-nav :is(.mp-pill, .uiw, .fpill),
+.tw.tw-glass.tw-unified-nav > :is(.mp-pop, .fw-pop:not(.fw-toast)) {
+  background: var(--ws-fill);
+  isolation: isolate;
+}
+ 
+.tw.tw-glass.tw-unified-nav :is(.mp-pill, .uiw, .fpill)::before,
+.tw.tw-glass.tw-unified-nav > :is(.mp-pop, .fw-pop:not(.fw-toast))::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  backdrop-filter: var(--ws-sheet-frost);
+}
+ 
+.tw.tw-glass.tw-unified-nav > :is(.mp-pop, .fw-pop:not(.fw-toast))::before { backdrop-filter: var(--ws-drawer-frost, var(--ws-sheet-frost)); }
+
+ 
+.tw.tw-glass.tw-unified-nav .tw-picker { background: var(--ws-fill); isolation: isolate; }
+ 
+.tw.tw-glass.tw-unified-nav .tw-picker::after {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; backdrop-filter: var(--ws-drawer-frost, var(--ws-sheet-frost));
+}
+ 
+
+ 
+.tw.tw-glass.tw-unified-nav .ms:is(.assets-panel, .mobile-workspace-menu, .workspace-sharing-panel),
+.tw.tw-glass.tw-unified-nav .workspace-drawer-frame[data-drawer-kind] > .ms:where(:not(.panel-appearance)) {
+  background-color: var(--ws-fill);
+  backdrop-filter: none;
+}
+.tw.tw-glass.tw-unified-nav .ms.tool-options-panel {
+  background-color: var(--ws-fill);
+  backdrop-filter: none;
+}
+ 
+.tw.tw-glass.tw-unified-nav :is(.ms:is(.assets-panel, .mobile-workspace-menu, .workspace-sharing-panel, .tool-options-panel),
+  .workspace-drawer-frame[data-drawer-kind] > .ms:where(:not(.panel-appearance)))::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; backdrop-filter: var(--ws-drawer-frost, var(--ws-sheet-frost));
+}
+.tw.tw-glass.tw-unified-nav .ms :is(.workspace-menu-list, .assets-browser, .ms-inner) { background-color: transparent; }
+.tw.tw-glass.tw-unified-nav .ms .ms-head { background-color: transparent; }
+ 
+.tw.tw-glass.tw-unified-nav :is(.workspace-menu-head, .workspace-menu-account),
+.tw.tw-glass.tw-unified-nav :is(.ms.menu-appearance, .panel-appearance) .ms-head { background: transparent; }
+ 
+.tw.tw-unified-nav .ms.panel-appearance[data-glass-step]:not([data-glass-step="0"]) {
+  background: var(--ws-fill);
+  backdrop-filter: none;
+}
+.tw.tw-unified-nav .ms.panel-appearance[data-glass-step]:not([data-glass-step="0"])::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  backdrop-filter: var(--ws-overlay-frost);
+}
+.tw.tw-unified-nav .ms.panel-appearance[data-glass-step]:not([data-glass-step="0"]) > :is(.ms-head, .ms-inner) { background: transparent; }
+ 
+.tw.tw-glass.tw-unified-nav .workspace-spaces-popover.tw-menu.sl-menu {
+  background-color: var(--ws-fill);
+  backdrop-filter: none;
+}
+.tw.tw-glass.tw-unified-nav .workspace-spaces-popover.tw-menu.sl-menu::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none; backdrop-filter: var(--ws-drawer-frost, var(--ws-sheet-frost));
+}
+ 
+ 
+.tw.tw-glass.tw-unified-nav .workspace-drawer-frame {
+  inset: var(--drawer-top) var(--drawer-right) var(--drawer-bottom) var(--drawer-left);
+  clip-path: none; overflow: clip;
+}
+.tw.tw-glass.tw-unified-nav .workspace-drawer-frame > * { --drawer-top: 0px; --drawer-right: 0px; --drawer-bottom: 0px; --drawer-left: 0px; }
+
+ 
+.tw.tw-glass.tw-unified-nav .tw-panel:where(:not(.ws-appearance:not(.tw-glass))),
+.tw.tw-unified-nav .tw-panel.tw-glass {
+  position: relative; isolation: isolate; backdrop-filter: none;
+}
+.tw.tw-glass.tw-unified-nav .tw-panel:where(:not(.ws-appearance:not(.tw-glass)))::before,
+.tw.tw-unified-nav .tw-panel.tw-glass::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+  backdrop-filter: var(--ws-panel-frost);
+}
+ 
+@media (prefers-reduced-transparency: reduce) {
+  .tw.tw-glass.tw-unified-nav, .tw.tw-unified-nav .ws-appearance.tw-glass {
+    --ws-frost: none; --ws-panel-frost: none; --ws-sheet-frost: none; --ws-drawer-frost: none; --ws-overlay-frost: none; --ws-field-frost: none;
+  }
+}
+.tw.tw-glass :is(.todo-compose, .rm-add, .tk-row, .tk-note, .we-add, .wk-add, .tool-search-field, .tf-header-search-pill, .pq-search, .tw-psearch, .local_78beaa1f3faf, .assets-search, .universal-search, .mention-search, .txe-search, .wkw-quickadd, .todo-step-add-open, .as-example,
+  .wc-jump, .conversation-jump, .wc-starter, .wt-filters, .to-segments, .tc-modes, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg,
+  .pt-tabs, .ot-seg, .cv-seg, .mlp-group, .fpop-seg, .fpop-steps) {
+  background: var(--g-field, var(--ws-field-material));
+  border-color: var(--g-field-line);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+.tw.tw-glass :is(.todo-compose-main, .rm-addrow) { background: transparent; border: 0; box-shadow: none; backdrop-filter: none; }
+.tw.tw-glass :is(.local_a8c0a994d720, .wn-compose) {
+  background: var(--g-field, var(--ws-field-material));
+  backdrop-filter: none;
+  border: 1px solid var(--g-field-line);
+  border-radius: var(--ws-card-r, 14px);
+  box-shadow: none;
+}
+ 
+.tw.tw-glass :is(.local_a8c0a994d720, .wn-compose) :is(.local_36643279a481, .wr-mic:not(.on), .wr-clip, .workspace-info-button) { color: var(--ws-muted); }
+ 
+.tw.tw-glass :is(.local_a8c0a994d720, .wn-compose, .todo-compose, .rm-add, .tk-row, .tk-note, .we-add, .wk-add, .wt-add, .wt-add2,
+  .tool-search-field, .tf-header-search-pill, .pq-search, .tw-psearch, .local_78beaa1f3faf, .assets-search, .universal-search,
+  .mention-search, .txe-search, .wkw-quickadd, .todo-step-add-open) :is(input, textarea)::placeholder { color: var(--ws-muted); opacity: 1; }
+ 
+.tw.tw-glass .local_a8c0a994d720 .local_ae69ae64d876 :is(.local_36643279a481, .mention-at, .local_baa23ce8b766, .wr-mic:not(.on)) { background: transparent; }
+ 
+.tw.tw-glass .widget-host .fm-root { background: transparent; }
+
+ 
+@scope ([data-glass-step]:not([data-glass-step="0"])) to ([data-glass-step="0"]) {
+   
+  :scope {
+    --ws-frost: var(--ws-material-frost);
+    --ws-field-frost: var(--ws-field-frost-active);
+    --ws-panel-frost: var(--ws-frost);
+    --ws-sheet-frost: var(--ws-frost);
+    --ws-drawer-frost: var(--ws-material-frost);
+    --g-tint: var(--ws-card); --g-ctint: var(--ws-control);
+    --g-btn: var(--ws-button-solid);
+  }
+
+  @media (prefers-reduced-transparency: reduce) {
+    :scope { --ws-frost: none; --ws-field-frost: none; --ws-panel-frost: none; --ws-sheet-frost: none; --ws-drawer-frost: none; --ws-overlay-frost: none; --g-acc-a: 1 !important; --g-acc-menu: 1 !important; --g-acc-overlay: 1 !important; }
+  }
+
+  :scope .tw-panel,
+  :scope .tw-pb-tab,
+  :scope .local_7eb078bb5d8f,
+  :scope .fw-pop:not(.fw-toast, .wmenu),
+  :scope .ms { --g-under: var(--g-s1); }
+  :scope.mention-floating-layer { --g-under: var(--g-s1); }
+  :scope .wc-result.wc-result,
+  :scope .wc-result.wc-tree,
+  :scope .wc-tree.wc-result,
+  :scope .wc-tree.wc-tree { background: var(--g-group); }
+  :scope .ms.local_9b7438bb2592 > .local_dcff72920e9e { background: transparent; }
+  :scope .set-swart {
+    background-color: var(--g-group);
+    border-color: var(--ws-hair);
+  }
+  :scope .tw-drawer-veil { background: transparent; }
+  :scope .ms-presets-btn { color: var(--ws-text); }
+  :scope .mt.mt-embedded { --mt-bg: var(--ws-well); }
+  :scope .local_be7620c6f576:not(:disabled) > svg:last-child { opacity: 1; }
+  :scope .workspace-space-tab.active > .sl-space-more { color: var(--ws-text); }
+  :scope .sl-layout-icon .sl-layout-cell { stroke-width: .9; }
+  :scope .tw-account-plan:is([data-plan="plus"], [data-plan="pro"]) {
+    color: color-mix(in oklch, var(--account-tier) 30%, var(--ws-text));
+    background: color-mix(in srgb, var(--account-tier) 16%, transparent);
+  }
+  :scope .rm-group > header { backdrop-filter: var(--ws-frost); }
+
+   
+  :scope[data-glass-step][data-glass-step] .todo-compose,
+  :scope[data-glass-step][data-glass-step] .rm-add,
+  :scope[data-glass-step][data-glass-step] .tk-row,
+  :scope[data-glass-step][data-glass-step] .tk-note,
+  :scope[data-glass-step][data-glass-step] .we-add,
+  :scope[data-glass-step][data-glass-step] .wk-add,
+  :scope[data-glass-step][data-glass-step] .tool-search-field,
+  :scope[data-glass-step][data-glass-step] .tf-header-search-pill,
+  :scope[data-glass-step][data-glass-step] .pq-search,
+  :scope[data-glass-step][data-glass-step] .tw-psearch,
+  :scope[data-glass-step][data-glass-step] .local_78beaa1f3faf,
+  :scope[data-glass-step][data-glass-step] .assets-search,
+  :scope[data-glass-step][data-glass-step] .universal-search,
+  :scope[data-glass-step][data-glass-step] .mention-search,
+  :scope[data-glass-step][data-glass-step] .txe-search,
+  :scope[data-glass-step][data-glass-step] .wkw-quickadd,
+  :scope[data-glass-step][data-glass-step] .todo-step-add-open,
+  :scope[data-glass-step][data-glass-step] .as-example,
+  :scope[data-glass-step][data-glass-step] .wc-jump,
+  :scope[data-glass-step][data-glass-step] .conversation-jump,
+  :scope[data-glass-step][data-glass-step] .wc-starter,
+  :scope[data-glass-step][data-glass-step] .wt-filters,
+  :scope[data-glass-step][data-glass-step] .to-segments,
+  :scope[data-glass-step][data-glass-step] .tc-modes,
+  :scope[data-glass-step][data-glass-step] .todo-views,
+  :scope[data-glass-step][data-glass-step] .stu-modes,
+  :scope[data-glass-step][data-glass-step] .wkw-seg,
+  :scope[data-glass-step][data-glass-step] .wk-seg,
+  :scope[data-glass-step][data-glass-step] .trn-segment,
+  :scope[data-glass-step][data-glass-step] .tkk-seg,
+  :scope[data-glass-step][data-glass-step] .pt-tabs,
+  :scope[data-glass-step][data-glass-step] .ot-seg,
+  :scope[data-glass-step][data-glass-step] .cv-seg,
+  :scope[data-glass-step][data-glass-step] .mlp-group,
+  :scope[data-glass-step][data-glass-step] .fpop-seg,
+  :scope[data-glass-step][data-glass-step] .fpop-steps,
+  :scope[data-glass-step][data-glass-step] .fpop-preset,
+  :scope[data-glass-step][data-glass-step] .fpop-step .stu-icon,
+  :scope[data-glass-step][data-glass-step] .set-seg,
+  :scope[data-glass-step][data-glass-step] .sl-seg,
+  :scope[data-glass-step][data-glass-step] .pa-seg,
+  :scope[data-glass-step][data-glass-step] .local_a8c0a994d720,
+  :scope[data-glass-step][data-glass-step] .wn-compose,
+  :scope[data-glass-step][data-glass-step] .wc-field,
+  :scope[data-glass-step][data-glass-step] .tw-input,
+  :scope[data-glass-step][data-glass-step] .set-swart,
+  :scope[data-glass-step][data-glass-step] .set-custom,
+  :scope[data-glass-step][data-glass-step] .set-pick,
+  :scope[data-glass-step][data-glass-step] .set-sndpick,
+  :scope[data-glass-step][data-glass-step] .ms-presets-btn,
+  :scope[data-glass-step][data-glass-step] .wc-recovery button,
+  :scope[data-glass-step][data-glass-step] .wc-earlier,
+  :scope[data-glass-step][data-glass-step] .set-scrollbtn,
+  :scope[data-glass-step][data-glass-step] .tw-btn:not(.tw-btn-primary),
+  :scope[data-glass-step][data-glass-step] .stu-btn:not(.primary, .ghost),
+  :scope[data-glass-step][data-glass-step] .stu-chip,
+  :scope[data-glass-step][data-glass-step] .tw-chip,
+  :scope[data-glass-step][data-glass-step] .pk-chip,
+  :scope[data-glass-step][data-glass-step] .picker-chip,
+  :scope[data-glass-step][data-glass-step] .pl-group,
+  :scope[data-glass-step][data-glass-step] .b09-card,
+  :scope[data-glass-step][data-glass-step] .b09-writing,
+  :scope[data-glass-step][data-glass-step] .b09-review,
+  :scope[data-glass-step][data-glass-step] .b09-diff,
+  :scope[data-glass-step][data-glass-step] .b09-history,
+  :scope[data-glass-step][data-glass-step] .b09-options > summary,
+  :scope[data-glass-step][data-glass-step] .mk-group-rows,
+  :scope[data-glass-step][data-glass-step] .mk-repeat-item,
+  :scope[data-glass-step][data-glass-step] .mk-secondary,
+  :scope[data-glass-step][data-glass-step] .ot-secondary,
+  :scope[data-glass-step][data-glass-step] .stu-card,
+  :scope[data-glass-step][data-glass-step] .stu-drop-card,
+  :scope[data-glass-step][data-glass-step] .stu-file,
+  :scope[data-glass-step][data-glass-step] .stu-format,
+  :scope[data-glass-step][data-glass-step] .todo-create-customise,
+  :scope[data-glass-step][data-glass-step] .tp-day,
+  :scope[data-glass-step][data-glass-step] .tp-item,
+  :scope[data-glass-step][data-glass-step] .md-script,
+  :scope[data-glass-step][data-glass-step] .dc-preview,
+  :scope[data-glass-step][data-glass-step] .pt-page,
+  :scope[data-glass-step][data-glass-step] .pt-size-result,
+  :scope[data-glass-step][data-glass-step] .ds-pages button,
+  :scope[data-glass-step][data-glass-step] .sld-thumb,
+  :scope[data-glass-step][data-glass-step] .sld-present-controls,
+  :scope[data-glass-step][data-glass-step] .ae-wave,
+  :scope[data-glass-step][data-glass-step] .ae-clip-list,
+  :scope[data-glass-step][data-glass-step] .qz-hero,
+  :scope[data-glass-step][data-glass-step] .qz-panel,
+  :scope[data-glass-step][data-glass-step] .qz-card,
+  :scope[data-glass-step][data-glass-step] .qz-mode-card,
+  :scope[data-glass-step][data-glass-step] .qz-tabs,
+  :scope[data-glass-step][data-glass-step] .qz-config-block,
+  :scope[data-glass-step][data-glass-step] .qz-stat,
+  :scope[data-glass-step][data-glass-step] .qz-score-list,
+  :scope[data-glass-step][data-glass-step] .qz-result,
+  :scope[data-glass-step][data-glass-step] .qz-paper-seg,
+  :scope[data-glass-step][data-glass-step] .qz-chip,
+  :scope[data-glass-step][data-glass-step] .qz-stepper,
+  :scope[data-glass-step][data-glass-step] .qz-note-import,
+  :scope[data-glass-step][data-glass-step] .qz-opt,
+  :scope[data-glass-step][data-glass-step] .rw-tone-card,
+  :scope[data-glass-step][data-glass-step] .rw-tone-pill,
+  :scope[data-glass-step][data-glass-step] .ct-entry,
+  :scope[data-glass-step][data-glass-step] .ct-empty-card,
+  :scope[data-glass-step][data-glass-step] .ct-style-pill,
+  :scope[data-glass-step][data-glass-step] .ct-checks,
+  :scope[data-glass-step][data-glass-step] .tlm-seg,
+  :scope[data-glass-step][data-glass-step] .tlm-progress,
+  :scope[data-glass-step][data-glass-step] .tlm-fallback,
+  :scope[data-glass-step][data-glass-step] .lc-setup,
+  :scope[data-glass-step][data-glass-step] .lc-setup .stu-mode,
+  :scope[data-glass-step][data-glass-step] .lc-next > .stu-btn,
+  :scope[data-glass-step][data-glass-step] .as-workflow,
+  :scope[data-glass-step][data-glass-step] .ra-speeds,
+  :scope[data-glass-step][data-glass-step] .wm-step,
+  :scope[data-glass-step][data-glass-step] .wm-f,
+  :scope[data-glass-step][data-glass-step] .wm-stop,
+  :scope[data-glass-step][data-glass-step] .wm-pause,
+  :scope[data-glass-step][data-glass-step] .pn-line.pn-card,
+  :scope[data-glass-step][data-glass-step] .look-notice,
+  :scope[data-glass-step][data-glass-step] .set-look-notice,
+  :scope[data-glass-step][data-glass-step] .wc-result,
+  :scope[data-glass-step][data-glass-step] .wc-tree,
+  :scope[data-glass-step][data-glass-step] .tool-home-list,
+  :scope[data-glass-step][data-glass-step] .tw-picker-from-scratch,
+  :scope[data-glass-step][data-glass-step] input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"]),
+  :scope[data-glass-step][data-glass-step] textarea:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"]),
+  :scope[data-glass-step][data-glass-step] select:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"]) {
+    --g-s2: var(--g2-s); --g-s: var(--g2-s);
+    --g-cink: var(--g2-cink); --g-ink: var(--g2-ink);
+    --ws-text: var(--g2-ink); --ws-muted: var(--g2-muted); --g-secondary: var(--g2-muted); --ws-faint: var(--g2-faint);
+    --ws-card-ink: var(--g2-ink); --ws-card-text: var(--g2-ink); --ws-frame-ink: var(--g2-ink);
+    --ws-control-ink: var(--g2-ink); --ws-control-2-ink: var(--g2-ink);
+    --ws-text2: var(--g2-muted); --ws-card-muted: var(--g2-muted); --ws-muted-named: initial;
+    --ws-ink-surface: var(--g2-s); --ws-ink-seen: var(--g2-s); --ws-card-seen: var(--g2-s); --ws-frame-seen: var(--g2-s);
+    --ws-accent: var(--g2-accent); --ws-accent-ink: var(--g2-accent); --g-segment-accent: var(--g2-accent);
+    --g-group: var(--g2-group); --g-raised: var(--g2-raised);
+    --ws-hover: var(--g2-hover); --ws-hover-2: var(--g2-hover-2); --ws-surface-2: var(--g2-group);
+    --ws-hair: var(--g2-hair); --ws-edge: var(--g2-edge); --ws-card-line: var(--g2-hair); --g-field-line: var(--g2-fl); --g-fedge: var(--g2-fe);
+    --ws-ctrl-fline: var(--g2-cfl); --ws-ctrl-nline: var(--g2-cnl); --ws-ctrl-dis-bg: var(--g2-cdb); --ws-ctrl-dis-ink: var(--g2-cdi);
+    --ws-disabled-bg: transparent; --ws-disabled-ink: var(--g2-faint);
+    --ws-elev: var(--g2-group); --ws-elev-2: var(--g2-raised);
+    --ws-frame-raised: var(--g2-group); --ws-frame-raised-2: var(--g2-raised); --ws-frame-recess: var(--g2-group);
+    --ws-control-2: var(--g-field);
+    --ws-plate: var(--ws-neutral-material); --ws-tabhover: var(--g2-hover-2); --g-pill: var(--g2-raised);
+    --ws-primary-soft: var(--g2-raised); --ws-on-primary-soft: var(--g2-ink);
+    --g-cfrost: none;
+    color: var(--ws-text);
+  }
+   
+  :scope .todo-compose,
+  :scope .rm-add,
+  :scope .tk-row,
+  :scope .tk-note,
+  :scope .we-add,
+  :scope .wk-add,
+  :scope .tool-search-field,
+  :scope .tf-header-search-pill,
+  :scope .pq-search,
+  :scope .tw-psearch,
+  :scope .local_78beaa1f3faf,
+  :scope .assets-search,
+  :scope .universal-search,
+  :scope .mention-search,
+  :scope .txe-search,
+  :scope .wkw-quickadd,
+  :scope .todo-step-add-open,
+  :scope .as-example,
+  :scope .wc-jump,
+  :scope .conversation-jump,
+  :scope .wc-starter,
+  :scope .wt-filters,
+  :scope .to-segments,
+  :scope .tc-modes,
+  :scope .todo-views,
+  :scope .stu-modes,
+  :scope .wkw-seg,
+  :scope .wk-seg,
+  :scope .trn-segment,
+  :scope .tkk-seg,
+  :scope .pt-tabs,
+  :scope .ot-seg,
+  :scope .cv-seg,
+  :scope .mlp-group,
+  :scope .fpop-seg,
+  :scope .fpop-steps,
+  :scope .fpop-preset:not([aria-checked="true"]),
+  :scope .fpop-step .stu-icon,
+  :scope .set-seg,
+  :scope .sl-seg,
+  :scope .pa-seg,
+  :scope .local_a8c0a994d720,
+  :scope .wn-compose,
+  :scope .wc-field,
+  :scope .tw-input,
+  :scope .set-swart,
+  :scope .set-custom,
+  :scope .set-pick,
+  :scope .set-sndpick,
+  :scope .ms-presets-btn,
+  :scope .wc-recovery button,
+  :scope .wc-earlier,
+  :scope .set-scrollbtn,
+  :scope .tw-btn:not(.tw-btn-primary),
+  :scope .stu-btn:not(.primary, .ghost),
+  :scope .stu-chip,
+  :scope .tw-chip,
+  :scope .pk-chip,
+  :scope .picker-chip,
+  :scope .pl-group,
+  :scope .b09-card,
+  :scope .b09-writing,
+  :scope .b09-review,
+  :scope .b09-diff,
+  :scope .b09-history,
+  :scope .mk-group-rows,
+  :scope .mk-repeat-item,
+  :scope .stu-card,
+  :scope .stu-drop-card,
+  :scope .stu-file,
+  :scope .todo-create-customise,
+  :scope .tp-day,
+  :scope .tp-item,
+  :scope .qz-hero,
+  :scope .qz-panel,
+  :scope .qz-card,
+  :scope .qz-mode-card,
+  :scope .qz-tabs,
+  :scope .qz-config-block,
+  :scope .qz-stat,
+  :scope .qz-score-list,
+  :scope .qz-result,
+  :scope .qz-paper-seg,
+  :scope .qz-stepper,
+  :scope .qz-note-import,
+  :scope .rw-tone-card,
+  :scope .ct-entry,
+  :scope .ct-empty-card,
+  :scope .ct-checks,
+  :scope .tlm-seg,
+  :scope .tlm-progress,
+  :scope .tlm-fallback,
+  :scope .lc-setup,
+  :scope .as-workflow,
+  :scope .ra-speeds,
+  :scope .look-notice,
+  :scope .set-look-notice,
+  :scope .wc-result,
+  :scope .wc-tree,
+  :scope .tool-home-list,
+  :scope .tw-picker-from-scratch {
+    --g-ink2: var(--g2-ink);
+    --g-on-btn: var(--g2-on-btn);
+    --g-l3-s: var(--g3-s); --g-l3-cink: var(--g3-cink); --g-l3-ink: var(--g3-ink); --g-l3-muted: var(--g3-muted); --g-l3-faint: var(--g3-faint);
+    --g-l3-accent: var(--g3-accent); --g-l3-accent-soft: var(--g2-accent-soft);
+    --g-l3-group: var(--g3-group); --g-l3-raised: var(--g3-raised); --g-l3-hover: var(--g3-hover); --g-l3-hover-2: var(--g3-hover-2); --g-l3-hair: var(--g3-hair); --g-l3-edge: var(--g3-edge); --g-l3-fl: var(--g3-fl); --g-l3-fe: var(--g3-fe);
+    --g-l3-cfl: var(--g3-cfl); --g-l3-cnl: var(--g3-cnl); --g-l3-cdb: var(--g3-cdb); --g-l3-cdi: var(--g3-cdi);
+  }
+   
+  :scope[data-glass-step][data-glass-step][data-glass-step] .set-segbtn.on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wt-filters [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .todo-views > button.on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .stu-mode[aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tc-modes > button.on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .to-segments > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .fpop-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .fpop-seg > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .fpop-seg > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .fpop-preset[aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .sl-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .pa-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wkw-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wkw-seg > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wkw-seg > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wkw-seg > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wk-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wk-seg > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wk-seg > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wk-seg > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .trn-segment > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .trn-segment > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .trn-segment > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .trn-segment > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tkk-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tkk-seg > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tkk-seg > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tkk-seg > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .pt-tabs > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .pt-tabs > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .pt-tabs > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .pt-tabs > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ot-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ot-seg > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ot-seg > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ot-seg > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .cv-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .cv-seg > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .cv-seg > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .cv-seg > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-tabs > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-tabs > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-tabs > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-tabs > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-paper-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-paper-seg > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-paper-seg > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-paper-seg > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tlm-seg > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tlm-seg > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tlm-seg > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tlm-seg > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ra-speeds > .on,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ra-speeds > [aria-selected="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ra-speeds > [aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ra-speeds > [aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-chip[aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .qz-opt[data-selected],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .rw-tone-pill[aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ct-style-pill[aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .stu-format[aria-checked="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .pt-page[data-selected],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .ds-pages button[aria-pressed="true"],
+  :scope[data-glass-step][data-glass-step][data-glass-step] .wm-f.on {
+    --g-s3: var(--g-l3-s); --g-s: var(--g-l3-s);
+    --g-cink: var(--g-l3-cink); --g-ink: var(--g-l3-ink);
+    --ws-text: var(--g-l3-ink); --ws-muted: var(--g-l3-muted); --g-secondary: var(--g-l3-muted); --ws-faint: var(--g-l3-faint);
+    --ws-card-ink: var(--g-l3-ink); --ws-card-text: var(--g-l3-ink); --ws-frame-ink: var(--g-l3-ink);
+    --ws-control-ink: var(--g-l3-ink); --ws-control-2-ink: var(--g-l3-ink);
+    --ws-text2: var(--g-l3-muted); --ws-card-muted: var(--g-l3-muted); --ws-muted-named: initial;
+    --ws-ink-surface: var(--g-l3-s); --ws-ink-seen: var(--g-l3-s); --ws-card-seen: var(--g-l3-s); --ws-frame-seen: var(--g-l3-s);
+    --ws-accent: var(--g-l3-accent); --ws-accent-ink: var(--g-l3-accent); --ws-accent-soft: var(--g-l3-accent-soft);
+    --g-group: var(--g-l3-group); --g-raised: var(--g-l3-raised);
+    --ws-hover: var(--g-l3-hover); --ws-hover-2: var(--g-l3-hover-2); --ws-surface-2: var(--g-l3-group);
+    --ws-hair: var(--g-l3-hair); --ws-edge: var(--g-l3-edge); --ws-card-line: var(--g-l3-hair); --g-field-line: var(--g-l3-fl); --g-fedge: var(--g-l3-fe);
+    --ws-ctrl-fline: var(--g-l3-cfl); --ws-ctrl-nline: var(--g-l3-cnl); --ws-ctrl-dis-bg: var(--g-l3-cdb); --ws-ctrl-dis-ink: var(--g-l3-cdi);
+    --ws-disabled-bg: transparent; --ws-disabled-ink: var(--g-l3-faint);
+    --ws-elev: var(--g-l3-group); --ws-elev-2: var(--g-l3-raised);
+    --ws-frame-raised: var(--g-l3-group); --ws-frame-raised-2: var(--g-l3-raised); --ws-frame-recess: var(--g-l3-group);
+    --ws-control-2: var(--g-field);
+    --ws-plate: var(--ws-neutral-material); --ws-tabhover: var(--g-l3-hover-2); --g-pill: var(--g-l3-raised);
+    --ws-primary-soft: var(--g-l3-raised); --ws-on-primary-soft: var(--g-l3-ink);
+    --g-cfrost: none;
+    color: var(--ws-text);
+  }
+
+   
+  :scope[data-glass-step][data-glass-step] .tw-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .local_cb360ab3686d:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .wr-attachment-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .local_63b6441a64a1:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .ms-presetmenu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .dp-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .todo-row-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .todo-priority-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tc-daypop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .wkw-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .wn-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .wk-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-spacemenu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .sc-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .rm-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .cv-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .local_0b591249ebcc > .account-usage-tile:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .wn-command-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .local_f36a528f0f39:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .sl-space-actions-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .row-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .mpl-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .workspace-info-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .wn-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .wmenu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-ps-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .ot-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .mention-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .local_ed52fa4515a8:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .aia-row-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .aia-sound-menu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .aia-composer:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .mp-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .set-imgpop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-submenu:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .cv-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .lc-language-options:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-share-pop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .conversation-confirm:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .workspace-layout-dialog:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .workspace-arrange-dialog:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-premove-dialog:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .picker-clear-dialog:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .local_2d269d2c4485:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .history-confirm:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-ask:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .wf-confirm:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .ss-confirm:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .todo-transfer-dialog:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .todo-task-dialog:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .sc-modal:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .pc-daypop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .pc-quickpop:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .pc-ghost:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .assets-delete-dialog:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-gate:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .local_cba0b7a1618d:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .ss-sheet:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .as-sheet:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .lc-sheet:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .support-picture-dialog:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .list-image-gallery:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .ot-full:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-pb:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-pb-tab:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .ms:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .local_7eb078bb5d8f:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .mp-pill:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .uiw:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .fpill:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .fw-pop:not(.fw-toast):where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-empty-card:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-picker:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-ph:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-bar:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .mt:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .tw-workspace-navbar.tw-workspace-navbar.tw-workspace-navbar:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope[data-glass-step][data-glass-step] .workspace-navbar-reveal-area:where(:not(.ws-appearance:is(.panel-appearance, .tw-pb-tab))),
+  :scope.panel-appearance > .ms-head,
+  :scope.panel-appearance > .ms-inner,
+  :scope.tw-pb-tab > .widget-host {
+    --ws-card: var(--g-group); --ws-board: var(--g-group); --ws-card-raised: var(--g-group); --ws-control: var(--g-group);
+    --stu-raised: var(--g-group);
+  }
+
+   
+   
+  :scope .pt,
+  :scope .dc,
+  :scope .ae,
+  :scope .pe,
+  :scope .ra-root .ra-stage,
+  :scope .ra-player,
+  :scope .stu-inspector,
+  :scope .stu-foot,
+  :scope .wm-setup,
+  :scope .wm-setup-actions {
+    background: transparent;
+  }
+   
+  :scope .mk-group-rows,
+  :scope .mk-repeat-item,
+  :scope .stu-card,
+  :scope .todo-create-customise,
+  :scope .tp-day,
+  :scope .tp-item,
+  :scope .b09-card,
+  :scope .b09-writing,
+  :scope .b09-review,
+  :scope .b09-diff,
+  :scope .b09-history,
+  :scope .qz-hero,
+  :scope .qz-panel,
+  :scope .qz-card,
+  :scope .qz-config-block,
+  :scope .qz-score-list,
+  :scope .qz-note-import,
+  :scope .rw-tone-card,
+  :scope .lc-setup,
+  :scope .wt-editor,
+  :scope .tk-editor,
+  :scope .ww-editor {
+    background: var(--g-g85, var(--g-group));
+    border-color: var(--ws-hair);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(.12 - .05 * var(--ws-scope-dark, 0)));
+  }
+  :scope .wt-filters,
+  :scope .to-segments,
+  :scope .tc-modes,
+  :scope .todo-views,
+  :scope .wkw-seg,
+  :scope .wk-seg,
+  :scope .trn-segment,
+  :scope .tkk-seg,
+  :scope .pt-tabs,
+  :scope .ot-seg,
+  :scope .cv-seg,
+  :scope .fpop-seg,
+  :scope .fpop-steps,
+  :scope .fpop-preset,
+  :scope .fpop-step .stu-icon,
+  :scope .set-seg,
+  :scope .sl-seg,
+  :scope .pa-seg,
+  :scope .todo-compose,
+  :scope .rm-add,
+  :scope .tk-row,
+  :scope .tk-note,
+  :scope .we-add,
+  :scope .wk-add,
+  :scope .tool-search-field,
+  :scope .tf-header-search-pill,
+  :scope .pq-search,
+  :scope .tw-psearch,
+  :scope .local_78beaa1f3faf,
+  :scope .assets-search,
+  :scope .universal-search,
+  :scope .mention-search,
+  :scope .txe-search,
+  :scope .wkw-quickadd,
+  :scope .todo-step-add-open,
+  :scope .as-example,
+  :scope .wc-starter,
+  :scope .mlp-group,
+  :scope .local_a8c0a994d720,
+  :scope .wn-compose,
+  :scope .set-custom,
+  :scope .set-pick,
+  :scope .set-sndpick,
+  :scope .ms-presets-btn,
+  :scope .wc-recovery button,
+  :scope .wc-earlier,
+  :scope .set-scrollbtn,
+  :scope .tw-btn:not(.tw-btn-primary),
+  :scope .stu-btn:not(.primary, .ghost),
+  :scope .mk-secondary,
+  :scope .ot-secondary,
+  :scope .stu-chip,
+  :scope .tw-chip,
+  :scope .pk-chip,
+  :scope .picker-chip,
+  :scope .look-notice,
+  :scope .set-look-notice,
+  :scope .pl-group,
+  :scope .stu-drop-card,
+  :scope .stu-file,
+  :scope .stu-format,
+  :scope .b09-options > summary,
+  :scope .md-script,
+  :scope .dc-preview,
+  :scope .pt-page,
+  :scope .pt-size-result,
+  :scope .ds-pages button,
+  :scope .sld-thumb,
+  :scope .sld-present-controls,
+  :scope .ae-wave,
+  :scope .ae-clip-list,
+  :scope .pn-line.pn-card,
+  :scope .qz-mode-card,
+  :scope .qz-tabs,
+  :scope .qz-stat,
+  :scope .qz-result,
+  :scope .qz-paper-seg,
+  :scope .qz-chip,
+  :scope .qz-stepper,
+  :scope .qz-opt,
+  :scope .rw-tone-pill,
+  :scope .ct-entry,
+  :scope .ct-empty-card,
+  :scope .ct-style-pill,
+  :scope .ct-checks,
+  :scope .tlm-seg,
+  :scope .tlm-progress,
+  :scope .tlm-fallback,
+  :scope .lc-setup .stu-mode,
+  :scope .lc-next > .stu-btn,
+  :scope .as-workflow,
+  :scope .ra-speeds,
+  :scope .wm-step,
+  :scope .wm-f:not(.on),
+  :scope .wm-stop,
+  :scope .wm-pause,
+  :scope .wm-undo,
+  :scope .local_50a2ea56d00f,
+  :scope .task-row-meta button,
+  :scope .task-weekdays button,
+  :scope .task-alerts button,
+  :scope .task-tag-filter,
+  :scope .task-smart-filter,
+  :scope .wk-confirm button,
+  :scope .wk-summary button,
+  :scope .tool-search button,
+  :scope .ready-controls button {
+    background: var(--g-group);
+    border-color: var(--ws-hair);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / calc(.12 - .05 * var(--ws-scope-dark, 0)));
+  }
+  :scope[data-glass-step] .wc .wc-starter:not(:disabled) { border-color:var(--ws-faint); color:var(--ws-text); }
+  :scope .set-segbtn.on,
+  :scope .wt-filters [aria-pressed="true"],
+  :scope .todo-views > button.on,
+  :scope .stu-mode[aria-checked="true"],
+  :scope .tc-modes > button.on,
+  :scope .to-segments > .on,
+  :scope .fpop-seg > .on,
+  :scope .fpop-seg > [aria-pressed="true"],
+  :scope .fpop-seg > [aria-checked="true"],
+  :scope .fpop-preset[aria-checked="true"],
+  :scope .sl-seg > .on,
+  :scope .pa-seg > .on,
+  :scope .wkw-seg > .on,
+  :scope .wkw-seg > [aria-selected="true"],
+  :scope .wkw-seg > [aria-pressed="true"],
+  :scope .wkw-seg > [aria-checked="true"],
+  :scope .wk-seg > .on,
+  :scope .wk-seg > [aria-selected="true"],
+  :scope .wk-seg > [aria-pressed="true"],
+  :scope .wk-seg > [aria-checked="true"],
+  :scope .trn-segment > .on,
+  :scope .trn-segment > [aria-selected="true"],
+  :scope .trn-segment > [aria-pressed="true"],
+  :scope .trn-segment > [aria-checked="true"],
+  :scope .tkk-seg > .on,
+  :scope .tkk-seg > [aria-selected="true"],
+  :scope .tkk-seg > [aria-pressed="true"],
+  :scope .tkk-seg > [aria-checked="true"],
+  :scope .pt-tabs > .on,
+  :scope .pt-tabs > [aria-selected="true"],
+  :scope .pt-tabs > [aria-pressed="true"],
+  :scope .pt-tabs > [aria-checked="true"],
+  :scope .ot-seg > .on,
+  :scope .ot-seg > [aria-selected="true"],
+  :scope .ot-seg > [aria-pressed="true"],
+  :scope .ot-seg > [aria-checked="true"],
+  :scope .cv-seg > .on,
+  :scope .cv-seg > [aria-selected="true"],
+  :scope .cv-seg > [aria-pressed="true"],
+  :scope .cv-seg > [aria-checked="true"],
+  :scope .qz-tabs > .on,
+  :scope .qz-tabs > [aria-selected="true"],
+  :scope .qz-tabs > [aria-pressed="true"],
+  :scope .qz-tabs > [aria-checked="true"],
+  :scope .qz-paper-seg > .on,
+  :scope .qz-paper-seg > [aria-selected="true"],
+  :scope .qz-paper-seg > [aria-pressed="true"],
+  :scope .qz-paper-seg > [aria-checked="true"],
+  :scope .tlm-seg > .on,
+  :scope .tlm-seg > [aria-selected="true"],
+  :scope .tlm-seg > [aria-pressed="true"],
+  :scope .tlm-seg > [aria-checked="true"],
+  :scope .ra-speeds > .on,
+  :scope .ra-speeds > [aria-selected="true"],
+  :scope .ra-speeds > [aria-pressed="true"],
+  :scope .ra-speeds > [aria-checked="true"],
+  :scope .qz-chip[aria-pressed="true"],
+  :scope .qz-opt[data-selected],
+  :scope .rw-tone-pill[aria-checked="true"],
+  :scope .ct-style-pill[aria-checked="true"],
+  :scope .stu-format[aria-checked="true"],
+  :scope .pt-page[data-selected],
+  :scope .ds-pages button[aria-pressed="true"],
+  :scope .wm-f.on {
+     
+    background: var(--ws-accent-soft);    
+    box-shadow: inset 0 0 0 1px var(--ws-accent-ink), 0 1px 2px rgb(0 0 0 / .08);
+    color: var(--ws-accent-ink); font-weight: max(600, calc(var(--ws-weight, 400) + 150));    
+  }
+  :scope .set-segbtn.on svg,
+  :scope .todo-views > button.on svg,
+  :scope .stu-mode[aria-checked="true"] svg { color: inherit; }
+   
+  :scope .aia .aia-moods[data-direction] .stu-mode[aria-checked="true"] { color: var(--ws-muted); }
+   
+  :scope .fpop-preset.fpop-preset.fpop-preset[aria-checked="true"] { background: var(--ws-accent-soft); border-color: var(--ws-accent-ink); color: var(--ws-text);
+    box-shadow: inset 0 0 0 1px var(--ws-accent-ink); }    
+  :scope .fpop-preset.fpop-preset.fpop-preset[aria-checked="true"] small { opacity: 1; }
+   
+  :scope .set-seg > button,
+  :scope .set-seg > [role="tab"],
+  :scope .set-seg > [role="radio"],
+  :scope .wt-filters > button,
+  :scope .wt-filters > [role="tab"],
+  :scope .wt-filters > [role="radio"],
+  :scope .to-segments > button,
+  :scope .to-segments > [role="tab"],
+  :scope .to-segments > [role="radio"],
+  :scope .tc-modes > button,
+  :scope .tc-modes > [role="tab"],
+  :scope .tc-modes > [role="radio"],
+  :scope .todo-views > button,
+  :scope .todo-views > [role="tab"],
+  :scope .todo-views > [role="radio"],
+  :scope .stu-modes > button,
+  :scope .stu-modes > [role="tab"],
+  :scope .stu-modes > [role="radio"],
+  :scope .fpop-seg > button,
+  :scope .fpop-seg > [role="tab"],
+  :scope .fpop-seg > [role="radio"],
+  :scope .sl-seg > button,
+  :scope .sl-seg > [role="tab"],
+  :scope .sl-seg > [role="radio"],
+  :scope .pa-seg > button,
+  :scope .pa-seg > [role="tab"],
+  :scope .pa-seg > [role="radio"],
+  :scope .wkw-seg > button,
+  :scope .wkw-seg > [role="tab"],
+  :scope .wkw-seg > [role="radio"],
+  :scope .wk-seg > button,
+  :scope .wk-seg > [role="tab"],
+  :scope .wk-seg > [role="radio"],
+  :scope .trn-segment > button,
+  :scope .trn-segment > [role="tab"],
+  :scope .trn-segment > [role="radio"],
+  :scope .tkk-seg > button,
+  :scope .tkk-seg > [role="tab"],
+  :scope .tkk-seg > [role="radio"],
+  :scope .pt-tabs > button,
+  :scope .pt-tabs > [role="tab"],
+  :scope .pt-tabs > [role="radio"],
+  :scope .ot-seg > button,
+  :scope .ot-seg > [role="tab"],
+  :scope .ot-seg > [role="radio"],
+  :scope .cv-seg > button,
+  :scope .cv-seg > [role="tab"],
+  :scope .cv-seg > [role="radio"] { color: var(--ws-text); }
+  :where(:root:not([data-ws-touch])) :scope :is(.tw-btn:not(.tw-btn-primary), .stu-btn:not(.primary, .ghost), .set-scrollbtn):hover:not(:disabled) {
+    background: var(--g-g16, var(--g-raised));
+  }
+   
+  :scope .rename-list-dialog .rename-list-cancel:not(:disabled),
+  :scope .conversation-confirm .tf-no:not(:disabled),
+  :scope .history-confirm .tf-no:not(:disabled),
+  :scope .tw-ask-no:not(:disabled),
+  :scope .tw-create-footer .tw-create-cancel:not(:disabled),
+  :scope .local_7370be361bba .local_bd02d20bb18a .tw-btn:not(:disabled),
+  :scope .local_2ed449f86753 .tw-btn:not(.tw-btn-primary):not(:disabled),
+  :scope .tw-gate-actions .tw-btn:not(.tw-btn-primary,.tw-gate-danger):not(:disabled),
+  :scope .tw-premove-dialog-actions .tw-btn:not(.tw-premove-confirm):not(:disabled),
+  :scope .picker-clear-dialog .workspace-arrange-cancel:not(:disabled) {
+    background: var(--g-g14, var(--g-raised));
+    border: 1px solid var(--ws-faint);    
+    color: var(--ws-text);
+  }
+   
+  :scope .tw-btn-primary:not(:disabled),
+  :scope .mobile-menu-add:not(:disabled),
+  :scope .stu-btn.primary:not(:disabled),
+  :scope .wc-send:not(.stop, :disabled):not(:disabled),
+  :scope .todo-compose-add:not(:disabled):not(:disabled),
+  :scope .tf-go:not(:disabled),
+  :scope .tf-create:not(:disabled),
+  :scope .wf-go:not(:disabled),
+  :scope .rename-list-save:not(:disabled),
+  :scope .tw-ask-yes:not(:disabled),
+  :scope .as-primary:not(:disabled),
+  :scope .cv-primary:not(:disabled),
+  :scope .ib-go:not(:disabled),
+  :scope .lm-primary:not(:disabled),
+  :scope .ot-primary:not(:disabled),
+  :scope .pc-primary:not(:disabled),
+  :scope .pn-save:not(:disabled),
+  :scope .sl-primary:not(:disabled),
+  :scope .ss-yes:not(:disabled),
+  :scope .support-primary:not(:disabled),
+  :scope .local_e43aac360b5f.primary:not(:disabled),
+  :scope .wc-yes:not(:disabled),
+  :scope .wl-primary:not(:disabled),
+  :scope .wm-start:not(:disabled),
+  :scope .ww-start:not(:disabled),
+  :scope .mic-send:not(:disabled),
+  :scope .wc-result-button.confirm:not(:disabled) {
+    background: var(--ws-button);
+    border: 1px solid var(--ws-accent-ink);
+    --ws-on-button: var(--g-on-btn);
+    color: var(--ws-on-button);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .16);
+  }
+   
+  :scope .tw-ask-yes.danger:not(:disabled),
+  :scope .history-confirm .history-confirm-actions > .tf-go:not(:disabled),
+  :scope .local_e43aac360b5f.danger-fill:not(:disabled),
+  :scope .stu-btn.primary.pt-danger:not(:disabled),
+  :scope[data-glass-step] .tw-btn.assets-delete-confirm:not(:disabled),
+  :scope[data-glass-step] .tw-btn.tw-gate-danger:not(:disabled),
+  :scope[data-glass-step] .tw-btn.tw-premove-confirm:not(:disabled),
+  :scope .ss-actions .ss-danger:not(:disabled),
+  :scope .wg-delete-confirm:not(:disabled) {
+    background: var(--g-dng, #b91c1c);
+    border: 1px solid rgb(185 28 28 / .72);
+    color: #fff; box-shadow: inset 0 1px 0 rgb(255 255 255 / .16);
+  }
+  :where(:root:not([data-ws-touch])) :scope :is(.tw-ask-yes.danger, .history-confirm .history-confirm-actions > .tf-go, .local_e43aac360b5f.danger-fill,
+    .stu-btn.primary.pt-danger, .tw-btn.assets-delete-confirm, .tw-btn.tw-gate-danger, .tw-btn.tw-premove-confirm, .ss-actions .ss-danger, .wg-delete-confirm):hover:not(:disabled) {
+    background: var(--g-dngh, #991b1b); color: #fff;
+  }
+  :scope .tw-btn-primary svg,
+  :scope .mobile-menu-add svg,
+  :scope .stu-btn.primary svg,
+  :scope .wc-send:not(.stop, :disabled) svg,
+  :scope .todo-compose-add:not(:disabled) svg,
+  :scope .tf-go svg,
+  :scope .tf-create svg,
+  :scope .wf-go svg,
+  :scope .rename-list-save svg,
+  :scope .tw-ask-yes svg,
+  :scope .as-primary svg,
+  :scope .cv-primary svg,
+  :scope .ib-go svg,
+  :scope .lm-primary svg,
+  :scope .ot-primary svg,
+  :scope .pc-primary svg,
+  :scope .pn-save svg,
+  :scope .sl-primary svg,
+  :scope .ss-yes svg,
+  :scope .support-primary svg,
+  :scope .local_e43aac360b5f.primary svg,
+  :scope .wc-yes svg,
+  :scope .wl-primary svg,
+  :scope .wm-start svg,
+  :scope .ww-start svg,
+  :scope .mic-send svg,
+  :scope .wc-result-button.confirm svg { color: inherit; }
+  :where(:root:not([data-ws-touch])) :scope :is(.tw-btn-primary, .mobile-menu-add, .stu-btn.primary, .wc-send:not(.stop, :disabled), .todo-compose-add:not(:disabled), .tf-go, .tf-create, .wf-go,
+    .rename-list-save, .tw-ask-yes, .as-primary, .cv-primary, .ib-go, .lm-primary, .ot-primary, .pc-primary, .pn-save, .sl-primary,
+    .ss-yes, .support-primary, .local_e43aac360b5f.primary, .wc-yes, .wl-primary, .wm-start, .ww-start, .mic-send, .wc-result-button.confirm):hover:not(:disabled) {
+    background: var(--ws-button-hover); color: var(--ws-on-button, #fff);
+  }
+  :scope .tw-btn:disabled,
+  :scope .stu-btn:disabled,
+  :scope .wc-send:disabled,
+  :scope .todo-compose-add:disabled {
+    opacity: 1; background: transparent; color: var(--ws-faint); backdrop-filter: none;
+    box-shadow: inset 0 0 0 1px var(--ws-hair);
+  }
+  :scope[data-glass-step][data-glass-step] .mobile-workspace-menu .mlp-actions > button:disabled,
+  :scope[data-glass-step][data-glass-step] .mlp-actions button:disabled,
+  :scope[data-glass-step][data-glass-step] .tool-more-menu.todo-row-menu[role="menu"] button:disabled {
+    opacity: 1; color: var(--ws-faint);
+  }
+   
+  :scope .tf-mobile-filter::before {
+    background: var(--g-g85, var(--g-group));
+    box-shadow: inset 0 0 0 1px var(--ws-hair);
+  }
+  :scope .tf-mobile-filter button[aria-pressed="true"]::before {
+    background: var(--g-g16, var(--g-raised));
+    box-shadow: inset 0 0 0 1px var(--ws-edge);
+  }
+   
+  :scope .local_a8c0a994d720,
+  :scope .wn-compose { border-width: 1px; border-style: solid; border-radius: var(--ws-card-r, 14px); }
+  :scope .local_a8c0a994d720 .local_36643279a481,
+  :scope .local_a8c0a994d720 .mention-at,
+  :scope .local_a8c0a994d720 .local_baa23ce8b766,
+  :scope .local_a8c0a994d720 .wr-mic:not(.on),
+  :scope .local_a8c0a994d720 .wr-clip,
+  :scope .local_a8c0a994d720 .workspace-info-button,
+  :scope .wn-compose .local_36643279a481,
+  :scope .wn-compose .mention-at,
+  :scope .wn-compose .local_baa23ce8b766,
+  :scope .wn-compose .wr-mic:not(.on),
+  :scope .wn-compose .wr-clip,
+  :scope .wn-compose .workspace-info-button {
+    background: transparent; color: var(--ws-muted);
+  }
+  :scope[data-glass-step][data-glass-step] input::placeholder,
+  :scope[data-glass-step][data-glass-step] textarea::placeholder { color: var(--ws-muted); opacity: 1; }
+  :scope .b09-writer-shell {
+    --b09-control-fill: var(--ws-control-2-named, var(--g2-s));
+  }
+  :scope .b09-card {
+    --b09-control-fill: var(--ws-control-2-named, var(--g3-s));
+  }
+  :scope .b09-writer-stages {
+    --b09-track-fill: var(--g2-s);
+    background: var(--g-group);
+    border-color: var(--ws-hair);
+  }
+  :scope .b09-writer-stages > .stu-btn[aria-checked="true"] {
+    background: var(--ws-accent-soft);
+    color: var(--ws-accent-ink);
+    box-shadow: inset 0 0 0 1px var(--ws-accent-ink);
+  }
+  :scope .tw-picker-tabs :is(.tw-picker-categories, .local_c02d93691606, .local_752f8e755713) button,
+  :scope .workspace-arrange:not(.workspace-arrange-icon) {
+    background: var(--g-group);
+    border: 1px solid var(--ws-hair); color: var(--ws-text);
+  }
+  :scope .tw-picker-tabs :is(.tw-picker-categories, .local_c02d93691606, .local_752f8e755713) button:is([aria-pressed="true"], .on) {
+    background: var(--ws-accent-soft); border-color: var(--ws-accent-ink);
+    color: var(--ws-accent-ink);
+  }
+  :scope .tw-picker-tabs :is(.tw-picker-categories, .local_c02d93691606, .local_752f8e755713) button:is([aria-pressed="true"], .on) svg { color: var(--ws-accent); }
+   
+  :scope .tw-picker-tabs { --picker-rail-bg: var(--g-group); }
+  :scope .tw-picker-tabs .tw-picker-from-scratch {
+    background: transparent; border: 0;
+  }
+  :scope .tw-picker-tabs .tw-picker-from-scratch .tw-picker-item-icon { background: var(--g-group); color: var(--ws-text); }
+  :scope .tw-picker-tabs .tw-picker-item { border: 0; background: transparent; }
+  :scope.tw-mobile .ms .pl-group,
+  :scope.tw-mobile .sl-menu .pl-group,
+  :scope.tw-mobile .tw-picker .pl-group { background: transparent; border: 0; border-radius: 0; box-shadow: none; }
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tw-picker-bottom,
+  :scope[data-glass-step][data-glass-step][data-glass-step] .tw-picker .tw-pfoot:not(.tw-create-footer) { background: transparent; border-top: 1px solid var(--ws-hair); }
+  :scope .set-glabel,
+  :scope .notch-layout-settings > h3,
+  :scope .set-range em,
+  :scope .pl-h,
+  :scope .tw-pops button { color: var(--ws-muted); opacity: 1; }
+  :scope .ws-scroll-row .ws-scroll-row-arrow > span {
+    background: var(--g-group);
+    box-shadow: inset 0 0 0 1px var(--ws-hair); color: var(--ws-text);
+  }
+   
+   
+  :scope .wc-row.local_32e83e92d45d > .wc-bub:has(> .as-result) {
+    background: var(--ws-bubble);
+    --g-on-btn: var(--g2-on-btn);
+  }
+   
+  :scope .wt-editor-actions button,
+  :scope .todo-subtasks-all,
+  :scope .todo-empty-lane button,
+  :scope .todo-order-hint button,
+  :scope .wt-target-detail,
+  :scope .todo-editor-head button,
+  :scope .todo-dependencies summary,
+  :scope .todo-dependencies > div,
+  :scope .tk .dp-chip:is(.tk-daypick, .tk-timepick),
+  :scope .pn-editor .dp-chip.pn-timepick,
+  :scope .ww-edit,
+  :scope .ww-editactions button,
+  :scope .ww-confirm button,
+  :scope .ww-order button,
+  :scope .tw-spaceinput,
+  :scope .set-customedit,
+  :scope .ms-settings .ms-close,
+  :scope .ms-chrome,
+  :scope .ms-add,
+  :scope .wt-text-row,
+  :scope .tk-row,
+  :scope .tc-task,
+  :scope .tc-nodate h4 span,
+  :scope .ms.assets-panel .assets-browser,
+  :scope .tw .panel-appearance .ms-head,
+  :scope .wc-row.local_32e83e92d45d > .wc-bub:is(.has-cards, .bad:has(> .wc-error), :has(> *):not(:has(> :not(.wc-act, .wc-directory)))) {
+    --ws-text: inherit; --ws-ink-surface: inherit; --ws-ink-seen: inherit; --ws-muted: inherit; --ws-text2: inherit;
+    --ws-faint: inherit; --ws-hover: inherit; --ws-hover-2: inherit; --ws-surface-2: inherit; --ws-hair: inherit;
+    --ws-edge: inherit; --ws-plate: inherit; --ws-elev: inherit; --ws-elev-2: inherit; --ws-card-raised: inherit;
+    --ws-control-2: inherit; --ws-card-ink: inherit; --ws-card-text: inherit; --ws-control-ink: inherit;
+    --ws-control-2-ink: inherit; --ws-page: inherit;
+  }
+   
+  :scope .ms.assets-panel .assets-browser { --ws-accent-ink: inherit; --ws-disabled-bg: inherit; --ws-disabled-ink: inherit; }
+   
+  :scope .tw-navigation-tooltip,
+  :scope .ve-action-tip,
+  :scope .tw-toast,
+  :scope .fw-toast,
+  :scope .tw-fstoast,
+  :scope .ot-toast,
+  :scope .tf-copy-notice,
+  :scope .tw-banner,
+  :scope .tw-mine-notice,
+  :scope .tw-dragchip,
+  :scope .mt-deck-drop-label,
+  :scope .sp-drag-label,
+  :scope .wu,
+  :scope .local_fb82f250a716,
+  :scope .tkmo-today em {
+    --ws-card: var(--g-tint); --ws-control: var(--g-ctint); --ws-board: var(--g-tint);
+    --ws-card-seen: var(--ws-solid-card-seen);
+    --ws-frame-seen: var(--ws-solid-frame-seen);
+    --ws-ink-seen: var(--ws-solid-card-seen); --ws-ink-surface: var(--g-tint);
+    --ws-card-ink: var(--ws-solid-card-ink);
+    --ws-frame-ink: var(--ws-solid-frame-ink);
+    --ws-card-text: var(--ws-solid-card-ink); --ws-text: var(--ws-solid-card-ink);
+    --ws-muted: var(--ws-solid-muted);
+    --ws-faint: var(--ws-solid-faint);
+    --ws-hair: var(--ws-solid-hair);
+    --ws-edge: var(--ws-solid-edge);
+    --ws-elev: var(--g-tint); --ws-elev-2: var(--ws-card-raised);
+    --ws-accent: var(--ws-primary); --ws-on-accent: var(--ws-on-primary);
+  }
+  :scope .tw-fstoast { --ws-text: var(--ws-frame-ink); }
+  :scope .tw-toast,
+  :scope .fw-toast,
+  :scope .ot-toast,
+  :scope .tf-copy-notice { background: var(--ws-card); }
+   
+  :scope .tw-dragchip.tw-dragchip,
+  :scope .sp-drag-label,
+  :scope .mt.mt-embedded .mt-deck-drop-label { background: var(--ws-card); }
+  :scope .tw-dragchip.tw-dragchip:not([data-has-subtasks="true"]),
+  :scope .sp-drag-label,
+  :scope .mt.mt-embedded .mt-deck-drop-label {
+    border-color: var(--ws-drag-edge);
+  }
+}
+
+ 
+.tw.tw-glass .set-scrollbtn {
+  background: var(--ws-fill);
+  backdrop-filter: none;
+  border-color: var(--ws-ctrl-nline);
+  color: var(--ws-text); opacity: 1;
+}
+
+ 
+@scope ([data-glass-step]:not([data-glass-step="0"])) to ([data-glass-step="0"]) {
+  :scope .tc-day.wkend { --tc-seen: var(--g-s); background: var(--g-group); }
+  :scope .tc-day.on { --tc-seen: var(--g-s); }
+  :scope .tc-day.over { --tc-seen: var(--g-s); }
+  :scope .tc-nodate-toggle:not(.on, .over) span, :scope .ms-count, :scope .tool-tag { color: var(--ws-text); }
+  :scope .fm-tile-text small { color: var(--ws-text); }
+  :scope .local_a8c0a994d720:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .wn-compose:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .wc-field:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .tw-input:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .todo-compose:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .rm-add:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .tk-row:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .tk-note:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .we-add:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .wk-add:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .tool-search-field:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .tf-header-search-pill:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .pq-search:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .tw-psearch:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .local_78beaa1f3faf:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .assets-search:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .universal-search:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .mention-search:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .txe-search:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .wkw-quickadd:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope .todo-step-add-open:not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope input:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"]):not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope textarea:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"]):not(.g-no-edge, .qz-title-input, .rw-title-in),
+  :scope select:not([type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"]):not(.g-no-edge, .qz-title-input, .rw-title-in) {
+    border-color: var(--g-fedge, var(--g-field-line));
+  }
+  :scope .wc-input {
+    --mention-1: color-mix(in oklab, var(--itsha-grad-1) 30%, var(--g-s2, var(--g-s)));
+    --mention-2: color-mix(in oklab, var(--itsha-grad-2) 24%, var(--g-s2, var(--g-s)));
+    --mention-3: color-mix(in oklab, var(--itsha-grad-3) 24%, var(--g-s2, var(--g-s)));
+  }
+}
+
+ 
+.tw.tw-glass .mobile-workspace-menu .mlp-group.single .mlp-tile { background:transparent; box-shadow:none; border:0; }
+
+ 
+@scope (.tw:not(.tw-glass), .ws-appearance:not(.tw-glass)) to (.ws-appearance, [data-widget-opacity]) {
+  :scope .rm-group > header { backdrop-filter: none; }
+}
+
+ 
+@scope ([data-glass-step]:not([data-glass-step="0"])) to ([data-glass-step="0"]) {
+  :scope .panel-mine-list .tool-mine-filters > button,
+  :scope .panel-mine-list .tool-search > .ws-select > select {
+    background:transparent !important; border-color:transparent !important; box-shadow:none !important; backdrop-filter:none !important;
+  }
+  :scope .tool-mine-chip,
+  :scope .tool-tag,
+  :scope .panel-mine-list .ws-select::before {
+    background:color-mix(in srgb,var(--ws-card) 55%,transparent);
+    border:1px solid var(--ws-hair); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); color:var(--ws-text);
+  }
+  :scope .panel-mine-list .tool-mine-filters > button[aria-pressed="true"] .tool-mine-chip {
+    background:var(--ws-accent-soft); border-color:transparent; color:var(--ws-accent);
+  }
+  :scope .panel-mine-list .tool-search-field { border-color:var(--ws-hair) !important; }
+   
+  :scope .wc-recovery,
+  :scope .wc-compose-note,
+  :scope .pa-status { position:relative; isolation:isolate; background:transparent; }
+  :scope .wc-recovery::before,
+  :scope .wc-compose-note::before,
+  :scope .pa-status::before {
+    content:""; position:absolute; z-index:-1; pointer-events:none; inset:-16px 0 0;
+    background:var(--ws-fill);
+    -webkit-backdrop-filter:var(--ws-frost); backdrop-filter:var(--ws-frost);
+    mask-image:linear-gradient(to bottom,transparent,#000 16px);
+  }
+  :scope .widget-content-alert {
+    background:var(--ws-fill);
+    -webkit-backdrop-filter:var(--ws-frost); backdrop-filter:var(--ws-frost); border-color:var(--ws-hair);
+  }
+  :scope .wc[data-bar-stack]::after,
+  :scope .ib[data-bar-stack]::after {
+    background:var(--ws-fill);
+    mask-image:linear-gradient(to bottom,transparent,#000 16px);
+  }
+}
+
+ 
+@scope (.tw, .ws-appearance) to (.ws-appearance) {
+  :scope input:not( [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="file"], .ot-bare, .ot-heading-text, .ot-cap, .ot-find-in, .ot-textarea, .wn-seg, .wn-cell, .wn-ed-body, .wn-ed-title, .ve-inline-text, .pl-in, .stu-bare, .wt-input, .tk-input, .ww-input, .we-input, .mention-search, .sld-inline, .qz-title-input, .rw-title-in, .todo-editor-inline, .universal-field, .wn-set-in, .wc-tree-input, .local_aacaf5112329, .wr-ta, select.tw-psub):not( .pl-value select, .pl-tool-rows select, .rm-repeatpick select, .rm-leadpick select, .rm-addrow :is(input, textarea, select), .dp-type input, .tool-search input, .tf-header-search input, .assets-search input, .tw-psearch .tw-input, .pq-search input, .local_78beaa1f3faf input, .universal-search input, .txe-search input, .txe-month input, .todo-chip select, .todo-chip input, .wkw-quickadd input, .todo-step-add-open input, .todo-editor-name textarea, .wn-compose input, .wn-compose textarea, .wn-find input, .wn-source-form input, .wn-live > textarea, .local_a8c0a994d720 textarea, .wc-field textarea, .ve-heading input, .local_17b510bf4a47 :is(input, select, textarea), .support-form-group input, .txe-currency select, .dch-grid input, .b09-writing > textarea),
+  :scope textarea:not( [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="file"], .ot-bare, .ot-heading-text, .ot-cap, .ot-find-in, .ot-textarea, .wn-seg, .wn-cell, .wn-ed-body, .wn-ed-title, .ve-inline-text, .pl-in, .stu-bare, .wt-input, .tk-input, .ww-input, .we-input, .mention-search, .sld-inline, .qz-title-input, .rw-title-in, .todo-editor-inline, .universal-field, .wn-set-in, .wc-tree-input, .local_aacaf5112329, .wr-ta, select.tw-psub):not( .pl-value select, .pl-tool-rows select, .rm-repeatpick select, .rm-leadpick select, .rm-addrow :is(input, textarea, select), .dp-type input, .tool-search input, .tf-header-search input, .assets-search input, .tw-psearch .tw-input, .pq-search input, .local_78beaa1f3faf input, .universal-search input, .txe-search input, .txe-month input, .todo-chip select, .todo-chip input, .wkw-quickadd input, .todo-step-add-open input, .todo-editor-name textarea, .wn-compose input, .wn-compose textarea, .wn-find input, .wn-source-form input, .wn-live > textarea, .local_a8c0a994d720 textarea, .wc-field textarea, .ve-heading input, .local_17b510bf4a47 :is(input, select, textarea), .support-form-group input, .txe-currency select, .dch-grid input, .b09-writing > textarea),
+  :scope select:not( [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="file"], .ot-bare, .ot-heading-text, .ot-cap, .ot-find-in, .ot-textarea, .wn-seg, .wn-cell, .wn-ed-body, .wn-ed-title, .ve-inline-text, .pl-in, .stu-bare, .wt-input, .tk-input, .ww-input, .we-input, .mention-search, .sld-inline, .qz-title-input, .rw-title-in, .todo-editor-inline, .universal-field, .wn-set-in, .wc-tree-input, .local_aacaf5112329, .wr-ta, select.tw-psub):not( .pl-value select, .pl-tool-rows select, .rm-repeatpick select, .rm-leadpick select, .rm-addrow :is(input, textarea, select), .dp-type input, .tool-search input, .tf-header-search input, .assets-search input, .tw-psearch .tw-input, .pq-search input, .local_78beaa1f3faf input, .universal-search input, .txe-search input, .txe-month input, .todo-chip select, .todo-chip input, .wkw-quickadd input, .todo-step-add-open input, .todo-editor-name textarea, .wn-compose input, .wn-compose textarea, .wn-find input, .wn-source-form input, .wn-live > textarea, .local_a8c0a994d720 textarea, .wc-field textarea, .ve-heading input, .local_17b510bf4a47 :is(input, select, textarea), .support-form-group input, .txe-currency select, .dch-grid input, .b09-writing > textarea) {
+    background: var(--ws-field-material) !important;
+    border: 1px solid var(--ws-ctrl-fline) !important;
+    color: var(--g-ink, var(--ws-control-2-ink)) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: var(--ws-field-frost) !important;
+    backdrop-filter: var(--ws-field-frost) !important;
+  }
+  :scope input:not( [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="file"], .ot-bare, .ot-heading-text, .ot-cap, .ot-find-in, .ot-textarea, .wn-seg, .wn-cell, .wn-ed-body, .wn-ed-title, .ve-inline-text, .pl-in, .stu-bare, .wt-input, .tk-input, .ww-input, .we-input, .mention-search, .sld-inline, .qz-title-input, .rw-title-in, .todo-editor-inline, .universal-field, .wn-set-in, .wc-tree-input, .local_aacaf5112329, .wr-ta, select.tw-psub):not( .pl-value select, .pl-tool-rows select, .rm-repeatpick select, .rm-leadpick select, .rm-addrow :is(input, textarea, select), .dp-type input, .tool-search input, .tf-header-search input, .assets-search input, .tw-psearch .tw-input, .pq-search input, .local_78beaa1f3faf input, .universal-search input, .txe-search input, .txe-month input, .todo-chip select, .todo-chip input, .wkw-quickadd input, .todo-step-add-open input, .todo-editor-name textarea, .wn-compose input, .wn-compose textarea, .wn-find input, .wn-source-form input, .wn-live > textarea, .local_a8c0a994d720 textarea, .wc-field textarea, .ve-heading input, .local_17b510bf4a47 :is(input, select, textarea), .support-form-group input, .txe-currency select, .dch-grid input, .b09-writing > textarea):disabled,
+  :scope textarea:not( [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="file"], .ot-bare, .ot-heading-text, .ot-cap, .ot-find-in, .ot-textarea, .wn-seg, .wn-cell, .wn-ed-body, .wn-ed-title, .ve-inline-text, .pl-in, .stu-bare, .wt-input, .tk-input, .ww-input, .we-input, .mention-search, .sld-inline, .qz-title-input, .rw-title-in, .todo-editor-inline, .universal-field, .wn-set-in, .wc-tree-input, .local_aacaf5112329, .wr-ta, select.tw-psub):not( .pl-value select, .pl-tool-rows select, .rm-repeatpick select, .rm-leadpick select, .rm-addrow :is(input, textarea, select), .dp-type input, .tool-search input, .tf-header-search input, .assets-search input, .tw-psearch .tw-input, .pq-search input, .local_78beaa1f3faf input, .universal-search input, .txe-search input, .txe-month input, .todo-chip select, .todo-chip input, .wkw-quickadd input, .todo-step-add-open input, .todo-editor-name textarea, .wn-compose input, .wn-compose textarea, .wn-find input, .wn-source-form input, .wn-live > textarea, .local_a8c0a994d720 textarea, .wc-field textarea, .ve-heading input, .local_17b510bf4a47 :is(input, select, textarea), .support-form-group input, .txe-currency select, .dch-grid input, .b09-writing > textarea):disabled,
+  :scope select:not( [type="checkbox"], [type="radio"], [type="range"], [type="color"], [type="hidden"], [type="button"], [type="submit"], [type="reset"], [type="file"], .ot-bare, .ot-heading-text, .ot-cap, .ot-find-in, .ot-textarea, .wn-seg, .wn-cell, .wn-ed-body, .wn-ed-title, .ve-inline-text, .pl-in, .stu-bare, .wt-input, .tk-input, .ww-input, .we-input, .mention-search, .sld-inline, .qz-title-input, .rw-title-in, .todo-editor-inline, .universal-field, .wn-set-in, .wc-tree-input, .local_aacaf5112329, .wr-ta, select.tw-psub):not( .pl-value select, .pl-tool-rows select, .rm-repeatpick select, .rm-leadpick select, .rm-addrow :is(input, textarea, select), .dp-type input, .tool-search input, .tf-header-search input, .assets-search input, .tw-psearch .tw-input, .pq-search input, .local_78beaa1f3faf input, .universal-search input, .txe-search input, .txe-month input, .todo-chip select, .todo-chip input, .wkw-quickadd input, .todo-step-add-open input, .todo-editor-name textarea, .wn-compose input, .wn-compose textarea, .wn-find input, .wn-source-form input, .wn-live > textarea, .local_a8c0a994d720 textarea, .wc-field textarea, .ve-heading input, .local_17b510bf4a47 :is(input, select, textarea), .support-form-group input, .txe-currency select, .dch-grid input, .b09-writing > textarea):disabled {
+    background: var(--ws-ctrl-dis-bg) !important;
+    color: var(--ws-ctrl-dis-ink) !important;
+    -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  }
+   
+  :scope .todo-compose,
+  :scope .rm-add,
+  :scope .tk-row,
+  :scope .tk-note,
+  :scope .we-add,
+  :scope .wk-add,
+  :scope .tool-search-field,
+  :scope .tf-header-search-pill,
+  :scope .pq-search,
+  :scope .tw-psearch,
+  :scope .local_78beaa1f3faf,
+  :scope .assets-search,
+  :scope .universal-search,
+  :scope .mention-search,
+  :scope .txe-search,
+  :scope .wkw-quickadd,
+  :scope .todo-step-add-open,
+  :scope .wt-text-row,
+  :scope .local_a8c0a994d720,
+  :scope .wn-compose,
+  :scope .set-savename,
+  :scope .tw-spaceinput,
+  :scope .b09-writing,
+  :scope .wt-filters,
+  :scope .to-segments,
+  :scope .tw-seg,
+  :scope .tw-ptabs,
+  :scope .tc-modes,
+  :scope .todo-views,
+  :scope .wkw-seg,
+  :scope .wk-seg,
+  :scope .trn-segment,
+  :scope .tkk-seg,
+  :scope .pt-tabs,
+  :scope .ot-seg,
+  :scope .cv-seg,
+  :scope .mlp-group,
+  :scope .fpop-seg,
+  :scope .fpop-steps,
+  :scope .set-seg,
+  :scope .sl-seg,
+  :scope .pa-seg,
+  :scope .qz-tabs,
+  :scope .qz-paper-seg,
+  :scope .tlm-seg,
+  :scope .ra-speeds,
+  :scope .b09-writer-stages {
+    background: var(--ws-field-material) !important;
+    border: 1px solid var(--ws-ctrl-fline) !important;
+    box-shadow: none !important;
+    backdrop-filter: none;
+    color: var(--g-ink, var(--ws-control-2-ink));
+  }
+  :scope .local_a8c0a994d720,
+  :scope .wn-compose,
+  :scope .todo-compose,
+  :scope .rm-add,
+  :scope .tk-row,
+  :scope .tk-note,
+  :scope .we-add,
+  :scope .wk-add,
+  :scope .wt-text-row,
+  :scope .b09-writing,
+  :scope .tool-search-field {
+    position: relative; isolation: isolate; background: transparent !important;
+  }
+  :scope .local_a8c0a994d720::before,
+  :scope .wn-compose::before,
+  :scope .todo-compose::before,
+  :scope .rm-add::before,
+  :scope .tk-row::before,
+  :scope .tk-note::before,
+  :scope .we-add::before,
+  :scope .wk-add::before,
+  :scope .wt-text-row::before,
+  :scope .b09-writing::before,
+  :scope .tool-search-field::before {
+    content: ""; background: var(--ws-field-material) !important; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
+    -webkit-backdrop-filter: var(--ws-field-frost) !important; backdrop-filter: var(--ws-field-frost) !important;
+  }
+  :scope .tf-header-search-pill,
+  :scope .pq-search,
+  :scope .tw-psearch,
+  :scope .local_78beaa1f3faf,
+  :scope .assets-search,
+  :scope .universal-search,
+  :scope .mention-search,
+  :scope .txe-search,
+  :scope .wkw-quickadd,
+  :scope .todo-step-add-open,
+  :scope .set-savename,
+  :scope .tw-spaceinput,
+  :scope .wt-filters,
+  :scope .to-segments,
+  :scope .tw-seg,
+  :scope .tw-ptabs,
+  :scope .tc-modes,
+  :scope .todo-views,
+  :scope .wkw-seg,
+  :scope .wk-seg,
+  :scope .trn-segment,
+  :scope .tkk-seg,
+  :scope .pt-tabs,
+  :scope .ot-seg,
+  :scope .cv-seg,
+  :scope .mlp-group,
+  :scope .fpop-seg,
+  :scope .fpop-steps,
+  :scope .set-seg,
+  :scope .sl-seg,
+  :scope .pa-seg,
+  :scope .qz-tabs,
+  :scope .qz-paper-seg,
+  :scope .tlm-seg,
+  :scope .ra-speeds,
+  :scope .b09-writer-stages {
+    -webkit-backdrop-filter: var(--ws-field-frost) !important; backdrop-filter: var(--ws-field-frost) !important;
+  }
+  :scope .local_a8c0a994d720 textarea:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .local_a8c0a994d720 input:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .wn-compose textarea:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .wn-compose input:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .todo-compose-main textarea:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .todo-compose-main input:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .rm-addrow textarea:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .rm-addrow input:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .b09-writing textarea:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]),
+  :scope .b09-writing input:not([type="checkbox"], [type="range"], [type="radio"], [type="file"], [type="color"]) {
+    background: transparent !important; border: 0 !important; box-shadow: none !important;
+    -webkit-backdrop-filter: none; backdrop-filter: none; color: var(--g-ink, var(--ws-text)) !important;
+  }
+  :scope input::placeholder,
+  :scope textarea::placeholder { color: var(--g-secondary, var(--ws-muted)) !important; opacity: 1 !important; }
+  :scope input:disabled:not([type="range"], [type="radio"], [type="checkbox"], [type="hidden"], [type="file"]),
+  :scope textarea:disabled:not([type="range"], [type="radio"], [type="checkbox"], [type="hidden"], [type="file"]),
+  :scope select:disabled:not([type="range"], [type="radio"], [type="checkbox"], [type="hidden"], [type="file"]) {
+    color: var(--ws-ctrl-dis-ink) !important;
+    opacity: 1;
+  }
+
+   
+  :scope .wt-filters > button:not(:disabled, [aria-disabled="true"]),
+  :scope .wt-filters > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wt-filters > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .to-segments > button:not(:disabled, [aria-disabled="true"]),
+  :scope .to-segments > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .to-segments > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-ptabs > button:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-ptabs > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-ptabs > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tc-modes > button:not(:disabled, [aria-disabled="true"]),
+  :scope .tc-modes > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tc-modes > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .todo-views > button:not(:disabled, [aria-disabled="true"]),
+  :scope .todo-views > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .todo-views > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wkw-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .wkw-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wkw-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wk-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .wk-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wk-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .trn-segment > button:not(:disabled, [aria-disabled="true"]),
+  :scope .trn-segment > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .trn-segment > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tkk-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .tkk-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tkk-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pt-tabs > button:not(:disabled, [aria-disabled="true"]),
+  :scope .pt-tabs > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pt-tabs > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ot-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .ot-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ot-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .cv-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .cv-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .cv-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-steps > button:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-steps > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-steps > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .set-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .set-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .set-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .sl-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .sl-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .sl-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pa-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .pa-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pa-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-tabs > button:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-tabs > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-tabs > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-paper-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-paper-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-paper-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tlm-seg > button:not(:disabled, [aria-disabled="true"]),
+  :scope .tlm-seg > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tlm-seg > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ra-speeds > button:not(:disabled, [aria-disabled="true"]),
+  :scope .ra-speeds > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ra-speeds > [role="radio"]:not(:disabled, [aria-disabled="true"]),
+  :scope .b09-writer-stages > button:not(:disabled, [aria-disabled="true"]),
+  :scope .b09-writer-stages > [role="tab"]:not(:disabled, [aria-disabled="true"]),
+  :scope .b09-writer-stages > [role="radio"]:not(:disabled, [aria-disabled="true"]) {
+    background: transparent !important; border-color: transparent !important; box-shadow: none !important;
+    color: var(--g-secondary, var(--ws-muted)) !important;
+  }
+  :scope .wt-filters > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .wt-filters > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wt-filters > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wt-filters > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .to-segments > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .to-segments > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .to-segments > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .to-segments > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-ptabs > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-ptabs > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-ptabs > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tw-ptabs > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tc-modes > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .tc-modes > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tc-modes > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tc-modes > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .todo-views > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .todo-views > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .todo-views > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .todo-views > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wkw-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .wkw-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wkw-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wkw-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wk-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .wk-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wk-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .wk-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .trn-segment > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .trn-segment > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .trn-segment > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .trn-segment > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tkk-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .tkk-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tkk-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tkk-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pt-tabs > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .pt-tabs > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pt-tabs > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pt-tabs > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ot-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .ot-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ot-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ot-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .cv-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .cv-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .cv-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .cv-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-steps > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-steps > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-steps > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .fpop-steps > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .set-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .set-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .set-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .set-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .sl-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .sl-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .sl-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .sl-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pa-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .pa-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pa-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .pa-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-tabs > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-tabs > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-tabs > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-tabs > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-paper-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-paper-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-paper-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .qz-paper-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tlm-seg > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .tlm-seg > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tlm-seg > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .tlm-seg > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ra-speeds > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .ra-speeds > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ra-speeds > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .ra-speeds > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .b09-writer-stages > .on:not(:disabled, [aria-disabled="true"]),
+  :scope .b09-writer-stages > [aria-pressed="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .b09-writer-stages > [aria-selected="true"]:not(:disabled, [aria-disabled="true"]),
+  :scope .b09-writer-stages > [aria-checked="true"]:not(:disabled, [aria-disabled="true"]) {
+    background: var(--ws-segment-material) !important; color: var(--g-segment-accent, var(--ws-accent-ink)) !important;
+    box-shadow: 0 1px 2px rgb(0 0 0 / .12) !important; font-weight: 600;
+  }
+
+   
+  :scope .tw-btn:not(.tw-btn-primary, .tw-gate-danger, .tw-premove-confirm, .assets-delete-confirm):not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .stu-btn:not(.primary, .ghost, .danger):not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .mk-secondary:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .ot-secondary:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .ww-edit:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .to-general:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wt-target-detail:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .pn-addbtn:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wkw-addbtn:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wk-addset:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .tw-chip:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .stu-chip:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .pk-chip:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .picker-chip:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .set-custom:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .set-pick:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .set-sndpick:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .ms-presets-btn:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .set-scrollbtn:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wc-recovery button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wc-earlier:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .qz-stepper button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wn-stepper button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wkw-step button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wkw-chips button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .todo-chip:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .task-weekdays button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .task-alerts button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .task-tag-filter:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .task-smart-filter:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wk-confirm button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wk-summary button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .ready-controls button:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wn-compose-close:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .wn-add-mic:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .tf-no:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .tf-create:not(.primary, .tw-btn-primary):not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .tw-create-cancel:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .tw-ask-no:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])),
+  :scope .rename-list-cancel:not(.on, .active, [aria-pressed="true"], [aria-selected="true"], [aria-checked="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]):not(:is(.wt-filters, .to-segments, .tw-seg, .tw-ptabs, .tc-modes, .todo-views, .wkw-seg, .wk-seg, .trn-segment, .tkk-seg, .pt-tabs, .ot-seg, .cv-seg, .fpop-seg, .fpop-steps, .set-seg, .sl-seg, .pa-seg, .qz-tabs, .qz-paper-seg, .tlm-seg, .ra-speeds, .b09-writer-stages) > :is(button, [role="tab"], [role="radio"])) {
+    background: var(--ws-neutral-material) !important;
+    border: 1px solid var(--ws-ctrl-nline) !important;
+    color: var(--g-ink, var(--ws-text)) !important; box-shadow: none !important; opacity: 1;
+  }
+  :scope .tw-btn:not(.tw-btn-primary):hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .stu-btn:not(.primary, .ghost):hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .pn-addbtn:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .wkw-addbtn:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .wk-addset:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .tw-chip:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .stu-chip:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .pk-chip:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .picker-chip:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .tf-no:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]),
+  :scope .wn-compose-close:hover:not(:disabled, [aria-disabled="true"], .on, [aria-pressed="true"]) {
+    filter: brightness(calc(.96 + .12 * var(--ws-scope-dark)));
+  }
+  :scope .tw-btn > svg,
+  :scope .stu-btn > svg,
+  :scope .tf-menu > svg,
+  :scope .tf-gear > svg,
+  :scope .tf-x > svg,
+  :scope .tf-tool > svg,
+  :scope .stu-icon > svg,
+  :scope .tw-ph-max > svg,
+  :scope .tw-ph-x > svg,
+  :scope .tw-tab-add > svg,
+  :scope .pn-addbtn > svg { color: inherit !important; }
+  :scope .tf-menu:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .tf-gear:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .tf-x:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .tf-tool:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .stu-icon:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .tw-ph-max:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .tw-ph-x:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .tw-tab-add:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .local_36643279a481:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .mention-at:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .local_baa23ce8b766:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .wr-mic:not(.on):not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .wr-clip:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]),
+  :scope .workspace-info-button:not(.on, [aria-pressed="true"], [aria-expanded="true"], :disabled, [aria-disabled="true"]) {
+    color: var(--g-ink, var(--ws-text)) !important;
+  }
+   
+  :scope button:disabled:not(.mt-arw, .tw-picker-item-hit, [aria-busy="true"]),
+  :scope button[aria-disabled="true"]:not(.mt-arw, .tw-picker-item-hit, [aria-busy="true"]),
+  :scope [role="button"]:disabled:not(.mt-arw, [aria-busy="true"]),
+  :scope [role="button"][aria-disabled="true"]:not(.mt-arw, [aria-busy="true"]) {
+    background: var(--ws-ctrl-dis-bg) !important;
+    color: var(--ws-ctrl-dis-ink) !important;
+    border: 1px solid var(--ws-ctrl-fline) !important;
+    opacity: 1 !important; box-shadow: none !important; filter: none; transform: none;
+  }
+  :scope button:disabled:not(.mt-arw, .tw-picker-item-hit, [aria-busy="true"]) svg,
+  :scope button[aria-disabled="true"]:not(.mt-arw, .tw-picker-item-hit, [aria-busy="true"]) svg,
+  :scope [role="button"]:disabled:not(.mt-arw, [aria-busy="true"]) svg,
+  :scope [role="button"][aria-disabled="true"]:not(.mt-arw, [aria-busy="true"]) svg { color: inherit !important; opacity: 1; }
+}
+
+ 
+.tw.tw-glass.tw-unified-nav .workspace-drawer-frame > :is(.ms.assets-panel,.ms.panel-appearance,.tw-picker),
+.tw.tw-glass.tw-unified-nav .workspace-appearance-host > .ms.menu-appearance {
+  --ws-field-frost:none;
+}
+ 
+.tw.tw-glass.tw-unified-nav .ms :is(.set-imgpop,.ms-presetmenu) {
+  background-color:var(--g-s1,var(--ws-card));
+  backdrop-filter:none;
+}
+
+ 
+ 
+@property --ws-picture-x { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --ws-picture-y { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.tw.tw-unified-nav [data-frost-picture="::before"]::before {
+  --ws-picture-x: inherit; --ws-picture-y: inherit;
+}
+ 
+.tw.tw-unified-nav :is(.tw-panel,.tw-pb-tab)[data-frost-picture="::before"]::before { --ws-picture-tint: transparent; }
+.tw.tw-unified-nav.tw-mobile .tw-pb-tab[data-frost-picture="::before"][data-kb-owner]::before {
+  --ws-picture-tint: color-mix(in srgb, var(--ws-card) var(--ws-surface-opacity), var(--ws-board));
+}
+.tw.tw-unified-nav :is(.tw-workspace-navbar,.workspace-navbar-reveal-area)[data-frost-picture="::before"]::before { --ws-picture-tint: var(--ws-navbar-fill); }
+.tw.tw-unified-nav .tw-empty-card[data-frost-picture="self"] {
+  --ws-picture-tint: color-mix(in srgb, var(--g-tint, var(--ws-card)) calc(min(var(--ws-sheet-alpha), .84) * 100%), transparent);
+}
+.tw.tw-unified-nav :is(.tw-guest-banner,.tw-offline-header)[data-frost-picture="self"] { --ws-picture-tint: var(--ws-well); }
+.tw.tw-unified-nav .mt[data-frost-picture="self"] { --ws-picture-tint: var(--mt-bg); }
+@media not all and (prefers-reduced-transparency: reduce) {
+.tw.tw-unified-nav.tw-glass :is(.tw-panel,.tw-pb-tab,.tw-workspace-navbar,.workspace-navbar-reveal-area)[data-frost-picture="::before"]::before,
+.tw.tw-unified-nav.tw-glass :is(.tw-empty-card,.tw-guest-banner,.tw-offline-header,.mt)[data-frost-picture="self"] {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  background-image: linear-gradient(var(--ws-picture-tint), var(--ws-picture-tint)), var(--ws-picture-image) !important;
+  background-position: 0 0, var(--ws-picture-x) var(--ws-picture-y) !important;
+  background-size: 100% 100%, var(--ws-picture-size) !important;
+  background-origin: border-box !important;
+  background-repeat: no-repeat !important;
+}
+}

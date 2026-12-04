@@ -1,0 +1,21 @@
+ 
+.pn-lib-sheet .pl-row { cursor: default; }
+.pn-lib-seg { gap: 6px; padding: 6px; }
+.pn-lib-seg button { flex: 1; min-height: 30px; border: 1px solid var(--ws-hair); border-radius: 8px; background: none; color: var(--ws-muted); font: inherit; font-size: calc(0.75rem * var(--ws-font-scale, 1)); cursor: pointer; }
+.pn-lib-seg button[aria-checked="true"] { border-color: var(--ws-primary); background: color-mix(in srgb, var(--ws-primary) 12%, transparent); color: var(--ws-text); }
+.pn-lib-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; margin: 8px 0 4px; }
+.pn-lib-actions :is(.tf-no, .tf-go) { display: inline-flex; align-items: center; justify-content: center; min-height: 30px; padding: 0 12px; border-radius: 8px; font: inherit; font-size: calc(0.75rem * var(--ws-font-scale, 1)); cursor: pointer; }
+.pn-lib-actions .tf-no { border: 1px solid var(--ws-hair); background: none; color: var(--ws-muted); }
+.pn-lib-actions .tf-go { border: 0; background: var(--ws-primary); color: var(--ws-on-primary); }
+.pn-lib-actions :is(.tf-go, .tf-no):disabled { opacity: .5; cursor: default; }
+.pn-lib-row { cursor: default; flex-wrap: wrap; }
+.pn-lib-row .pl-label { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.pn-lib-row > small { flex-basis: 100%; color: var(--ws-danger, #e5484d); }
+.pn-lib-edit { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; }
+.pn-lib-edit + .pl-row, .pl-row + .pn-lib-edit { border-top: 1px solid var(--ws-hair); }
+.pn-lib-in { min-height: 30px; padding: 4px 8px; border: 1px solid var(--ws-hair); border-radius: 8px; background: var(--ws-card, transparent); color: var(--ws-text); font: inherit; font-size: calc(0.8125rem * var(--ws-font-scale, 1)); }
+.pn-lib-empty { margin: 0; padding: 10px 12px; color: var(--ws-muted); font-size: calc(0.75rem * var(--ws-font-scale, 1)); }
+.pn-lib-error { margin: 6px 4px 0; color: var(--ws-danger, #e5484d); font-size: calc(0.75rem * var(--ws-font-scale, 1)); }
+@media (pointer: coarse) { .pn-lib-in { font-size: max(16px, calc(1rem * var(--ws-font-scale, 1))); } }
+ 
+.tw-subhead { padding: 6px 10px 2px; font-size: calc(0.65625rem * var(--ws-font-scale, 1)); font-weight: calc(var(--ws-weight, 400) + 150); letter-spacing: .02em; text-transform: uppercase; color: var(--ws-muted); }

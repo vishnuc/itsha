@@ -1,0 +1,4 @@
+ 
+:root[data-ws-touch] [data-press="dim"] { opacity: .55 !important; }
+:root[data-ws-touch] [data-press="big"] { opacity: .8 !important; }
+:root[data-ws-touch] [data-press="row"] { background-color: var(--ws-hover-2, color-mix(in srgb, currentColor 10%, transparent)) !important; }

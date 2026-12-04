@@ -1,0 +1,3 @@
+ 
+.pc-month-note { color:var(--ws-muted); margin:10px 12px; font-size:.75rem; line-height:1.5; }
+@container maker (max-width:380px) { .pc-month-note { margin-inline:10px; } }

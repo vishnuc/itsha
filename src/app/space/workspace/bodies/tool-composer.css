@@ -1,0 +1,13 @@
+.tool-compose-options { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows .18s ease-out, opacity .18s ease-out; }
+.tool-compose-options[data-open] { grid-template-rows: 1fr; opacity: 1; }
+.tool-compose-options-inner { min-height: 0; overflow: hidden; }
+.wt-add:has(> .tool-compose-options) { flex-direction: column; align-items: stretch; gap: 0; }
+.wt-add > .tool-compose-options { width: 100%; }
+.rm-add:has(> .tool-compose-options) { gap: 0; }
+.rm-add > .tool-compose-options { transition-duration: .24s; }
+.rm-add > .tool-compose-options[data-open] { transition-duration: .28s; transition-timing-function: ease-in-out; }
+.rm-add .tool-compose-options-inner > .rm-chips { padding-top: 6px; }
+.tk-add:has(> .tool-compose-options) { gap: 0; }
+.tk-add:has(> .tool-compose-options) > * + :is(.tk-log-date, .tk-chips, .tk-row) { margin-top: 7px; }
+.tk-add .tool-compose-options-inner > * { margin-top: 7px; }
+@media (prefers-reduced-motion: reduce) { .tool-compose-options { transition: none !important; } }

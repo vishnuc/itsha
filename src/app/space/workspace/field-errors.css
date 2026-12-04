@@ -1,0 +1,50 @@
+ 
+:is(.tw, .ws-appearance) :is(input, textarea, select)[aria-invalid="true"],
+:is(.tw, .ws-appearance) :is(.tw-psearch, .tool-search-field, .wt-text-row, .todo-compose-main, .rm-addrow, .todo-editor-name, .wkw-quickadd, .wc-field):has(> :is(input, textarea)[aria-invalid="true"]),
+:is(.tw, .ws-appearance) .support-form-group:has(input[aria-invalid="true"]) {
+  outline: 1px solid var(--ws-danger);
+  outline-offset: -1px;
+}
+ 
+:is(.tw, .ws-appearance) :is(.tw-psearch, .tool-search-field, .wt-text-row, .todo-compose-main, .rm-addrow, .todo-editor-name, .wkw-quickadd, .wc-field) > :is(input, textarea)[aria-invalid="true"],
+:is(.tw, .ws-appearance) .support-form-group input[aria-invalid="true"] { outline: 0; }
+ 
+:is(.tw, .ws-appearance) .pl-in[aria-invalid="true"] { outline-offset: 4px; border-radius: 4px; }
+ 
+:is(.tw, .ws-appearance) .ws-field-group { display: inline-flex; min-width: 0; border-radius: 9px; }
+:is(.tw, .ws-appearance) .ws-field-list { border-radius: 10px; }
+:is(.tw, .ws-appearance) :is(.ws-field-group, .ws-field-list)[aria-invalid="true"] { outline: 1px solid var(--ws-danger); outline-offset: 2px; }
+
+ 
+.ws-field-error {
+  display: block;
+  margin: 4px 0 0;
+  padding: 0;
+  color: var(--ws-danger);
+  font-size: calc(0.6875rem * var(--ws-font-scale, 1));
+  font-weight: var(--ws-weight, 400);
+  line-height: 1.4;
+  letter-spacing: 0;
+  text-transform: none;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+ 
+:is(.tw-create-basics label, .tw-pfield, .local_cdd2cf31f2ed, .todo-create-fields, .rename-list-field, .rm-edfield, .rm-editor, .local_17b510bf4a47) > .ws-field-error { margin-top: -1px; }
+ 
+:is(.sl-nameform, .ms-psave):has(> .ws-field-error) { flex-wrap: wrap; row-gap: 0; }
+ 
+.sl-nameform > input:has(~ .ws-field-error) { flex: 1 1 0; }
+:is(.sl-nameform, .rm-menupick, .ms-psave, .pn-send) > .ws-field-error { flex-basis: 100%; }
+ 
+.ws-field-error.wf-pickerror { margin: -2px 8px 6px; }
+ 
+.wf-add + .ws-field-error { margin: -6px 0 8px; padding: 0 8px; }
+ 
+.support-compose > .ws-field-error { margin: 4px 6px 0; }
+ 
+.ws-field-error.todo-editor-fielderror { margin: -6px 0 0; padding: 0 4px; font-size: calc(0.75rem * var(--ws-font-scale, 1)); }
+ 
+.ws-field-error.pl-error { margin: -4px 0 0; padding: 0 14px 10px; }
+.ws-field-error.pl-error + :is(.pl-row, .pl-fold) { border-top: 1px solid var(--ws-hair); }

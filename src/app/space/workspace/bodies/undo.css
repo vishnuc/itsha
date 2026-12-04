@@ -1,0 +1,28 @@
+ 
+.wu { flex: none; display: flex; align-items: center; gap: 8px; margin: 0 10px 6px;
+  padding: 5px 6px 5px 11px; border-radius: 999px; background: var(--ws-surface-2);
+  border: 1px solid var(--ws-hair); font-size: calc(0.71875rem * var(--ws-font-scale, 1)); color: var(--ws-muted);
+  animation: wu-in .16s ease-out; }
+@keyframes wu-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .wu { animation: none; } }
+.wu-text { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.wu-btn { flex: none; border: 0; background: var(--ws-primary); color: var(--ws-on-primary);
+  border-radius: 999px; padding: 3px 12px; font: inherit; font-size: calc(0.6875rem * var(--ws-font-scale, 1)); cursor: pointer;
+  font-weight: calc(var(--ws-weight) + 100); }
+.wu-btn:disabled { opacity: .55; cursor: default; }
+.wu-x { flex: none; border: 0; background: none; padding: 0 4px; font: inherit; font-size: calc(0.6875rem * var(--ws-font-scale, 1));
+  line-height: 1; color: var(--ws-faint); cursor: pointer; }
+.wu-x:hover { color: var(--ws-text); }
+
+ 
+.wu { align-self: center; width: fit-content; max-width: calc(100% - 20px); box-sizing: border-box; margin: 0 auto 8px;
+  gap: 4px; padding: 4px 4px 4px 14px; border: 0; border-radius: 12px; background: var(--ws-text); color: var(--ws-card);
+  font-size: calc(0.75rem * var(--ws-font-scale, 1)); box-shadow: 0 6px 20px -6px color-mix(in srgb, #000 40%, transparent); }
+.wu-text { padding-right: 6px; }
+.wu-btn { padding: 5px 10px; border-radius: 8px; background: transparent;
+  color: color-mix(in srgb, var(--ws-primary) 55%, var(--ws-card)); font-size: calc(0.75rem * var(--ws-font-scale, 1)); font-weight: calc(var(--ws-weight) + 200); }
+.wu-btn:hover:not(:disabled) { background: color-mix(in srgb, var(--ws-card) 14%, transparent); }
+.wu-x { display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border-radius: 8px;
+  color: color-mix(in srgb, var(--ws-card) 65%, transparent); font-size: calc(0.6875rem * var(--ws-font-scale, 1)); }
+.wu-x:hover { color: var(--ws-card); background: color-mix(in srgb, var(--ws-card) 14%, transparent); }
+@media (pointer: coarse) { .wu-btn { min-height: 40px; padding-inline: 14px; } .wu-x { width: 40px; height: 40px; } }

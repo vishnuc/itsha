@@ -1,0 +1,56 @@
+ 
+.rm .rm-calendar-scroll { display:flex; flex-direction:column; overflow:hidden; padding:0; }
+.rm .rm-calendar-scroll > .rmc { flex:1; min-height:0; width:100%; max-width:none; margin:0; }
+.rmc .tc-day.today .tc-num { background:var(--ws-primary); color:var(--ws-on-primary); }
+.rmc .tc-num { border:0; font-family:inherit; cursor:pointer; }
+.rmc .tc-day.on { box-shadow:none; background:color-mix(in srgb,var(--ws-primary) 9%,transparent); }
+.rmc .tc-day.over { background:var(--ws-primary-soft); box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--ws-primary) 50%,transparent); }
+.rmc .tc-dots i { background:var(--ws-primary); }
+.rmc .tc-dots i.future { background:color-mix(in srgb,var(--ws-primary) 45%,transparent); }
+.rmc .tc-dots i.late { background:var(--ws-danger); }
+.rmc .tc-dots i.done { background:transparent; }
+.rmc-chip { display:flex; flex-direction:column; align-items:stretch; gap:2px; min-width:0; width:100%; padding:4px 6px; border:0; border-radius:7px;
+  background:color-mix(in srgb,var(--ws-control-2) 70%,transparent); color:var(--ws-text); font:inherit; line-height:1.25; text-align:left; cursor:pointer; }
+.rmc-chip > span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:calc(.71875rem * var(--ws-font-scale,1)); }
+.rmc-chip small { display:flex; align-items:center; gap:4px; color:var(--ws-muted); font-size:calc(.625rem * var(--ws-font-scale,1)); font-variant-numeric:tabular-nums; }
+.rmc-chip small svg { flex:none; width:10px; height:10px; }
+.rmc-chip.late small { color:var(--ws-danger); }
+.rmc-chip.future { background:color-mix(in srgb,var(--ws-control-2) 35%,transparent); }
+.rmc-chip.future > span { color:var(--ws-muted); }
+.rmc-chip.done > span { text-decoration:line-through; color:var(--ws-muted); }
+.rmc-chip:hover { background:var(--ws-hover); }
+.rmc.tc-week .rmc-chip > span { white-space:normal; overflow-wrap:anywhere; }
+.rmc-daypop { width:min(400px,calc(100vw - 16px)); max-height:min(560px,calc(100dvh - 16px)); overscroll-behavior:contain; }
+.rmc-daypop .tc-daypop-head { flex-wrap:wrap; }
+.rmc-daypop .tc-daypop-head strong { flex:1; min-width:0; }
+.rmc-daypop .tc-daypop-head button { flex:none; }
+.rmc-daypop .rm-acts { opacity:1; }
+.rmc-daypop .rm-text { -webkit-line-clamp:unset; line-clamp:unset; }
+.rmc-daypop .rm-line { flex-wrap:wrap; }
+.rmc-daypop .rm-main { flex-basis:50%; }
+.rmc-daypop .rm-acts { margin-left:auto; }
+.rmc-rows, .rmc-projected { list-style:none; margin:0; padding:0; }
+.rmc-none { margin:8px 4px; color:var(--ws-muted); font-size:calc(.78125rem * var(--ws-font-scale,1)); }
+.rmc-projected li { display:flex; align-items:center; gap:10px; min-height:44px; padding:6px 8px; color:var(--ws-muted); font-size:calc(.8125rem * var(--ws-font-scale,1)); }
+.rmc-projected li > span:nth-child(2) { flex:1; min-width:0; overflow-wrap:anywhere; }
+.rmc-projected li small { display:block; margin-top:2px; font-size:calc(.71875rem * var(--ws-font-scale,1)); font-variant-numeric:tabular-nums; }
+.rmc-ghost { display:grid; place-items:center; flex:none; width:18px; height:18px; box-sizing:border-box; border-radius:50%; border:1.5px dashed var(--ws-edge); }
+.done > .rmc-ghost { border-style:solid; background:var(--ws-primary); border-color:var(--ws-primary); color:var(--ws-on-primary); }
+.rmc-ghost svg { width:11px; height:11px; }
+.rmc-daypop.list-dragging [data-list-source=true] { opacity:.45; }
+.rmc-daypop.list-dragging, .rmc-daypop.list-dragging * { cursor:grabbing!important; }
+.rmc-status { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+@media (pointer:coarse) {
+  .rmc-chip { min-height:44px; }
+  .rmc-daypop .tc-daypop-add { min-height:44px; }
+}
+
+ 
+:where(:root[data-ws-touch]) :is(.rmc-chip,.rmc-daypop .tc-daypop-add) { position: relative; }
+:where(:root[data-ws-touch]) :is(.rmc-chip,.rmc-daypop .tc-daypop-add)::after { content: ""; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; }
+
+ 
+.rm[data-calendar] > :not(.rm-stage) { width:auto; max-width:none; margin-inline:12px; box-sizing:border-box; }
+@container (min-width:1600px) {
+  .rm[data-calendar] > :not(.rm-stage) { width:calc(100% - 24px); max-width:1416px; margin-inline:auto; }
+}

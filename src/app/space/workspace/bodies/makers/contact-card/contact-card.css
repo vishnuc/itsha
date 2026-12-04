@@ -1,0 +1,18 @@
+ 
+.cc-stage { display:flex; flex-direction:column; align-items:center; gap:20px; min-width:0; }
+.cc-art { width:100%; max-width:420px; padding:clamp(16px,5cqi,28px); border:1px solid var(--ws-hair); border-radius:16px; overflow-wrap:anywhere; box-shadow:var(--stu-lift); }
+.cc-light { background:#fff; color:#17212b; }
+.cc-dark { background:#20242a; color:#fff; }
+.cc-navy { background:#183153; color:#fff; }
+.cc-logo { display:block; width:64px; height:64px; object-fit:contain; object-position:left; margin-bottom:24px; }
+.cc-art header { margin-bottom:24px; }
+.cc-art h2 { font-size:24px; font-weight:600; line-height:1.2; margin:0 0 8px; }
+.cc-art header p { font-size:14px; line-height:1.5; opacity:.8; margin:0; }
+.cc-contact-group { border-top:1px solid color-mix(in srgb,currentColor 16%,transparent); padding:16px 0 12px; }
+.cc-contact-group h3 { margin:0 0 6px; font-size:10px; font-weight:500; letter-spacing:.1em; text-transform:uppercase; opacity:.65; }
+.cc-contact-group p { margin:0; font-size:14px; line-height:1.6; white-space:pre-wrap; }
+.cc-contact-group a { position:relative; display:block; padding-block:8px; color:inherit; text-decoration:underline; text-underline-offset:3px; }
+:where(:root[data-ws-touch]) .cc-contact-group a::after { content:""; position:absolute; inset-inline:0; top:50%; height:max(100%,44px); transform:translateY(-50%); }
+@media (hover:none) { .cc-contact-group a::after { content:""; position:absolute; inset-inline:0; top:50%; height:max(100%,44px); transform:translateY(-50%); } }
+.cc-qr { display:grid; justify-items:center; gap:12px; width:100%; min-width:0; }
+.cc-qr img { display:block; width:min(240px,100%); height:auto; background:#fff; }

@@ -1,0 +1,94 @@
+ 
+.tkf { display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 5cqi, 28px); width: 100%; }
+.tkf-top { display: flex; align-items: center; justify-content: center; gap: clamp(18px, 6cqi, 44px); width: 100%; }
+@container (max-width: 360px) { .tkf-top { flex-direction: column; text-align: center; gap: 22px; } .tkf-top .tkf-words { align-items: center; }
+   
+  .tkf-num, .tkf-stack { justify-items: center; } .tkf-line { contain: none; } .tkf-streak { white-space: nowrap; } }
+
+.tkf-pic { position: relative; flex: none; display: grid; place-items: center; padding: 0; border: 0; border-radius: 30px; background: none; color: inherit;
+  font: inherit; cursor: default; }
+button.tkf-pic { cursor: pointer; transition: transform .15s ease; }
+button.tkf-pic:hover .tkf-add { transform: translateX(-50%) translateY(-2px); }
+button.tkf-pic:active { transform: scale(.97); }
+button.tkf-pic:disabled { cursor: progress; }
+.tkf-add { position: absolute; left: 50%; bottom: -10px; transform: translateX(-50%); padding: 3px 11px; border-radius: 999px; background: var(--tk-accent); color: var(--tk-on-accent);
+  font-size: calc(0.75rem * var(--ws-font-scale, 1)); line-height: calc(1.125rem * var(--ws-font-scale, 1)); font-weight: calc(var(--ws-weight) + 300); white-space: nowrap; font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 3px color-mix(in srgb, var(--ws-text) 22%, transparent); transition: transform .15s ease; }
+
+ 
+.tkf-bottle { display: block; width: clamp(92px, 25cqi, 132px); height: auto; overflow: visible; }
+.tkf-glass { fill: color-mix(in srgb, var(--tk-accent) 7%, var(--ws-card)); }
+.tkf-outline { fill: none; stroke: color-mix(in srgb, var(--tk-accent) 42%, var(--ws-edge)); stroke-width: 2.5; }
+.tkf-cap { fill: color-mix(in srgb, var(--tk-accent) 55%, var(--ws-text)); }
+.tkf-shine { fill: #fff; opacity: .28; }
+.tkf-level { transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+ 
+.tkf-dial { display: block; width: clamp(128px, 34cqi, 184px); height: auto; overflow: visible; }
+.tkf-track { fill: none; stroke: color-mix(in srgb, var(--tk-accent) 15%, transparent); stroke-width: 11; }
+.tkf-arc { fill: none; stroke: var(--tk-accent); stroke-width: 11; stroke-linecap: round; transition: stroke-dasharray .8s cubic-bezier(.2,.8,.2,1); }
+.tkf-arc.lap { stroke: color-mix(in srgb, var(--tk-accent) 70%, var(--ws-text)); }
+
+ 
+.tkf-words { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; }
+.tkf-pct { font-size: calc(0.78125rem * var(--ws-font-scale, 1)); font-weight: calc(var(--ws-weight) + 300); color: var(--tk-accent-ink); font-variant-numeric: tabular-nums; }
+.tkf-num { font-size: calc(clamp(2.125rem, 11cqi, 3.625rem) * var(--ws-font-scale, 1)); line-height: 1.02; letter-spacing: -.03em; font-weight: calc(var(--ws-weight) + 300);
+  color: var(--ws-text); font-variant-numeric: tabular-nums; white-space: nowrap; display: grid; }
+.tkf-num > span, .tkf-stack > span { grid-area: 1 / 1; }
+.tkf-stack { display: grid; }
+ 
+.tkf-line { contain: inline-size; align-self: stretch; }
+.tkf-ghost { visibility: hidden; }
+.tkf-of { font-size: calc(0.8125rem * var(--ws-font-scale, 1)); color: var(--ws-muted); }
+.tkf-left { margin-top: 4px; white-space: nowrap; font-size: calc(0.875rem * var(--ws-font-scale, 1)); font-weight: calc(var(--ws-weight) + 250); color: var(--tk-accent-ink); }
+.tkf-left.done { color: var(--tk-accent-ink); }
+.tkf-streak { display: inline-block; margin-top: 4px; padding: 2px 9px; border-radius: 999px; font-size: calc(0.71875rem * var(--ws-font-scale, 1)); font-weight: calc(var(--ws-weight) + 200);
+  font-variant-numeric: tabular-nums; background: var(--ws-surface-2); color: var(--ws-muted); }
+
+ 
+.tkf-week { display: flex; justify-content: center; gap: clamp(6px, 2.4cqi, 16px); }
+.tkf-day { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.tkf-day svg { display: block; width: clamp(26px, 7cqi, 36px); height: auto; }
+.tkf-day .tkf-track { stroke-width: 5; }
+.tkf-day .tkf-arc { stroke-width: 5; }
+.tkf-tick { fill: none; stroke: var(--tk-accent); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.tkf-day small { font-size: calc(0.65625rem * var(--ws-font-scale, 1)); color: var(--ws-faint); }
+.tkf-day.today small { color: var(--ws-text); font-weight: calc(var(--ws-weight) + 300); }
+.tkf-week.bars { align-items: flex-end; }
+.tkf-barbox { display: flex; align-items: flex-end; width: clamp(16px, 4.6cqi, 24px); height: 44px; border-radius: 7px; overflow: hidden;
+  background: color-mix(in srgb, var(--tk-accent) 12%, transparent); }
+.tkf-barbox i { display: block; width: 100%; border-radius: 7px; background: color-mix(in srgb, var(--tk-accent) 60%, transparent); transition: height .6s cubic-bezier(.2,.8,.2,1); }
+.tkf-day.today .tkf-barbox i { background: var(--tk-accent); }
+.tkf-day.future .tkf-barbox { background: none; border: 1px dashed var(--ws-hair); }
+
+@media (prefers-reduced-motion: reduce) { .tkf-wave { animation: none; } .tkf-level, .tkf-arc, button.tkf-pic, .tkf-add, .tkf-barbox i { transition: none; } }
+
+ 
+.tkf-bottle { width: min(clamp(92px, 25cqi, 132px), 50cqb); }
+.tkf-dial { width: min(clamp(128px, 34cqi, 184px), 62cqb); }
+@container tkpage (max-height: 420px) { .tkf-week { display: none; } }
+@container tkpage (max-height: 300px) { .tkf-line:has(> .tkf-streak) { display: none; } .tkf-num { font-size: calc(clamp(1.75rem, 9cqi, 2.75rem) * var(--ws-font-scale, 1)); } }
+
+ 
+.tkf-num { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tkf-num .tkk-val { white-space: normal; overflow-wrap: anywhere; }
+.tkf-stack { max-width: 100%; white-space: normal; overflow-wrap: anywhere; }
+.tkf-words { max-width: 100%; }
+@container (max-width: 360px) { .tkf-top { gap: 12px; } }
+
+ 
+@container tkpage (max-height: 400px) {
+  .tkf[data-kind="water"] .tkhw { display: none; }
+  .tkf[data-kind="water"] .tkf-bottle { width: min(76px, 55cqb, 25cqi); }
+  .tkf[data-kind="water"] .tkf-top { gap: clamp(10px, 4cqi, 22px); }
+  .tk[data-look="fill"] .tkf[data-kind="water"] .tkf-num {
+    font-size: calc(clamp(1.625rem, 7.5cqi, 2.25rem) * var(--ws-font-scale, 1));
+  }
+}
+@container tkpage (max-height: 225px) {
+  .tk-main:has(> .tkf[data-kind="water"]) > .tk-empty { display: none; }
+}
+@container tkpage (min-width: 280px) and (max-height: 225px) {
+  .tkf[data-kind="water"] .tkf-top { flex-direction: row; text-align: left; }
+  .tkf[data-kind="water"] .tkf-words { align-items: flex-start; justify-content: start; }
+  .tkf[data-kind="water"] :is(.tkf-num, .tkf-stack) { justify-items: start; }
+}

@@ -1,0 +1,13 @@
+ 
+.bcs-editor,.bcs-preview { min-width:0; }
+.bcs-preview { display:flex; flex-direction:column; gap:20px; }
+.bcs-caption,.bcs-status { margin:0; color:var(--ws-muted); font-size:.75rem; line-height:1.5; }
+.bcs-side { min-width:0; }
+.bcs-side h3 { margin:0 0 8px; color:var(--ws-muted); font-size:.75rem; font-weight:500; }
+.bcs-art { width:100%; max-width:520px; margin-inline:auto; border:1px solid var(--ws-hair); background:var(--ws-card); }
+.bcs-art>svg { display:block; width:100%; height:auto; }
+.bcs-design { padding:12px; background:var(--ot-stage); }
+.bcs-side .mk-note { margin:8px 0 0; }
+@container maker (max-width:380px) {
+  .bcs-preview { gap:16px; }
+}

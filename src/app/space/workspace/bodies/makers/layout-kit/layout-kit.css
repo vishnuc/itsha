@@ -1,0 +1,29 @@
+ 
+.lk-preview { container-type:inline-size; container-name:layoutpreview; min-width:0; }
+.lk-preview>section { margin:0 0 24px; }
+.lk-caption { margin:0 0 10px; color:var(--ws-muted); font-size:.75rem; overflow-wrap:anywhere; }
+.lk-art { width:100%; background:var(--ws-card); }
+.lk-art>svg { display:block; width:100%; height:auto; }
+.lk-photo { min-width:0; }
+.lk-status { margin:12px; color:var(--ws-muted); font-size:.75rem; line-height:1.5; }
+.lk-choices { min-width:0; padding:12px; }
+.lk-choices>span { display:block; margin-bottom:9px; color:var(--ws-muted); font-size:.8em; }
+.lk-tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:8px; }
+.lk-tile { display:flex; flex-direction:column; align-items:flex-start; justify-content:center; gap:8px; min-width:0; min-height:var(--stu-target); padding:10px; border:1px solid var(--ws-hair); border-radius:10px; background:var(--stu-raised); color:var(--ws-text); text-align:left; cursor:pointer; }
+.lk-tile:hover:not(:disabled) { background:var(--ws-hover); }
+.lk-tile[aria-checked=true] { border-color:var(--stu-ink); box-shadow:inset 0 0 0 .5px var(--stu-ink); }
+.lk-tile>span { max-width:100%; overflow-wrap:break-word; }
+.lk-palette-sample { display:flex; width:100%; height:22px; border:1px solid var(--ws-hair); border-radius:5px; overflow:hidden; }
+.lk-palette-sample i { flex:1; }
+.lk-font-sample { font-size:26px; line-height:1.2; }
+.lk-blocks { display:grid; gap:12px; padding:10px; }
+.lk-block-head { display:flex; align-items:center; gap:2px; padding:6px 8px 6px 12px; }
+.lk-block-head>span { flex:1; min-width:0; color:var(--ws-muted); font-size:.85em; }
+.lk-export { padding:12px; display:flex; flex-wrap:wrap; gap:8px; }
+.lk-sample { padding:10px 12px; }
+.lk-stage { isolation:isolate; width:100%; border:1px solid var(--ws-hair); border-radius:14px; }
+.lk-stage-grid { position:absolute; inset:0; width:100%; height:100%; z-index:-1; pointer-events:none; }
+.lk-stage>*:not(.lk-stage-grid) { flex:none; min-width:0; max-width:100%; width:100%; }
+.lk-photo>.stu-upload { flex-wrap:wrap; }
+@container maker (max-width:380px) { .lk-tiles { grid-template-columns:repeat(2,minmax(0,1fr)); } .lk-photo .stu-upload { gap:8px; } }
+@container layoutpreview (min-width:700px) { .lk-art { max-width:800px; margin-inline:auto; } }

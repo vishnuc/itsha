@@ -1,0 +1,40 @@
+.sound-download-status { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:7px; padding:6px 8px; min-width:0; max-width:100%; box-sizing:border-box;
+  font-size:12px; line-height:1.4; color:inherit; }
+.sound-download-status [role="status"] { flex:1; display:flex; flex-direction:column; min-width:0; overflow-wrap:anywhere; }
+.sound-download-status small { font-size:11px; opacity:.8; }
+.sound-download-status button { border:0; background:transparent; color:inherit; font:inherit; font-weight:600;
+  text-decoration:underline; text-underline-offset:3px; padding:8px; min-width:44px; min-height:44px; flex:none; white-space:nowrap; outline:none; cursor:pointer; }
+.sound-download-ring { width:20px; height:20px; flex:none; color:inherit; }
+.sound-download-ring circle { transition:stroke-dasharray .2s linear; }
+.sound-download-bar { position:relative; flex:0 0 100%; height:3px; overflow:hidden; border-radius:999px; background:color-mix(in srgb, var(--ws-accent-fill, var(--ws-button)) 20%, transparent); }
+.sound-download-bar i { display:block; width:0; height:100%; border-radius:inherit; background:var(--ws-accent-fill, var(--ws-button)); transition:width .2s linear; }
+.sound-download-bar[data-indeterminate] i { width:35%; animation:sound-download-slide 1.2s ease-in-out infinite; }
+.sound-download-bar[data-preparing]:not([data-indeterminate])::after { content:""; position:absolute; inset:0; width:25%; background:linear-gradient(90deg, transparent, rgb(255 255 255 / .35), transparent); animation:sound-download-preparing 1.8s linear infinite; }
+.fm-transport .sound-download-bar { background:rgb(255 255 255 / .25); }
+.fm-transport .sound-download-bar i { background:rgb(255 255 255 / .9); }
+@keyframes sound-download-slide { from { transform:translateX(-100%); } to { transform:translateX(286%); } }
+@keyframes sound-download-preparing { from { transform:translateX(-100%); } to { transform:translateX(400%); } }
+.sound-download-ring[data-spin] { animation:sound-download-spin .9s linear infinite; }
+@keyframes sound-download-spin { to { transform:rotate(360deg); } }
+@media (prefers-reduced-motion:reduce) { .sound-download-ring[data-spin], .sound-download-bar[data-indeterminate] i, .sound-download-bar[data-preparing]::after { animation:none; } .sound-download-bar i, .sound-download-ring circle { transition:none; } }
+.fm-transport .sound-download-status { color:white; }
+.mp-pill .sound-download-status { flex-basis:100%; width:100%; max-width:100%; }
+.set-photo-unavailable { display:grid; place-items:center; width:20px; height:20px; border-radius:50%; background:var(--ws-card); color:var(--ws-card-text,var(--ws-text)); font-size:13px; }
+.set-photo-preview { position:absolute; inset:0; border-radius:inherit; background-size:cover; background-position:center; pointer-events:none; }
+.set-sw.on .set-swart:has(.set-photo-preview)::after, .set-imgtile.on .set-imgtile-pick:has(.set-photo-preview)::after {
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ws-accent-ink) 70%,var(--ws-accent-fill,var(--ws-accent))); }
+.set-swart .set-swedit { z-index:1; }
+
+.set-station[data-pack-download] .set-sndplay { opacity:1; }
+.set-sounds .set-sw.on .set-swart { border-color:color-mix(in srgb, var(--ws-accent-ink) 70%, var(--ws-accent-fill, var(--ws-accent)));
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--ws-accent-ink) 70%, var(--ws-accent-fill, var(--ws-accent))); }
+.set-station[data-pack-download] .set-swart > svg, .set-station[data-pack-download] .set-eq { opacity:0; }
+.set-station .set-sndplay svg.sound-download-ring { fill:none; padding:4px; }
+
+.mp-pill:has(.sound-download-status) { flex-wrap:wrap; width:260px; max-width:min(260px, calc(100vw - 24px)); height:auto; border-radius:18px; }
+.mp-pop .sound-download-status { align-self:stretch; }
+
+ 
+.fm-transport > .sound-download-status { order:-1; flex:0 0 100%; padding:0; }
+.fm-picker > .sound-download-status { padding-inline:12px; }

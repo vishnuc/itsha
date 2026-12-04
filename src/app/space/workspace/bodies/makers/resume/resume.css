@@ -1,0 +1,18 @@
+ 
+.rs-section-bar { display:flex; align-items:center; justify-content:space-between; gap:4px; padding:0 4px; }
+.rs-section-bar button { min-height:var(--mk-target); border:0; background:none; color:var(--ws-muted); font:inherit; cursor:pointer; }
+.rs-section-bar svg { width:17px; height:17px; flex:none; }
+.rs-disclosure { display:flex; align-items:center; gap:8px; padding:6px 8px; text-align:left; }
+.rs-section-actions { display:flex; flex:none; }
+.rs-section-actions button { display:grid; place-items:center; min-width:var(--mk-target); padding:0; }
+.rs-checks { margin:0 0 18px; padding:10px 12px; border:1px solid var(--ws-hair); border-radius:10px; color:var(--ws-muted); font-size:.75rem; line-height:1.5; }
+.rs-checks ul { margin:0; padding-left:16px; }
+.rs-checks li+li { margin-top:5px; }
+.rs-add { width:100%; margin:0 0 20px; }
+.rs-editor .mk-repeat-item>.ot-row { border-radius:0; padding:8px 12px; }
+@container maker (max-width:380px) {
+  .rs-disclosure { gap:5px; padding-inline:5px; }
+  .rs-checks { padding:8px 10px; }
+}
+
+@container maker (max-width:300px){.rs-section-bar{flex-wrap:wrap}.rs-disclosure{flex:1 0 100%}.rs-section-actions{margin-left:auto}}

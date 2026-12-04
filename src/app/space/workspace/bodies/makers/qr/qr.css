@@ -1,0 +1,19 @@
+.qr-layout { flex:1; min-height:0; display:flex; overflow:auto; }
+.qr-list { flex:0 0 200px; padding:16px 8px 16px 16px; }
+.qr-content { flex:1; min-width:0; padding:16px; overflow:auto; }
+.qr-list-row { display:flex; align-items:center; gap:10px; width:100%; min-height:var(--mk-target); padding:8px 12px; border:0; border-bottom:1px solid var(--ws-hair); color:var(--ws-text); background:none; font:inherit; text-align:left; cursor:pointer; }
+.qr-list-row svg { flex:none; width:17px; height:17px; color:var(--ws-muted); }
+.qr-list-row span { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.qr-preview { display:flex; justify-content:center; align-items:center; min-height:180px; padding:16px; margin-bottom:18px; border-radius:12px; background:var(--ot-stage); color:var(--ws-muted); }
+.qr-preview img { display:block; width:min(240px, 100%); height:auto; }
+@container maker (max-width:600px) { .qr-layout { display:block; } .qr-list { padding:10px 10px 0; } .qr-content { padding:10px; overflow:visible; } }
+
+.qr-list-row[aria-current=true] { background:var(--ws-hover); color:var(--ws-text); }
+:where(:root[data-ws-touch]) .qr-list-row { position:relative; }
+:where(:root[data-ws-touch]) .qr-list-row::after { content:""; position:absolute; inset-inline:0; top:50%; height:max(100%,44px); transform:translateY(-50%); }
+.qr-layout { overscroll-behavior:contain; }
+.qr-preview p { overflow-wrap:anywhere; line-height:1.5; }
+
+ 
+.tw.tw-mobile:not(.tw-public) .qr-layout[data-bar-scroll="full"] { display:block; --tw-scroll-start:0px; --tw-scroll-end:0px; }
+.tw.tw-mobile:not(.tw-public) .qr-layout[data-bar-scroll="full"] > .qr-content { overflow:visible; }

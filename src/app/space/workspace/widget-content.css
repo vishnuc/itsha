@@ -1,0 +1,33 @@
+.widget-host-content {display:flex;flex-direction:column;overflow:hidden;position:relative}
+.widget-host-content>.widget-content-body {flex:1;min-height:0;overflow:hidden}
+ 
+.widget-content-alert {position:absolute;z-index:30;left:50%;bottom:12px;transform:translateX(-50%);width:max-content;max-width:min(460px,calc(100% - 24px));box-sizing:border-box;
+  display:flex;align-items:center;gap:6px 12px;flex-wrap:nowrap;padding:10px 12px 10px 14px;border:1px solid var(--ws-edge);border-radius:14px;
+  background:var(--ws-card-raised,var(--ws-card));color:var(--ws-text);box-shadow:0 18px 44px -12px color-mix(in srgb,#000 38%,transparent);
+  font-size:calc(0.75rem * var(--ws-font-scale, 1));line-height:1.4;animation:wc-alert-in .18s ease-out}
+.widget-content-alert>span {flex:1 1 0;min-width:0;}
+.widget-content-alert>div {display:flex;gap:6px;flex-wrap:wrap;flex:none;max-width:50%}
+.widget-content-alert button {font:inherit;font-weight:calc(var(--ws-weight, 400) + 100);color:var(--ws-text);border:1px solid var(--ws-hair);border-radius:9px;background:var(--ws-hover);padding:5px 10px;min-height:44px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.widget-content-alert button:first-child {background:var(--ws-button);color:var(--ws-on-button);border-color:transparent}
+.widget-content-alert[data-status=conflict] {border-color:color-mix(in srgb,#f59e0b 55%,var(--ws-edge))}
+@media (pointer:coarse) {.widget-content-alert button {min-height:44px;padding:8px 12px}}
+@keyframes wc-alert-in {from {opacity:0;transform:translate(-50%,6px)} to {opacity:1;transform:translate(-50%,0)}}
+@media (prefers-reduced-motion:reduce) {.widget-content-alert {animation:none}}
+
+ 
+.save-status {display:inline-flex;align-items:center;gap:5px;margin-left:8px;vertical-align:baseline;color:var(--ws-faint);
+  font-size:calc(0.6875rem * var(--ws-font-scale, 1));font-weight:var(--ws-weight, 400);letter-spacing:0;white-space:nowrap;
+  opacity:0;transition:opacity .2s ease}
+.save-status.on {opacity:1}
+.save-status[data-tone=warn] {color:color-mix(in srgb,#d97706 80%,var(--ws-text))}
+.save-status svg {width:12px;height:12px;flex:none;align-self:center}
+.save-status .spin {animation:save-spin 1s linear infinite}
+@keyframes save-spin {to {transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce) {.save-status .spin {animation:none}}
+
+ 
+.widget-host {position:relative}
+
+ 
+:where(:root[data-ws-touch]) .widget-content-alert button { position: relative; }
+:where(:root[data-ws-touch]) .widget-content-alert button::after { content: ""; position: absolute; inset: -8px 0; }

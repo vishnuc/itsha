@@ -1,0 +1,25 @@
+import { escapeHtml as e } from "../format.ts";
+import type { MakerDocument } from "../kit-render.ts";
+import { seatPositions, tableSize, type SeatingDoc } from "./model.ts";
+export function seatingSvg(doc: SeatingDoc): string {
+    const { width, height, unit } = doc.room, s = unit === "ft" ? 1 / .3048 : 1;
+    const occupied = new Map(doc.guests.filter(g => g.table).map(g => [`${g.table}:${g.seat}`, g]));
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${-s} ${-s} ${width + 2 * s} ${height + 2 * s}" width="1600" height="${Math.round(1600 * (height + 2 * s) / (width + 2 * s))}" role="img"><title>${e(doc.title || "Seating chart")}</title><desc>Numbered seats; names appear in the guest list.</desc><rect x="${-s}" y="${-s}" width="${width + 2 * s}" height="${height + 2 * s}" fill="white"/><rect x="0" y="0" width="${width}" height="${height}" fill="white" stroke="#374151" stroke-width="${.025 * s}"/>${doc.tables.map(t => {
+        const { w, h } = tableSize(t, unit), label = t.label || "Table", short = label.length > 22 ? label.slice(0, 21) + "…" : label;
+        return `<g transform="translate(${t.x} ${t.y}) rotate(${t.rotation})"><title>${e(label)}</title>${t.shape === "round" ? `<ellipse rx="${w / 2}" ry="${h / 2}"` : `<rect x="${-w / 2}" y="${-h / 2}" width="${w}" height="${h}" rx="${.08 * s}"`} fill="#edf1f4" stroke="#374151" stroke-width="${.025 * s}"/><text font-family="system-ui,sans-serif" font-size="${Math.min(.18 * s, w / Math.max(4, short.length) * 1.5)}" text-anchor="middle" dominant-baseline="middle" fill="#17212b">${e(short)}</text></g>${seatPositions(t, unit).map(p => {
+            const g = occupied.get(`${t.id}:${p.seat}`), r = unit === "ft" ? .6 : .18;
+            return `<g><title>${e(g?.name || "Empty")} · ${e(label)} · Seat ${p.seat}</title><circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${g ? "#244b73" : "white"}" stroke="#374151" stroke-width="${.02 * s}"/><text x="${p.x}" y="${p.y}" text-anchor="middle" dominant-baseline="middle" font-family="system-ui,sans-serif" font-size="${r}" fill="${g ? "white" : "#17212b"}">${p.seat}</text></g>`;
+        }).join("")}`;
+    }).join("")}<text x="${width / 2}" y="${height + .65 * s}" font-family="system-ui,sans-serif" font-size="${.18 * s}" text-anchor="middle">${Number(width.toFixed(2))} × ${Number(height.toFixed(2))} ${e(unit)}</text></svg>`;
+}
+export function seatingCsv(doc: SeatingDoc) {
+    const cell = (value: string | number) => `"${String(value).replace(/^(?:\s*[=+@\-]|[\t\r\n])/, "'$&").replace(/"/g, '""')}"`;
+    const tables = new Map(doc.tables.map(t => [t.id, t.label || "Table"]));
+    return [["Guest", "Group", "Table", "Seat", "Note"], ...[...doc.guests].sort((a, b) => a.name.localeCompare(b.name)).map(g => [g.name, g.group || "", tables.get(g.table || "") || "Unseated", g.seat || "", g.note || ""])].map(row => row.map(cell).join(",")).join("\r\n");
+}
+export function seatingDocument(doc: SeatingDoc, mode: "plan" | "list" | "both" | "roster"): MakerDocument {
+    const plan = `<section class="sc-plan"><h1>${e(doc.title || "Seating chart")}</h1><p>${doc.guests.length} ${doc.guests.length === 1 ? "guest" : "guests"} · ${doc.guests.filter(g => !g.table).length} unseated</p><div class="sc-diagram">${seatingSvg(doc)}</div><p>Seat numbers match the alphabetical guest list.</p></section>`;
+    const list = `<h1>Find your table</h1><p>${e(doc.title)}</p><table><thead><tr><th>Guest</th><th>Group</th><th>Table</th><th>Seat</th></tr></thead><tbody>${[...doc.guests].sort((a, b) => a.name.localeCompare(b.name)).map(g => `<tr><td>${e(g.name || "Unnamed guest")}</td><td>${e(g.group || "")}</td><td>${e(doc.tables.find(t => t.id === g.table)?.label || (g.table ? "Table" : "Unseated"))}</td><td>${g.seat ?? "—"}</td></tr>`).join("")}</tbody></table>`;
+    const roster = `<h1>${e(doc.title)}</h1>${doc.tables.map(t => `<section class="sc-roster"><h2>${e(t.label || "Table")} · ${doc.guests.filter(g => g.table === t.id).length}/${t.seats}</h2><table><thead><tr><th>Seat</th><th>Guest</th><th>Group</th></tr></thead><tbody>${Array.from({ length: t.seats }, (_, i) => { const g = doc.guests.find(g => g.table === t.id && g.seat === i + 1); return `<tr><td>${i + 1}</td><td>${e(g?.name || "Empty")}</td><td>${e(g?.group || "")}</td></tr>`; }).join("")}</tbody></table></section>`).join("")}<h2>Unseated</h2><p>${doc.guests.filter(g => !g.table).map(g => e(g.name || "Unnamed guest")).join(", ") || "None"}</p>`;
+    return { title: doc.title, page: { size: "a4", margin: 14 }, html: mode === "roster" ? roster : mode === "plan" ? plan : mode === "list" ? list : plan + list, css: `.sc-plan{${mode === "both" ? "break-after:page" : ""}}.sc-diagram{height:215mm;width:100%;margin:4mm 0}.sc-diagram svg{width:100%;height:100%}.sc-roster{margin:0 0 8mm}h1{font-size:22px;margin:0 0 6px}h2{font-size:16px}p{color:#53606b;margin:4px 0 14px;overflow-wrap:anywhere}th,td{padding:8px;border-bottom:1px solid #dce1e5;text-align:left;overflow-wrap:anywhere}table{table-layout:fixed}th{font-size:11px}tr{break-inside:avoid}` };
+}

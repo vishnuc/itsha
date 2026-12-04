@@ -1,0 +1,42 @@
+ 
+.cv-node > .cv-label,
+.cv-world .cv-edge-label {
+  box-sizing:border-box;
+  font-family:var(--cv-label-font, var(--cv-font));
+  line-height:var(--cv-label-line, 1.35);
+  letter-spacing:normal;
+  white-space:pre;
+  overflow-wrap:normal;
+}
+.cv-node > .cv-label { flex-shrink:0 }
+.cv-label > .cv-label-line,
+.cv-edge-label > .cv-label-line { display:block; min-height:1lh }
+.cv-node > .cv-edit,
+.cv-edge-label > .cv-edit,
+.cv-section-title > .cv-edit {
+  box-sizing:border-box;
+  flex-shrink:0;
+  min-height:0;
+  field-sizing:fixed;
+  letter-spacing:normal;
+  tab-size:8;
+}
+.cv-world .cv-edge-label { max-width:220px; border-radius:4px }
+.cv-edge-label > .cv-edit { width:100%; max-width:100%; margin:0; color:inherit }
+.cv-world .cv-ink { transform-box:border-box }
+.cv-world .cv-img > img { display:block; width:100%; height:100%; object-fit:contain }
+.cv-section { position:absolute; left:0; top:0; pointer-events:none }
+.cv-section > .cv-section-title {
+  position:absolute;
+  display:flex;
+  align-items:center;
+  box-sizing:border-box;
+  padding:0 11px;
+  border:1px solid;
+  border-radius:6px;
+  font:600 14px/var(--cv-label-line, 1.35) var(--cv-label-font, var(--cv-font));
+  letter-spacing:normal;
+  white-space:pre;
+}
+.cv-section-title > span { overflow:hidden }
+.cv-section-title > .cv-edit { width:100%; max-width:100%; margin:0; color:inherit; white-space:pre; overflow-wrap:normal }

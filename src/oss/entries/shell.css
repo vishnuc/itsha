@@ -1,0 +1,84 @@
+:root {
+  color-scheme: light;
+  --background: #fafafa;
+  --foreground: #18181b;
+  --surface: #ffffff;
+  --surface-soft: #f4f4f5;
+  --border: #e4e4e7;
+  --muted: #71717a;
+  --accent: #4f46e5;
+  --accent-2: #6d5cf5;
+  --font-geist-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-geist-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #09090b;
+  --foreground: #f4f4f5;
+  --surface: #111113;
+  --surface-soft: #18181b;
+  --border: #27272a;
+  --muted: #a1a1aa;
+}
+
+html, body, #root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans);
+  text-rendering: optimizeLegibility;
+}
+
+button, a {
+  touch-action: manipulation;
+}
+
+html, a, button, input {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus, :focus-visible {
+  outline: none;
+}
+
+html:root[data-space-navbar-position]:is([data-space-app], [data-space-boot]),
+html:root[data-space-navbar-position]:is([data-space-app], [data-space-boot]) * {
+  scrollbar-width: none;
+  scrollbar-gutter: auto;
+}
+
+html:root[data-space-navbar-position]:is([data-space-app], [data-space-boot])::-webkit-scrollbar,
+html:root[data-space-navbar-position]:is([data-space-app], [data-space-boot]) *::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.workspace-menu-list > a.workspace-menu-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ws-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+:where(:root:not([data-ws-touch])) .workspace-menu-list > a.workspace-menu-link:hover {
+  background: var(--ws-hover);
+}
+
+.tw-cloud-promo {
+  margin-top: 10px;
+  flex-wrap: wrap;
+}

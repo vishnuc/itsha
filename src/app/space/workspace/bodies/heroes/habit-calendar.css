@@ -1,0 +1,21 @@
+ 
+.tkhc { width: 100%; min-width: 0; box-sizing: border-box; text-align: left; }
+.tkhc .tkk-cardhead h3 { overflow-wrap: anywhere; }
+.tkhc-nav { display: grid; grid-template-columns: 32px minmax(0, 1fr) 32px; align-items: center; gap: 8px; text-align: center; }
+.tkhc-nav b { font-size: calc(.8125rem * var(--ws-font-scale, 1)); color: var(--ws-text); font-weight: calc(var(--ws-weight) + 200); }
+.tkhc :where(button) { position: relative; border: 0; background: transparent; color: var(--ws-text); font: inherit; cursor: pointer; touch-action: manipulation; }
+.tkhc-nav button { display: grid; place-items: center; width: 32px; height: 36px; border-radius: 8px; }
+.tkhc-nav svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.tkhc :where(button:disabled) { color: var(--ws-faint); cursor: default; }
+.tkhc-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 8px 2px; margin-top: 10px; }
+.tkhc-grid small { padding-bottom: 4px; text-align: center; color: var(--ws-muted); font-size: calc(.6875rem * var(--ws-font-scale, 1)); }
+.tkhc-grid button { min-width: 0; min-height: 36px; border-radius: 8px; font-size: calc(.75rem * var(--ws-font-scale, 1)); font-variant-numeric: tabular-nums; }
+.tkhc-grid button[data-on] { background: var(--tk-accent-soft); color: var(--tk-accent-ink); }
+.tkhc-grid button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px var(--tk-accent); }
+.tkhc-grid button[data-today] { text-decoration: underline; text-underline-offset: 3px; font-weight: calc(var(--ws-weight) + 300); }
+.tkhc-summary { color: var(--ws-muted); font-size: calc(.75rem * var(--ws-font-scale, 1)); line-height: 1.5; margin: 12px 0; }
+.tkhc-selected { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; padding-top: 10px; border-top: 1px solid var(--ws-hair); color: var(--ws-muted); font-size: calc(.75rem * var(--ws-font-scale, 1)); }
+.tkhc-selected .tkhc-mark { min-height: 36px; padding: 6px 12px; border-radius: 8px; background: var(--ws-surface-2); color: var(--ws-text); margin-left: auto; }
+@media (hover: hover) { .tkhc button:hover:not(:disabled) { background: var(--ws-hover); } }
+@media (hover: none) { .tkhc :where(button)::after { content: ''; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; } }
+:where(:root[data-ws-touch]) .tkhc :where(button)::after { content: ''; position: absolute; inset: min(0px, calc((100% - 44px) / 2)) 0; }

@@ -1,0 +1,30 @@
+ 
+.tw .ws-scroll-row { position: relative; display: flex; flex: none; min-width: 0; max-width: 100%; --scroll-row-bg: var(--ws-card); }
+.tw .ws-scroll-row > .ws-scroll-row-viewport { display: flex; flex: 1; flex-wrap: nowrap; min-width: 0; max-width: 100%; box-sizing: border-box;
+  overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; -ms-overflow-style: none; }
+.tw .ws-scroll-row > .ws-scroll-row-viewport::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.tw .ws-scroll-row-edge { position: absolute; z-index: 3; inset-block: 0; display: flex; align-items: center; width: 52px; pointer-events: none; }
+.tw .ws-scroll-row-right { justify-content: flex-end; }
+.tw .ws-scroll-row-left { left: 0; }
+.tw .ws-scroll-row-right { right: 0; }
+ 
+.tw .ws-scroll-row > .ws-scroll-row-viewport { --sr-fade-l: 0px; --sr-fade-r: 0px;
+   
+  scroll-snap-type: x proximity; }
+.tw .ws-scroll-row:has(> .ws-scroll-row-edge) > .ws-scroll-row-viewport {
+  mask-image: linear-gradient(to right, transparent 0, #000 var(--sr-fade-l), #000 calc(100% - var(--sr-fade-r)), transparent 100%);
+}
+.tw .ws-scroll-row > .ws-scroll-row-viewport :is(button, a, [role="tab"]) { scroll-snap-align: start end; }    
+ 
+.tw .ws-scroll-row:has(> .ws-scroll-row-left) > .ws-scroll-row-viewport { --sr-fade-l: 14px; margin-left: 34px; }
+.tw .ws-scroll-row:has(> .ws-scroll-row-right) > .ws-scroll-row-viewport { --sr-fade-r: 14px; margin-right: 34px; }
+.tw .ws-scroll-row .ws-scroll-row-arrow { position: relative; display: grid; place-items: center; flex: none; width: 32px; height: 32px; min-width: 32px; min-height: 32px;
+  padding: 0; margin: 0; border: 0; border-radius: 0; background: transparent; color: var(--ws-muted); cursor: pointer; pointer-events: auto; }
+.tw .ws-scroll-row .ws-scroll-row-arrow::after { content: ""; position: absolute; inset: -6px; }
+.tw .ws-scroll-row .ws-scroll-row-arrow > span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px;
+  background: var(--scroll-row-bg); }
+.tw .ws-scroll-row .ws-scroll-row-arrow svg { width: 16px; height: 16px; }
+@media (any-hover: hover) {
+  :where(:root:not([data-ws-touch])) .tw .ws-scroll-row .ws-scroll-row-arrow:hover > span { background: var(--ws-hover); color: var(--ws-text); }
+}
+.tw .ws-scroll-row .ws-scroll-row-arrow:active > span { background: var(--ws-hover); opacity: .7; }

@@ -1,0 +1,21 @@
+ 
+.business-editor { min-width:0; }
+.business-review { display:flex; align-items:flex-start; gap:9px; padding:12px; margin:0 0 18px; border:1px solid var(--ws-hair); border-radius:12px; color:var(--ws-muted); font-size:.75rem; line-height:1.5; }
+.business-review>svg { flex:none; width:17px; height:17px; margin-top:1px; }
+.business-review strong { color:var(--ws-text); font-weight:550; }
+.business-review ul { margin:4px 0 0; padding-left:16px; }
+.business-review li+li { margin-top:3px; }
+.business-editor .mk-summary { flex-wrap:wrap; align-items:baseline; }
+.business-editor .mk-summary>* { min-width:0; overflow-wrap:anywhere; }
+.business-editor .mk-summary>strong { margin-left:auto; text-align:right; }
+.business-editor .mk-repeat-head>span { min-width:0; overflow-wrap:anywhere; }
+.business-editor .mk-repeat-head>div { flex:none; }
+@container maker (max-width:320px) {
+  .business-editor .mk-field:not(.mk-multiline) { grid-template-columns:minmax(0,1fr); gap:0; padding-top:9px; padding-bottom:9px; }
+  .business-editor .mk-field:not(.mk-multiline) input { text-align:left; width:100%; margin-top:4px; }
+  .business-editor .mk-field input::-webkit-datetime-edit { justify-content:flex-start; }
+  .business-editor .mk-field input::-webkit-date-and-time-value { text-align:left; }
+  .business-editor .mk-choice .ot-row { flex-wrap:wrap; }
+  .business-editor .mk-choice .ot-row-value { max-width:100%; }
+  .business-editor .mk-summary { gap:4px 10px; }
+}

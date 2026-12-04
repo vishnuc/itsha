@@ -1,0 +1,29 @@
+ 
+.tp-pop { width: min(236px, calc(100vw - 16px)); }
+.tp-list { position: relative; display: flex; flex-direction: column; height: 212px; padding: 4px; overflow-y: auto; overscroll-behavior: contain;
+  scrollbar-width: thin; }
+.tp-list button { flex: none; display: flex; align-items: center; min-height: 30px; padding: 0 10px; border: 0; border-radius: 8px; background: none;
+  color: var(--ws-muted); font: inherit; font-size: calc(0.78125rem * var(--ws-font-scale, 1)); font-variant-numeric: tabular-nums; text-align: left; cursor: pointer; }
+ 
+.tp-list button.hour { color: var(--ws-text); }
+:where(:root:not([data-ws-touch])) .tp-list button:hover, .tp-list button:focus-visible { background: var(--ws-hover); color: var(--ws-text); }
+.tp-list button.on { background: var(--ws-primary); color: var(--ws-on-primary); font-weight: calc(var(--ws-weight, 400) + 200); }
+.tp-list button:disabled { opacity: .35; cursor: default; background: none; }
+.tp-ic-now { color: var(--ws-primary); }
+.tp-ic-back, .tp-ic-preset { color: var(--ws-muted); }
+.dp-chip.tp-chip { font-variant-numeric: tabular-nums; }
+ 
+.tp-step { display: flex; gap: 6px; padding: 6px 8px; border-bottom: 1px solid var(--ws-hair); }
+.tp-step button { flex: 1; min-height: 30px; padding: 0 8px; border: 1px solid var(--ws-hair); border-radius: 8px; background: none; color: var(--ws-text);
+  font: inherit; font-size: calc(0.75rem * var(--ws-font-scale, 1)); font-variant-numeric: tabular-nums; cursor: pointer; }
+:where(:root:not([data-ws-touch])) .tp-step button:hover { background: var(--ws-hover); }
+@media (pointer: coarse) {
+  .tp-list button { min-height: 44px; font-size: calc(0.875rem * var(--ws-font-scale, 1)); }
+  .tp-step button { min-height: 44px; font-size: calc(0.875rem * var(--ws-font-scale, 1)); }
+}
+
+ 
+:where(:root[data-ws-touch]) .tp-step button { position: relative; }
+:where(:root[data-ws-touch]) .tp-step button::after { content: ""; position: absolute; inset: -7px 0; }
+ 
+@media (pointer: fine) and (any-pointer: coarse) { .tp-list button { min-height: 44px; } }

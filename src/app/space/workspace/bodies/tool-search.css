@@ -1,0 +1,15 @@
+.tool-search{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:7px 12px;flex:none;min-width:0;background:transparent;border:0}
+.tool-search-field{display:flex;align-items:center;gap:7px;flex:1;min-width:100px;border:1px solid var(--ws-edge);border-radius:999px;background:var(--ws-card);padding:0 12px}
+.tool-search-field>svg{width:14px;height:14px;flex:none;color:var(--ws-muted)}
+.tool-search input{width:100%;min-width:0;min-height:32px;padding:6px 0;border:0;outline:none;background:none;color:var(--ws-text);font:inherit;font-size:calc(0.75rem * var(--ws-font-scale, 1))}
+.tool-search input::-webkit-search-cancel-button{display:none}
+.tool-search button,.tool-search select{min-height:32px;max-width:100%;padding:5px 8px;border:1px solid var(--ws-hair);border-radius:7px;background:var(--ws-control-2);color:var(--ws-muted);font:inherit;font-size:calc(0.6875rem * var(--ws-font-scale, 1));cursor:pointer}
+.tool-search > button { display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:6px 12px;border-radius:10px;background:var(--ws-card-raised);color:var(--ws-text);font-weight:calc(var(--ws-weight) + 100); }
+:where(:root:not([data-ws-touch])) .tool-search > button:hover:not(:disabled) { background:var(--ws-hover);border-color:var(--ws-edge); }
+.tool-search-field button{flex:none;border:0;background:none;min-width:28px;padding:0;font-size:calc(1.125rem * var(--ws-font-scale, 1))}
+.tool-search-field button > svg { display:block;width:16px;height:16px;margin:auto; }
+.tool-search-field > button, .tool-search > button { position:relative; }
+.tool-search-field > button::after, .tool-search > button::after { content:"";position:absolute;inset:min(0px,calc((100% - 44px) / 2)); }
+.tool-search-count{font-size:calc(0.625rem * var(--ws-font-scale, 1));color:var(--ws-muted);white-space:nowrap}
+.tool-search button:disabled{opacity:.45;cursor:default}
+@media(pointer:coarse){.tool-search input{font-size:max(16px, calc(1rem * var(--ws-font-scale, 1)));min-height:44px}.tool-search :is(button,select){min-height:44px}.tool-search-field button{min-width:36px}}

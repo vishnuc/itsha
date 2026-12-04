@@ -1,0 +1,29 @@
+.mlp-dividers { position: absolute; inset: 0; z-index: 5; pointer-events: none; --mlp-resize-hit: 12px; }
+.mlp-resize { position: absolute; display: grid; place-items: center; pointer-events: auto; border: 0; border-radius: 4px; padding: 0; margin: 0; background: transparent; color: var(--ws-faint); touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; outline: none; transition: color .12s, background-color .12s; }
+.mlp-resize.columns { width: var(--mlp-resize-hit); transform: translateX(-50%); cursor: col-resize; }
+.mlp-resize.rows { height: var(--mlp-resize-hit); transform: translateY(-50%); cursor: row-resize; }
+.mlp-resize::after { content: ""; display: block; border-radius: 2px; background: currentColor; opacity: .8; }
+.mlp-resize.columns::after { width: 2px; height: min(26px, 65%); }
+.mlp-resize.rows::after { height: 2px; width: min(26px, 65%); }
+.mlp-resize.active, .mlp-resize:active { color: var(--ws-accent); background: color-mix(in srgb, var(--ws-accent) 12%, transparent); }
+.mlp-resize.active::after { opacity: 1; }
+.mlp-surface.resizing .mlp-tile { transition: none; }
+.mlp-dividers.live .mlp-resize::before { content: ""; position: absolute; background: var(--ws-hair); pointer-events: none; }
+.mlp-dividers.live .mlp-resize.columns::before { width: 1px; top: -6px; bottom: -6px; left: 50%; transform: translateX(-50%); }
+.mlp-dividers.live .mlp-resize.rows::before { height: 1px; left: -6px; right: -6px; top: 50%; transform: translateY(-50%); }
+.mlp-dividers.live .mlp-resize::after { position: relative; border-radius: 999px; background: var(--ws-muted); }
+.mlp-dividers.live .mlp-resize.columns::after { width: 3px; height: min(36px, 65%); }
+.mlp-dividers.live .mlp-resize.rows::after { height: 3px; width: min(36px, 65%); }
+.mlp-dividers.live .mlp-resize.active::after { background: var(--ws-accent); }
+ 
+@media (any-pointer: coarse) { .mlp-dividers { --mlp-resize-hit: 28px; } }
+@media (hover: hover) and (pointer: fine) {
+  :where(:root:not([data-ws-touch])) .mlp-resize:hover { color: var(--ws-accent); background: color-mix(in srgb, var(--ws-accent) 7%, transparent); }
+}
+@media (prefers-reduced-motion: reduce) { .mlp-resize { transition: none; } }
+
+ 
+.mlp-dividers.live[inert] { visibility: hidden; }
+.mlp-dividers.live[inert] .mlp-resize { pointer-events: none; }
+
+ 

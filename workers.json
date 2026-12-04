@@ -1,0 +1,9 @@
+{
+  "3d84e55ea6269898": "src/app/space/workspace/scene-fields/wallpaper.worker.ts",
+  "5642f0723b996a79": "src/app/space/workspace/bodies/photo-editor/render.worker.ts",
+  "826691f3337a21f6": "src/app/space/workspace/bodies/image-convert/codecs.worker.ts",
+  "915b0b8861e8763c": "src/app/space/workspace/bodies/image-convert/zip.worker.ts",
+  "7f5080c76723c45d": "src/app/space/workspace/bodies/doc-convert/convert.worker.ts",
+  "ee8b831a2b397af8": "src/app/space/workspace/bodies/doc-scanner/zip.worker.ts",
+  "dc3bfd9ffb9eb920": "src/app/space/workspace/frost-picture.worker.ts"
+}

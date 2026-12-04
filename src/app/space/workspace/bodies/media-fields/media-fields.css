@@ -1,0 +1,39 @@
+ 
+.tw .stu:is(.pe, .pt, .ae, .ic, .ve, .li) { --mf-fill: color-mix(in srgb, var(--ws-text) 7%, transparent); --mf-h: var(--stu-target, 36px); }
+
+ 
+.tw .stu:is(.pe, .ae, .ic, .ve, .li) .stu-fields:not(.pe-fields) { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; }
+.tw .stu:is(.pe, .ae, .ic, .ve, .li) .stu-fields:not(.pe-fields) > .stu-field + .stu-field { border-top: 1px solid var(--ws-hair); }
+.tw .stu:is(.pe, .ae, .ic, .ve, .li) .stu-field { flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 12px; color: var(--ws-text); font-size: inherit; line-height: 1.4; }
+.tw .stu:is(.pe, .ae, .ic, .ve, .li) .stu-field > span:first-child { min-width: 0; flex: 1; }
+.tw .stu:is(.pe, .ae, .ic, .ve, .li) .stu-field > input,
+.tw .stu:is(.pe, .ae, .ic, .ve, .li) .stu-field > select { flex: none; box-sizing: border-box; width: 96px; min-width: 0; height: var(--mf-h); min-height: var(--mf-h); padding: 0 12px; border: 0; border-radius: 8px;
+  background: var(--mf-fill); color: var(--ws-text); font: inherit; font-variant-numeric: tabular-nums; text-align: right; }
+.tw .stu[data-coarse]:is(.pe, .ae, .ic, .ve, .li) .stu-field > input { font-size: max(16px, 1em); }
+ 
+.tw .stu:is(.pe, .ae, .ic, .ve, .li) .stu-field > input[type="number"]::-webkit-inner-spin-button,
+.tw .ot.pt .pt-field-row .pt-number::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+ 
+.tw .stu.pe .stu-field > input[aria-invalid="true"] { border: 0; box-shadow: inset 0 0 0 1px var(--stu-bad); }
+.pe .pe-field-error { margin: 8px 12px; }
+
+ 
+.tw .stu.pe .pe-fields { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 0; align-items: stretch; }
+.tw .stu.pe .pe-fields:has(> .stu-icon) { grid-template-columns: minmax(0, 1fr) auto; }
+.tw .stu.pe .pe-fields > .stu-field:first-child { grid-column: 1; grid-row: 1; }
+.tw .stu.pe .pe-fields > .stu-field:last-child { grid-column: 1; grid-row: 2; border-top: 1px solid var(--ws-hair); }
+.tw .stu.pe .pe-fields > span { display: none; }
+.tw .stu.pe .pe-fields > .stu-icon { grid-column: 2; grid-row: 1 / span 2; align-self: center; margin-inline: 0 8px; }
+
+ 
+.tw .ot.pt .pt-field-row { min-height: 48px; gap: 12px; padding: 6px 12px; }
+.tw .ot.pt .pt-field-row > span { max-width: 45%; }
+.tw .ot.pt .pt-field-row .ot-field,
+.tw .ot.pt .pt-form-field .ot-field { box-sizing: border-box; height: var(--mf-h); min-height: var(--mf-h); padding: 0 12px; border: 0; border-radius: 8px; background: var(--mf-fill); color: var(--ws-text); box-shadow: none; }
+.tw .ot.pt .pt-field-row .ot-field { text-align: left; }
+.tw .ot.pt .pt-field-row .ot-field.pt-number { flex: none; width: 96px; text-align: right; font-variant-numeric: tabular-nums; }
+.tw .ot.pt .pt-field-row:has(> .pt-number) { flex-wrap: nowrap; }
+.tw .ot.pt .pt-form-field { gap: 6px; padding: 10px 12px; }
+.tw .ot.pt .pt-form-field textarea.ot-field { height: auto; min-height: 78px; padding: 10px 12px; line-height: 1.5; }
+.tw .ot.pt .pt-form-field .ot-field[aria-invalid="true"], .tw .ot.pt .pt-field-row .ot-field[aria-invalid="true"] { box-shadow: inset 0 0 0 1px var(--ws-danger); }
+.pt .pt-field-error { padding: 4px 12px 8px; }

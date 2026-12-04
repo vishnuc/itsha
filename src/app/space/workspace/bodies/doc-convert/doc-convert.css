@@ -1,0 +1,7 @@
+ 
+.dc { position:relative; min-height:0; container-name:doc-convert; font:calc(.8125rem * var(--ws-font-scale,1)) var(--ot-sans); background:var(--ws-card); color:var(--ws-text); }
+.dc-result { min-width:0; }
+.dc-preview { padding:14px 16px; margin:8px 0 0; max-height:220px; overflow:auto; border:1px solid var(--ws-hair); border-radius:14px; background:var(--ws-card); box-shadow:0 1px 2px color-mix(in srgb, #000 4%, transparent); color:var(--ws-text); font-size:.86em; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; }
+.dc-opening { flex:none; display:grid; gap:8px; padding:12px; border-top:1px solid var(--ws-hair); }
+.dc-warnings { padding:8px 12px; color:var(--ws-muted); font-size:.9em; line-height:1.45; overflow-wrap:anywhere; }
+.dc-warnings p { margin:4px 0; }

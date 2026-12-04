@@ -1,0 +1,505 @@
+ 
+.ot { position:relative; display:flex; flex-direction:column; height:100%; min-height:0; min-width:0; color:var(--ws-text); outline:none;
+  --ot-m: calc(var(--ws-scope-dark, 0) * 100%);
+  --ot-pop: 0 18px 44px -12px color-mix(in srgb, #000 38%, transparent);
+  --ot-float: 0 10px 28px -12px color-mix(in srgb, #000 34%, transparent), 0 1px 2px color-mix(in srgb, #000 7%, transparent);
+  --ot-blue: color-mix(in srgb, #7aa9ff var(--ot-m), #2563eb);
+  --ot-green: color-mix(in srgb, #4fd699 var(--ot-m), #15803d);
+  --ot-orange: color-mix(in srgb, #ffa25e var(--ot-m), #c2410c);
+  --ot-red: color-mix(in srgb, #ff7b7f var(--ot-m), #dc2626);
+  --ot-violet: color-mix(in srgb, #b69cff var(--ot-m), #7c3aed);
+  --ot-warn: color-mix(in srgb, #d97706 80%, var(--ws-text));
+  --ot-stage: color-mix(in srgb, var(--ws-text) 5%, transparent);
+  --ot-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+.ot * { box-sizing:border-box }
+.ot-sr { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
+
+ 
+.ot-title { display:inline-flex; align-items:baseline; min-width:0; max-width:100% }
+.ot-name { min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+ 
+.ot-name-btn { padding:0; border:0; background:none; color:inherit; font:inherit; cursor:text; text-align:left }
+.ot-name-in { min-width:60px; width:min(260px, 60cqw); padding:2px 6px; margin:-3px 0 -3px -6px; border:1px solid var(--ws-edge); border-radius:7px; background:var(--ws-card-raised, var(--ws-card)); color:var(--ws-text); font:inherit }
+.ot-title .save-status { flex:none }
+.ot-bar .ot-seg { flex:none; height:34px; align-items:stretch }
+.ot-bar .ot-seg button { height:auto; min-width:0; padding:0 10px; font-size:calc(0.75rem * var(--ws-font-scale, 1)) }
+ 
+.tw .ot button:disabled:is(.tf-tool, .ot-row, .ot-quiet, .ot-nav, .ot-icon-btn), .tw .ot .ot-seg button:disabled { background:none; border-color:transparent; color:var(--ws-muted); opacity:.4; cursor:default }
+.tw .ot button.ot-cap:disabled { background:none; border-color:transparent; color:var(--ws-faint); cursor:default }
+.tw .ot button.ot-note-text:disabled { background:none; border-color:transparent; color:var(--ws-text); cursor:default }
+.tw .ot .ot-seg button.on:disabled { background:color-mix(in srgb, var(--ws-text) calc(var(--ws-scope-dark, 0) * 13%), var(--ws-card-raised, var(--ws-card))) }
+.tw .ot .ot-primary:disabled { background:var(--ws-button); color:var(--ws-on-button); opacity:.45; border-color:transparent }
+
+ 
+.ot-pop { position:absolute; z-index:50; min-width:228px; max-width:calc(100% - 16px); overflow:auto; overscroll-behavior:contain; padding:6px;
+  border:1px solid var(--ws-edge); border-radius:14px; background:var(--ws-card-raised, var(--ws-card)); color:var(--ws-text); box-shadow:var(--ot-pop);
+  font-size:calc(0.78125rem * var(--ws-font-scale, 1)); animation:ot-in .12s ease-out }
+.ot-pop.wide { min-width:280px }
+.ot-pop[popover]:not(:popover-open) { display:none }
+.ot-rows { display:flex; flex-direction:column }
+.ot-rows + .ot-rows { margin-top:5px; padding-top:5px; border-top:1px solid var(--ws-hair) }
+.ot-row { display:flex; align-items:center; gap:10px; width:100%; min-height:36px; padding:6px 10px; border:0; border-radius:8px; background:none; color:var(--ws-text);
+  font:inherit; text-align:left; text-decoration:none; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.ot-row:hover { background:var(--ws-hover) }
+.ot-row > svg { width:16px; height:16px; flex:none; color:var(--ws-muted) }  
+.ot-row-label { flex:1; min-width:0; display:flex; flex-direction:column; gap:1px; overflow-wrap:anywhere }
+.ot-row-label small { color:var(--ws-muted); font-size:calc(0.6875rem * var(--ws-font-scale, 1)); line-height:1.35 }
+.ot-row-value { flex:none; color:var(--ws-muted); font-variant-numeric:tabular-nums }
+.ot-row-check, .ot-row-chev { display:grid; place-items:center; flex:none; color:var(--ws-primary) }
+.ot-row-chev { color:var(--ws-faint) }
+.ot-row-check svg, .ot-row-chev svg { width:16px; height:16px }
+.ot-row.danger, .ot-row.danger > svg { color:var(--ws-danger, #dc2626) }
+.ot-menu-h { margin:6px 10px 5px; color:var(--ws-muted); font-size:calc(0.6875rem * var(--ws-font-scale, 1)) }
+.ot-info { padding:6px 10px 8px; color:var(--ws-muted); font-size:calc(0.71875rem * var(--ws-font-scale, 1)); line-height:1.45 }
+.ot-switch { position:relative; width:34px; height:20px; flex:none; border-radius:999px; background:color-mix(in srgb, var(--ws-text) 16%, transparent); transition:background .15s }
+.ot-switch::after { content:""; position:absolute; left:2px; top:2px; width:16px; height:16px; border-radius:50%; background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.25); transition:transform .15s }
+.ot-switch.on { background:var(--ws-primary) }
+.ot-switch.on::after { transform:translateX(14px) }
+.ot-seg { display:flex; gap:2px; padding:2px; border-radius:10px; background:color-mix(in srgb, var(--ws-text) 6%, transparent) }
+.ot-pop .ot-seg { margin:0 6px 6px }
+.ot-seg button { flex:1; min-width:34px; height:30px; display:inline-flex; align-items:center; justify-content:center; gap:5px; padding:0 8px; border:0; border-radius:8px;
+  background:none; color:var(--ws-muted); font:inherit; font-weight:calc(var(--ws-weight, 400) + 150); font-variant-numeric:tabular-nums; cursor:pointer; white-space:nowrap; -webkit-tap-highlight-color:transparent }
+.ot-seg button:hover { color:var(--ws-text) }
+.ot-seg button.on { background:color-mix(in srgb, var(--ws-text) calc(var(--ws-scope-dark, 0) * 13%), var(--ws-card-raised, var(--ws-card))); color:var(--ws-text); box-shadow:0 1px 2px color-mix(in srgb, #000 14%, transparent) }
+.ot-seg svg { width:18px; height:18px }
+.ot-swatches { display:flex; flex-wrap:wrap; gap:4px; padding:0 6px 6px }
+.ot-swatch { width:34px; height:34px; padding:0; border:0; border-radius:10px; background:none; display:grid; place-items:center; cursor:pointer }
+.ot-swatch:hover { background:var(--ws-hover) }
+.ot-swatch span { width:20px; height:20px; border-radius:50%; background:var(--ws-text); box-shadow:inset 0 0 0 1px color-mix(in srgb, #000 14%, transparent) }
+.ot-swatch span[data-c=blue] { background:var(--ot-blue) } .ot-swatch span[data-c=green] { background:var(--ot-green) } .ot-swatch span[data-c=orange] { background:var(--ot-orange) }
+.ot-swatch span[data-c=red] { background:var(--ot-red) } .ot-swatch span[data-c=violet] { background:var(--ot-violet) }
+.ot-swatch.on span { box-shadow:0 0 0 2px var(--ws-card-raised, var(--ws-card)), 0 0 0 3.5px var(--ws-primary) }
+
+ 
+.ot-empty { flex:1; min-height:0; overflow:auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:20px 20px 24px; text-align:center; color:var(--ws-muted) }
+.ot-empty > * { max-width:440px; width:100% }
+.ot-empty-icon { display:grid; place-items:center; width:48px; height:48px; margin-bottom:6px; border:1px solid color-mix(in srgb, var(--ws-primary) 18%, transparent); border-radius:14px; background:var(--ws-primary-soft); color:var(--ws-on-primary-soft) }
+.ot-empty-icon svg { width:22px; height:22px }
+.ot-empty > .ot-empty-icon { width:48px }
+.ot-empty strong { color:var(--ws-text); font-size:calc(1.0625rem * var(--ws-font-scale, 1)); font-weight:calc(var(--ws-weight, 400) + 250); letter-spacing:-.015em }
+.ot-empty p { margin:0 0 10px; font-size:calc(0.8125rem * var(--ws-font-scale, 1)); line-height:1.55 }
+.ot-linkform { display:flex; gap:8px; min-width:0 }
+.ot-field { flex:1; min-width:0; height:38px; padding:0 12px; border:1px solid var(--ws-edge); border-radius:10px; background:var(--ws-control-2, var(--ws-card-raised)); color:var(--ws-text);
+  font:inherit; font-size:calc(0.8125rem * var(--ws-font-scale, 1)); outline:none; transition:border-color .14s ease, background-color .14s ease }
+.ot-field:focus { border-color:color-mix(in srgb, var(--ws-primary) 55%, var(--ws-edge)); background:var(--ws-card-raised, var(--ws-card)) }
+.ot-field::placeholder { color:var(--ws-muted); opacity:.85 }
+.ot-field[aria-invalid=true] { border-color:color-mix(in srgb, var(--ws-danger, #dc2626) 55%, var(--ws-edge)) }
+.ot-primary { flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:38px; padding:0 16px; border:0; border-radius:10px; background:var(--ws-button); color:var(--ws-on-button);
+  font:inherit; font-size:calc(0.8125rem * var(--ws-font-scale, 1)); font-weight:calc(var(--ws-weight, 400) + 200); box-shadow:0 1px 2px color-mix(in srgb, #000 14%, transparent); cursor:pointer; transition:opacity .12s, transform .1s; -webkit-tap-highlight-color:transparent }
+.ot-primary:active:not(:disabled) { transform:scale(.985) }
+.ot-primary svg { width:17px; height:17px }
+.ot-secondary { flex:none; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:38px; padding:0 14px; border:1px solid var(--ws-hair); border-radius:10px;
+  background:var(--ws-card-raised, color-mix(in srgb, var(--ws-text) 3%, transparent)); color:var(--ws-text); font:inherit; font-size:calc(0.8125rem * var(--ws-font-scale, 1)); font-weight:500; cursor:pointer; text-decoration:none; transition:background-color .14s, border-color .14s, transform .1s; -webkit-tap-highlight-color:transparent }
+.ot-secondary:active:not(:disabled) { transform:scale(.985) }
+.ot-secondary:hover { background:var(--ws-hover); border-color:var(--ws-edge) }
+.ot-secondary svg { width:17px; height:17px; color:var(--ws-muted) }
+.ot-hint { min-height:1.45em; margin:2px 0 0 !important; font-size:calc(0.71875rem * var(--ws-font-scale, 1)) !important; color:var(--ws-faint) }
+.ot-hint.err { color:color-mix(in srgb, var(--ws-danger, #dc2626) 85%, var(--ws-text)) }
+.ot-quiet { width:auto !important; margin-top:2px; padding:6px 8px; border:0; border-radius:8px; background:none; color:var(--ws-muted); font:inherit; font-size:calc(0.75rem * var(--ws-font-scale, 1));
+  text-decoration:underline; text-decoration-color:var(--ws-hair); text-underline-offset:3px; cursor:pointer }
+.ot-quiet:hover { color:var(--ws-text); text-decoration-color:currentColor }
+
+ 
+.ot[data-drop]::after { content:""; position:absolute; inset:6px; z-index:60; border:2px dashed color-mix(in srgb, var(--ws-primary) 70%, transparent); border-radius:12px;
+  background:color-mix(in srgb, var(--ws-primary) 7%, transparent); pointer-events:none }
+
+ 
+.ot-toast { position:absolute; left:50%; bottom:calc(14px + var(--tw-under-bar, 0px)); z-index:45; display:flex; align-items:center; gap:10px; max-width:calc(100% - 24px); transform:translateX(-50%); padding:9px 10px 9px 14px;
+  border:1px solid var(--ws-edge, var(--ws-hair)); border-radius:12px; background:color-mix(in srgb, var(--ws-card-raised, var(--ws-card)) 94%, transparent); backdrop-filter:blur(14px); color:var(--ws-text); font-size:calc(0.78125rem * var(--ws-font-scale, 1)); font-weight:500; line-height:1.35;
+  box-shadow:var(--ot-float); animation:ot-fade .18s ease-out }
+.ot-toast span { min-width:0 }
+.ot-toast button { flex:none; min-height:30px; padding:0 11px; border:0; border-radius:8px; background:var(--ws-primary-soft); color:var(--ws-on-primary-soft); font:inherit; font-weight:calc(var(--ws-weight, 400) + 200); cursor:pointer }
+.ot-count { position:absolute; right:10px; bottom:10px; z-index:5; padding:3px 9px; border:1px solid var(--ws-hair); border-radius:999px; background:var(--ws-card-raised, var(--ws-card));
+  color:var(--ws-muted); font-size:calc(0.6875rem * var(--ws-font-scale, 1)); font-variant-numeric:tabular-nums; pointer-events:none }
+.ot-count.full { color:var(--ot-warn); border-color:color-mix(in srgb, #d97706 45%, var(--ws-hair)) }
+
+ 
+.ot-text-scroll { position:relative; flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; display:flex; flex-direction:column }
+.ot-note { flex:1 0 auto; width:100%; margin:0; padding:14px 18px 44px; font-size:calc(0.875rem * var(--ws-font-scale, 1)); line-height:1.6; color:var(--ws-text); cursor:text; overflow-wrap:anywhere }
+.ot-textarea { display:block; width:100%; border:0; outline:none; resize:none; background:transparent; color:inherit; font:inherit; field-sizing:content; overflow:hidden; caret-color:var(--ws-primary) }
+ 
+.tw .ot .ot-bare.ot-bare.ot-bare { background:transparent; color:inherit; border:0; box-shadow:none }
+.ot-note.ot-textarea { font-family:inherit; font-size:calc(0.875rem * var(--ws-font-scale, 1)); line-height:1.6; min-height:100% }
+.ot-textarea::placeholder, .ot-placeholder { color:var(--ws-faint) }
+.ot-prose > :first-child { margin-top:0 }
+.ot-prose p { margin:0 0 .55em }
+.ot-prose .ot-h { margin:.7em 0 .35em; font-weight:calc(var(--ws-weight, 400) + 300); line-height:1.3; letter-spacing:-.01em }
+.ot-prose .ot-h1 { font-size:1.45em } .ot-prose .ot-h2 { font-size:1.2em } .ot-prose .ot-h3 { font-size:1.05em }
+.ot-prose ul, .ot-prose ol { margin:0 0 .55em; padding-left:1.35em }
+.ot-prose li { margin:.12em 0 }
+.ot-prose li > ul, .ot-prose li > ol { margin:.12em 0 0 }
+.ot-prose blockquote { margin:0 0 .55em; padding:.1em 0 .1em .9em; border-left:3px solid var(--ws-hair); color:var(--ws-muted) }
+.ot-prose pre { margin:0 0 .6em; padding:10px 12px; border-radius:8px; background:color-mix(in srgb, var(--ws-text) 6%, transparent); overflow:auto; font-size:.86em; line-height:1.5 }
+.ot-prose code { font-family:ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size:.92em }
+.ot-prose :not(pre) > code { padding:.1em .35em; border-radius:5px; background:color-mix(in srgb, var(--ws-text) 7%, transparent) }
+.ot-prose hr { height:1px; margin:.9em 0; border:0; background:var(--ws-hair) }
+.ot-prose a { color:var(--ws-primary); text-decoration:underline; text-decoration-color:color-mix(in srgb, var(--ws-primary) 40%, transparent); text-underline-offset:2px }
+.ot-table { margin:0 0 .6em; overflow-x:auto }
+.ot-prose table { border-collapse:collapse; font-size:.95em }
+.ot-prose :is(th, td) { padding:5px 10px; border:1px solid var(--ws-hair); text-align:left; vertical-align:top }
+.ot-prose th { font-weight:calc(var(--ws-weight, 400) + 200); background:color-mix(in srgb, var(--ws-text) 4%, transparent) }
+.ot-prose li.ot-task { position:relative; list-style:none; margin-left:-1.35em; padding-left:1.85em }
+.ot-box { position:absolute; left:-4px; top:calc(.8em - 13px); width:26px; height:26px; padding:0; border:0; border-radius:8px; background:none; display:grid; place-items:center; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.ot-box:disabled { cursor:default }
+.ot-box span { width:17px; height:17px; display:grid; place-items:center; border:1.5px solid color-mix(in srgb, var(--ws-text) 45%, transparent); border-radius:5px; background:var(--ws-card) }
+.ot-box svg { width:13px; height:13px; fill:none; stroke:var(--ws-on-primary, #fff); stroke-width:3; stroke-linecap:round; stroke-linejoin:round }
+.ot-box[aria-checked=true] span { border-color:var(--ws-primary); background:var(--ws-primary) }
+.ot-task.done > .ot-task-text { color:var(--ws-muted); text-decoration:line-through; text-decoration-color:color-mix(in srgb, var(--ws-muted) 60%, transparent) }
+.ot-heading { flex:1 1 auto; min-height:0; display:flex; align-items:center; padding:18px 22px; container-type:inline-size; overflow:hidden; cursor:text }
+.ot-heading-text { display:block; width:100%; margin:0; padding:0; font-size:clamp(24px, 11cqi, 160px); line-height:1.1; font-weight:calc(var(--ws-weight, 400) + 300); letter-spacing:-.02em;
+  text-wrap:balance; white-space:pre-wrap; overflow-wrap:anywhere; color:var(--ws-text) }
+textarea.ot-heading-text { overflow:hidden }
+.ot-text[data-align=center] :is(.ot-note, .ot-heading-text) { text-align:center }
+.ot-text[data-align=right] :is(.ot-note, .ot-heading-text) { text-align:right }
+.ot-text[data-align=center] .ot-prose :is(ul, ol) { display:inline-block; text-align:left }
+.ot-text[data-color=blue] :is(.ot-note, .ot-heading-text) { color:var(--ot-blue) }
+.ot-text[data-color=green] :is(.ot-note, .ot-heading-text) { color:var(--ot-green) }
+.ot-text[data-color=orange] :is(.ot-note, .ot-heading-text) { color:var(--ot-orange) }
+.ot-text[data-color=red] :is(.ot-note, .ot-heading-text) { color:var(--ot-red) }
+.ot-text[data-color=violet] :is(.ot-note, .ot-heading-text) { color:var(--ot-violet) }
+
+ 
+.ot-menu-form { display:flex; flex-direction:column; gap:6px; padding:4px 6px 6px }
+.ot-menu-form .ot-hint { margin:0 2px !important }
+.ot-menu-form .ot-primary { align-self:flex-end }
+.ot-menu-actions { display:flex; justify-content:flex-end; padding:6px }
+textarea.ot-field.ot-alt { display:block; width:calc(100% - 12px); height:auto; min-height:78px; margin:2px 6px 4px; padding:8px 10px; resize:vertical; line-height:1.45 }
+textarea.ot-field.ot-alt:disabled { opacity:.55 }
+
+ 
+.ot-img-main { flex:1; min-height:0; display:flex; flex-direction:column }
+.ot-img-stage { position:relative; flex:1; min-height:120px; overflow:hidden; container-type:size; background:var(--ot-stage); user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+.ot-img-stage[data-zoomed] { cursor:grab }
+.ot-img-stage[data-zoomed]:active { cursor:grabbing }
+.ot-img-frame { position:absolute; left:50%; top:50%; width:min(100cqw, 100cqh * var(--ar, 1)); aspect-ratio:var(--ar, 1); transform:translate(-50%, -50%); transform-origin:50% 50%; container-type:size }
+.ot-img-frame[data-unknown], .ot-img-stage[data-fill] .ot-img-frame { width:100cqw; height:100cqh; aspect-ratio:auto }
+.ot-img-frame img { position:absolute; left:50%; top:50%; width:100cqw; height:100cqh; max-width:none; object-fit:contain; transform:translate(-50%, -50%) rotate(var(--rot, 0deg));
+  opacity:0; transition:opacity .15s ease; -webkit-user-drag:none; pointer-events:none }
+.ot-img-frame[data-turned] img { width:100cqh; height:100cqw }
+.ot-img-stage[data-fill] img { object-fit:cover }
+.ot-img-frame img[data-shown] { opacity:1 }
+.ot-img-frame img[data-instant] { transition:none }
+.ot-img-stage[data-state=error] .ot-img-frame { visibility:hidden }
+.ot-img-skel { position:absolute; inset:0; border-radius:3px; background:color-mix(in srgb, var(--ws-text) 7%, transparent); animation:ot-pulse 1.4s ease-in-out infinite }
+.ot-img-error { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px; text-align:center;
+  color:var(--ws-muted); font-size:calc(0.75rem * var(--ws-font-scale, 1)); line-height:1.45; overflow:auto }
+.ot-img-error > svg { width:26px; height:26px; color:var(--ws-faint) }
+.ot-img-error strong { color:var(--ws-text); font-size:calc(0.875rem * var(--ws-font-scale, 1)); font-weight:calc(var(--ws-weight, 400) + 250) }
+.ot-img-error span { max-width:340px }
+.ot-img-error div { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:6px }
+.ot-img-foot { flex:none; display:flex; align-items:center; gap:8px; min-height:48px; padding:6px 8px 6px 14px; border-top:1px solid var(--ws-hair) }
+.ot-cap { flex:1; min-width:0; margin:0; padding:6px 0; border:0; background:none; color:var(--ws-text); font:inherit; font-size:calc(0.8125rem * var(--ws-font-scale, 1)); line-height:1.45;
+  text-align:left; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; overflow-wrap:anywhere; cursor:text }
+button.ot-cap.empty { color:var(--ws-faint) }
+p.ot-cap { cursor:pointer }
+p.ot-cap.open { display:block; -webkit-line-clamp:unset }
+textarea.ot-cap.ot-cap-edit { display:block; resize:none; field-sizing:content; min-height:1.45em; max-height:7.3em; overflow:auto; -webkit-line-clamp:unset; outline:none; caret-color:var(--ws-primary) }
+.ot-cap-space { flex:1 }
+.ot-pager { flex:none; display:flex; align-items:center; gap:2px; color:var(--ws-muted); font-size:calc(0.75rem * var(--ws-font-scale, 1)); font-variant-numeric:tabular-nums; white-space:nowrap }
+.ot-pager span { min-width:38px; text-align:center }
+.ot-nav { flex:none; width:34px; height:34px; display:grid; place-items:center; padding:0; border:0; border-radius:10px; background:none; color:var(--ws-muted); cursor:pointer; -webkit-tap-highlight-color:transparent }
+.ot-nav:hover { background:var(--ws-hover); color:var(--ws-text) }
+.ot-nav svg { width:18px; height:18px }
+.ot-full { position:fixed; inset:0; width:100vw; height:100vh; height:100dvh; max-width:none; max-height:none; margin:0; padding:0; border:0; background:#0c0c0e; color:#fff; overflow:hidden }
+.ot-full[open] { display:flex; flex-direction:column }
+.ot-full::backdrop { background:rgba(0, 0, 0, .7) }
+.ot-full-bar { flex:none; display:flex; align-items:center; gap:8px; min-height:56px; padding:max(6px, env(safe-area-inset-top)) 8px 6px 18px; color:rgba(255, 255, 255, .75); font-size:13px; font-variant-numeric:tabular-nums }
+.ot-full-bar span { margin-right:auto }
+.ot-full-close { margin-left:auto; width:44px; height:44px; display:grid; place-items:center; padding:0; border:0; border-radius:50%; background:rgba(255, 255, 255, .1); color:#fff; cursor:pointer }
+.ot-full-close:hover { background:rgba(255, 255, 255, .18) }
+.ot-full-close svg { width:22px; height:22px }
+.ot-full .ot-img-stage { flex:1; background:transparent; opacity:var(--ot-fade, 1) }
+.ot-full-foot { flex:none; display:flex; align-items:center; gap:8px; min-height:56px; padding:6px 8px max(8px, env(safe-area-inset-bottom)) }
+.ot-full-foot p { flex:1; min-width:0; margin:0; text-align:center; color:rgba(255, 255, 255, .88); font-size:14px; line-height:1.45; overflow-wrap:anywhere }
+.ot-full .ot-nav { width:44px; height:44px; color:#fff }
+.ot-full .ot-nav:hover { background:rgba(255, 255, 255, .1) }
+
+ 
+.ot-media-error { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; padding:16px 18px; text-align:center; overflow:auto;
+  background:var(--ws-card-raised, var(--ws-card)); color:var(--ws-muted); font-size:calc(0.75rem * var(--ws-font-scale, 1)); line-height:1.45 }
+.ot-media-error > svg { width:26px; height:26px; color:var(--ws-faint) }
+.ot-media-error strong { color:var(--ws-text); font-size:calc(0.875rem * var(--ws-font-scale, 1)); font-weight:calc(var(--ws-weight, 400) + 250) }
+.ot-media-error span { max-width:360px }
+.ot-media-error > div { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin-top:6px }
+
+ 
+.ot-yt-main { flex:1; min-height:0; display:flex; flex-direction:column }
+ 
+.ot-yt-stage { position:relative; flex:0 1 auto; width:100%; aspect-ratio:16 / 9; min-height:200px; max-height:100%; overflow:hidden; container-type:size; background:var(--ot-stage) }
+.ot-yt-stage[data-tall] { aspect-ratio:9 / 16 }
+.ot-yt-main[data-only-stage] { justify-content:center }
+.ot-yt-main[data-only-stage] .ot-yt-stage { flex-shrink:1 }
+.ot-yt-box { position:absolute; left:50%; top:50%; width:min(100cqw, 100cqh * 16 / 9); aspect-ratio:16 / 9; transform:translate(-50%, -50%); overflow:hidden; background:#000 }
+.ot-yt-box.tall { width:min(100cqw, 100cqh * 9 / 16); aspect-ratio:9 / 16 }
+.ot-yt-frame { position:absolute; inset:0 }
+.ot-yt-facade { position:absolute; inset:0; display:block; width:100%; height:100%; padding:0; border:0; background:#000; color:#fff; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.ot-yt-facade img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover }
+.ot-yt-play { position:absolute; left:50%; top:50%; width:68px; height:48px; margin:-24px 0 0 -34px; display:grid; place-items:center; border-radius:14px;
+  background:rgba(18, 18, 20, .74); color:#fff; transition:background .15s ease, transform .15s ease }
+.ot-yt-facade:hover .ot-yt-play { background:rgba(18, 18, 20, .9); transform:scale(1.04) }
+.ot-yt-play svg { width:26px; height:26px; stroke:none }
+.ot-yt-resume { position:absolute; left:10px; bottom:10px; max-width:calc(100% - 20px); padding:5px 10px; border-radius:999px; background:rgba(18, 18, 20, .74); color:#fff;
+  font-size:calc(0.75rem * var(--ws-font-scale, 1)); font-variant-numeric:tabular-nums; white-space:nowrap; overflow:hidden; text-overflow:ellipsis }
+.ot-yt-list { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; gap:8px; padding-top:90px; color:rgba(255, 255, 255, .7); font-size:13px }
+.ot-yt-list svg { width:18px; height:18px }
+.ot-yt-below { flex:1 1 auto; min-height:min(112px, 40%); overflow:auto; overscroll-behavior:contain; padding:8px 10px 10px; border-top:1px solid var(--ws-hair) }
+.ot-yt-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px }
+.ot-yt-actions .ot-secondary, .ot-yt-actions .ot-primary { height:32px; padding:0 12px; font-size:calc(0.75rem * var(--ws-font-scale, 1)); font-variant-numeric:tabular-nums }
+.ot-yt-compose { display:flex; align-items:center; gap:6px; margin-top:8px; min-width:0 }
+.ot-yt-compose .ot-primary { height:34px; padding:0 14px }
+.ot-note-in { flex:1; min-width:0; height:34px }
+.ot-stamp { flex:none; min-width:50px; height:26px; padding:0 8px; border:0; border-radius:7px; background:var(--ws-primary-soft); color:var(--ws-on-primary-soft);
+  font:inherit; font-size:calc(0.71875rem * var(--ws-font-scale, 1)); font-weight:calc(var(--ws-weight, 400) + 200); font-variant-numeric:tabular-nums; cursor:pointer; -webkit-tap-highlight-color:transparent }
+.ot-stamp.static { display:grid; place-items:center; cursor:default }
+.ot-yt-notes { list-style:none; margin:6px 0 0; padding:0; display:flex; flex-direction:column }
+.ot-yt-notes li { display:flex; align-items:flex-start; gap:10px; padding:5px 0 }
+.ot-yt-notes li + li { border-top:1px solid var(--ws-hair) }
+.ot-yt-notes .ot-stamp { margin-top:1px }
+.ot-note-text { flex:1; min-width:0; margin:0; padding:3px 0; border:0; background:none; color:var(--ws-text); font:inherit; font-size:calc(0.8125rem * var(--ws-font-scale, 1)); line-height:1.45;
+  text-align:left; white-space:pre-wrap; overflow-wrap:anywhere }
+button.ot-note-text { cursor:text }
+.ot-icon-btn { flex:none; width:30px; height:30px; display:grid; place-items:center; padding:0; border:0; border-radius:8px; background:none; color:var(--ws-muted); cursor:pointer; -webkit-tap-highlight-color:transparent }
+.ot-icon-btn:hover { background:var(--ws-hover); color:var(--ws-text) }
+.ot-icon-btn svg { width:16px; height:16px }
+
+ 
+.ot-pdf { --ot-paper-bg:color-mix(in srgb, var(--ws-text) 7%, var(--ws-card, #fff)) }
+.ot-pdf-main { position:relative; flex:1; min-height:0; display:flex }
+.ot-pdf-view { position:relative; flex:1; min-width:0; min-height:0; overflow:hidden; background:var(--ot-paper-bg) }
+ 
+.ot-pdf-scroll { position:absolute; inset:0; z-index:0; overflow:auto; overscroll-behavior:contain; touch-action:pan-x pan-y; outline:none; -webkit-tap-highlight-color:transparent }
+.ot-pdf-bar { position:absolute; left:0; right:0; top:0; z-index:6; height:2px; pointer-events:none }
+.ot-pdf-bar i { position:absolute; inset:0; background:var(--ws-primary); transform-origin:0 0; transform:scaleX(0); transition:transform .2s ease }
+.ot-pdf-bar[data-mode=read] i { opacity:.55; transition:none }
+.ot-pdf-bar i[data-indeterminate] { transform:scaleX(.3) !important; animation:ot-indeterminate 1.1s ease-in-out infinite }
+.ot-pdf-skel { position:absolute; inset:0; z-index:2; display:flex; justify-content:center; padding:12px 20px; pointer-events:none; overflow:hidden }
+.ot-pdf-skel i { display:block; width:min(100%, 1020px); aspect-ratio:1 / 1.414; background:#fff; box-shadow:0 0 0 1px rgba(0, 0, 0, .06), 0 2px 10px -3px rgba(0, 0, 0, .28); animation:ot-pulse 1.4s ease-in-out infinite }
+.ot-pdf-main[data-dark] .ot-pdf-skel i { background:#232326 }
+.ot-pdf-chip { position:absolute; left:50%; bottom:16px; z-index:5; height:32px; min-width:68px; padding:0 14px; transform:translateX(-50%); border:1px solid color-mix(in srgb, var(--ws-card, #fff) 16%, transparent); border-radius:999px;
+  background:color-mix(in srgb, var(--ws-text) 82%, transparent); backdrop-filter:blur(10px); color:var(--ws-card, #fff); font:inherit; font-size:calc(0.75rem * var(--ws-font-scale, 1));
+  font-weight:calc(var(--ws-weight, 400) + 150); font-variant-numeric:tabular-nums; box-shadow:var(--ot-float); cursor:pointer; opacity:0; pointer-events:none; transition:opacity .25s ease }
+.ot-pdf-chip[data-show], .ot-pdf-chip[aria-expanded=true] { opacity:1; pointer-events:auto }
+.ot-find { display:flex; align-items:center; gap:8px; min-width:0 }
+.ot-find > svg { flex:none; width:18px; height:18px; color:var(--ws-muted) }
+.ot-find-in { flex:1; min-width:0; height:32px; padding:0; border:0; outline:none; background:transparent; color:var(--ws-text); font:inherit; font-size:calc(0.8125rem * var(--ws-font-scale, 1)); font-weight:var(--ws-weight, 400) }
+.ot-find-in::-webkit-search-cancel-button { display:none }
+.ot-find .save-status { flex:none; margin-left:0 }
+.ot-find-count { flex:none; color:var(--ws-muted); font-size:calc(0.71875rem * var(--ws-font-scale, 1)); font-weight:var(--ws-weight, 400); font-variant-numeric:tabular-nums; white-space:nowrap }
+.ot-zoom { display:flex; align-items:center; justify-content:space-between; gap:6px; margin:0 6px 6px; padding:2px; border-radius:10px; background:color-mix(in srgb, var(--ws-text) 6%, transparent) }
+.ot-zoom span { flex:1; text-align:center; font-variant-numeric:tabular-nums; font-weight:calc(var(--ws-weight, 400) + 150) }
+.ot-zoom .ot-icon-btn { width:32px; height:30px }
+.ot-goto .ot-field { width:100% }
+.ot-pw { width:min(100%, 320px); margin-top:4px }
+.ot-toc { display:flex; flex-direction:column; min-height:0; background:var(--ws-card-raised, var(--ws-card)) }
+.ot-toc.side { flex:none; width:260px; overflow:auto; overscroll-behavior:contain; border-right:1px solid var(--ws-hair); padding:8px 6px }
+.ot-toc.sheet { position:absolute; left:0; right:0; bottom:var(--tw-under-bar, 0px); z-index:8; max-height:70%; border-top:1px solid var(--ws-edge); border-radius:14px 14px 0 0; box-shadow:var(--ot-pop); animation:ot-in .16s ease-out }
+.ot-toc.sheet > .ot-toc-list { overflow:auto; overscroll-behavior:contain; padding:0 6px 10px }
+.ot-toc-head { flex:none; display:flex; align-items:center; justify-content:space-between; padding:8px 8px 6px 16px }
+.ot-toc-head strong { font-size:calc(0.8125rem * var(--ws-font-scale, 1)); font-weight:calc(var(--ws-weight, 400) + 250) }
+.ot-toc-list { list-style:none; margin:0; padding:0 }
+.ot-toc-list button { display:block; width:100%; min-height:32px; padding:6px 10px; border:0; border-radius:8px; background:none; color:var(--ws-text); font:inherit;
+  font-size:calc(0.78125rem * var(--ws-font-scale, 1)); line-height:1.35; text-align:left; overflow-wrap:anywhere; cursor:pointer }
+.ot-toc-list button:hover { background:var(--ws-hover) }
+.ot-toc-list[data-depth="1"] button, .ot-toc-list[data-depth="2"] button, .ot-toc-list[data-depth="3"] button, .ot-toc-list[data-depth="4"] button { color:var(--ws-muted) }
+
+ 
+.ot-pdf .pdfViewer { --scale-factor:1; padding:12px 0 28px }
+.ot-pdf .pdfViewer .page { --user-unit:1; --total-scale-factor:calc(var(--scale-factor) * var(--user-unit)); --scale-round-x:1px; --scale-round-y:1px;
+  direction:ltr; position:relative; overflow:visible; margin:0 auto 12px; border:0; background-color:#fff; background-clip:content-box;
+  box-shadow:0 0 0 1px rgba(0, 0, 0, .06), 0 2px 10px -3px rgba(0, 0, 0, .28) }
+.ot-pdf .pdfViewer .dummyPage { position:relative; width:0; height:var(--viewer-container-height) }
+.ot-pdf .pdfViewer .canvasWrapper { overflow:hidden; width:100%; height:100% }
+.ot-pdf .pdfViewer .canvasWrapper canvas { position:absolute; top:0; left:0; margin:0; display:block; width:100%; height:100%; contain:content }
+.ot-pdf .pdfViewer .canvasWrapper canvas.detailView { image-rendering:pixelated }
+.ot-pdf :is(.textLayer, .annotationLayer)[data-main-rotation="90"] { transform:rotate(90deg) translateY(-100%) }
+.ot-pdf :is(.textLayer, .annotationLayer)[data-main-rotation="180"] { transform:rotate(180deg) translate(-100%, -100%) }
+.ot-pdf :is(.textLayer, .annotationLayer)[data-main-rotation="270"] { transform:rotate(270deg) translateX(-100%) }
+.ot-pdf .textLayer { --min-font-size:1; --text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size)); --min-font-size-inv:calc(1 / var(--min-font-size));
+  position:absolute; inset:0; overflow:clip; opacity:1; line-height:1; text-align:initial; letter-spacing:normal; word-spacing:normal; -webkit-text-size-adjust:none; text-size-adjust:none;
+  forced-color-adjust:none; transform-origin:0 0; z-index:0; color-scheme:only light }
+.ot-pdf .textLayer :is(span, br) { color:transparent; position:absolute; white-space:pre; cursor:text; transform-origin:0% 0%; user-select:text; -webkit-user-select:text }
+.ot-pdf .textLayer > :not(.markedContent), .ot-pdf .textLayer .markedContent span:not(.markedContent) { z-index:1; --font-height:0; font-size:calc(var(--text-scale-factor) * var(--font-height));
+  --scale-x:1; --rotate:0deg; transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv)) }
+.ot-pdf .textLayer .markedContent { display:contents }
+.ot-pdf .textLayer span[role="img"] { user-select:none; -webkit-user-select:none; cursor:default }
+.ot-pdf .textLayer .highlight { margin:-1px; padding:1px; border-radius:3px; background-color:rgb(255 200 0 / .38) }
+.ot-pdf .textLayer .highlight.appended { position:initial }
+.ot-pdf .textLayer .highlight.begin { border-radius:3px 0 0 3px } .ot-pdf .textLayer .highlight.end { border-radius:0 3px 3px 0 } .ot-pdf .textLayer .highlight.middle { border-radius:0 }
+.ot-pdf .textLayer .highlight.selected { background-color:rgb(255 128 0 / .55); scroll-margin-top:60px }
+.ot-pdf .textLayer ::selection { background:rgb(0 110 255 / .26); color:transparent }
+.ot-pdf .textLayer br::selection { background:transparent }
+.ot-pdf .textLayer .endOfContent { display:block; position:absolute; inset:100% 0 0; z-index:0; cursor:default; user-select:none; -webkit-user-select:none }
+.ot-pdf .textLayer.selecting .endOfContent { top:0 }
+.ot-pdf .annotationLayer { position:absolute; top:0; left:0; pointer-events:none; transform-origin:0 0; color-scheme:only light }
+.ot-pdf .annotationLayer section { position:absolute; text-align:initial; pointer-events:auto; box-sizing:border-box; transform-origin:0 0; user-select:none; -webkit-user-select:none }
+.ot-pdf .annotationLayer :is(.linkAnnotation, .buttonWidgetAnnotation.pushButton) > a { position:absolute; top:0; left:0; width:100%; height:100%; font-size:1em }
+.ot-pdf .annotationLayer .linkAnnotation > a:hover { background:rgb(0 110 255 / .12) }
+ 
+.ot-pdf .annotationLayer section.linkAnnotation { border:0 !important }
+.ot-pdf .annotationLayer :is(.popupAnnotation, .popup, .annotationContent) { display:none }
+.ot-pdf .textLayer.selecting ~ .annotationLayer section { pointer-events:none }
+ 
+.ot-pdf-main[data-dark] .pdfViewer .page { background-color:#1b1b1d; box-shadow:0 0 0 1px rgba(255, 255, 255, .06) }
+.ot-pdf-main[data-dark] .pdfViewer .canvasWrapper canvas { filter:invert(.9) hue-rotate(180deg) }
+
+ 
+@media (pointer: coarse) {
+  .ot :is(.ot-field, .ot-textarea, input, textarea), .ot-pop :is(input, textarea) { font-size:max(16px, calc(1rem * var(--ws-font-scale, 1))) }
+  :is(.ot, .ot-pop, .ot-full) :is(.ot-icon-btn, .ot-nav, .ot-stamp, .stu-icon, .ot-full-close, .ot-seg button, .ot-swatch) { position:relative }
+  :is(.ot, .ot-pop, .ot-full) :is(.ot-icon-btn, .ot-nav, .ot-stamp, .stu-icon, .ot-full-close, .ot-seg button, .ot-swatch)::after { content:""; position:absolute; inset:50% auto auto 50%; width:max(100%, 44px); height:max(100%, 44px); transform:translate(-50%, -50%) }
+  .ot-row { min-height:44px }
+  .ot-box { width:44px; height:44px; left:-13px; top:0 }
+  .ot-prose li.ot-task { min-height:44px; padding-block:10px; margin-block:0 }
+}
+:where(:root[data-ws-touch]) .ot :is(.ot-field, .ot-textarea, input, textarea), :where(:root[data-ws-touch]) .ot-pop :is(input, textarea) { font-size:max(16px, calc(1rem * var(--ws-font-scale, 1))) }
+:where(:root[data-ws-touch]) :is(.ot, .ot-pop, .ot-full) :is(.ot-icon-btn, .ot-nav, .ot-stamp, .stu-icon, .ot-full-close, .ot-seg button, .ot-swatch) { position:relative }
+:where(:root[data-ws-touch]) :is(.ot, .ot-pop, .ot-full) :is(.ot-icon-btn, .ot-nav, .ot-stamp, .stu-icon, .ot-full-close, .ot-seg button, .ot-swatch)::after { content:""; position:absolute; inset:50% auto auto 50%; width:max(100%, 44px); height:max(100%, 44px); transform:translate(-50%, -50%) }
+:where(:root[data-ws-touch]) .ot-row { min-height:44px }
+:where(:root[data-ws-touch]) .ot-box { width:44px; height:44px; left:-13px; top:0 }
+:where(:root[data-ws-touch]) .ot-prose li.ot-task { min-height:44px; padding-block:10px; margin-block:0 }
+
+ 
+.ot { container-type:inline-size; container-name:ot-media }
+.ot .tf-bar { flex-wrap:nowrap }
+.tw-public .ot .tf-bar { flex-wrap:wrap; row-gap:4px }
+.ot .tf-title { min-width:0 }
+.ot .tf-aside { flex-wrap:nowrap; min-width:0 }
+.tw-public .ot .tf-aside { flex-wrap:wrap }
+.ot .ot-empty { justify-content:safe center; padding:16px }
+.ot-empty > .stu-drop { width:100%; max-width:480px; padding:0; overflow:visible; flex:none }
+.ot-empty .stu-drop-card { min-width:0; width:100%; padding:22px 14px; gap:12px }
+.ot-empty .stu-drop-card > .ot-linkform { width:100% }
+.ot-empty .stu-drop-card > p { margin:0 }
+.ot-loading-line { display:block; width:88px; height:3px; border-radius:2px; background:var(--ws-hair); animation:ot-pulse 1.4s ease-in-out infinite }
+.tw .ot .ot-field, .tw .ot-pop .ot-field { background:transparent; box-shadow:none; border:0; border-radius:0; border-bottom:1px solid var(--ws-hair); padding-inline:2px }
+.tw .ot .ot-field[aria-invalid=true], .tw .ot-pop .ot-field[aria-invalid=true] { border-bottom-color:var(--ws-danger) }
+.ot-field, .ot-primary, .ot-secondary { min-height:40px; height:auto; padding-block:8px }
+.ot-pop .ot-seg { flex-wrap:wrap; gap:4px }
+.ot-pop .ot-seg button { flex:1 0 25%; min-width:42px }
+.ot-pop { min-width:min(228px, calc(100vw - 16px)) }
+.ot-pop.wide { min-width:min(280px, calc(100vw - 16px)) }
+.ot-info, .ot-row-value, .ot-hint { overflow-wrap:anywhere }
+.ot-row-value { flex-shrink:1; max-width:45%; text-align:right }
+.ot-muted { color:var(--ws-muted) }
+.ot-reader-foot { flex:none; display:flex; align-items:center; justify-content:center; gap:8px; padding:5px 10px; border-top:1px solid var(--ws-hair); background:var(--ws-card) }
+.ot-page-position { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; min-height:36px; min-width:88px; padding:3px 8px; border:0; border-radius:9px; background:none; color:var(--ws-text); font:inherit; font-size:calc(.75rem * var(--ws-font-scale, 1)); font-variant-numeric:tabular-nums; cursor:pointer }
+.ot-page-position:hover { background:var(--ws-hover) }
+.ot-page-track { width:64px; height:2px; background:var(--ws-hair); border-radius:2px; overflow:hidden }
+.ot-page-track i { display:block; height:100%; background:var(--ws-primary) }
+.ot-pdf-chip { display:none }  
+.ot-find { flex-wrap:nowrap; min-width:0 }
+.ot-find-in { min-width:0 }
+.tw-public .ot-find { flex-wrap:wrap; width:100% }
+.tw-public .ot-find-in { min-width:64px }
+.ot-find-count { max-width:100%; overflow:hidden; text-overflow:ellipsis }
+.ot-image-surface { flex:1; min-height:0; min-width:0; display:flex; flex-direction:column }
+.ot-view-controls { flex:none; display:flex; align-items:center; justify-content:center; gap:8px; min-height:44px; padding:4px 8px; border-top:1px solid var(--ws-hair); background:var(--ws-card) }
+.ot-view-controls output { min-width:48px; text-align:center; color:var(--ws-muted); font-size:calc(.75rem * var(--ws-font-scale, 1)); font-variant-numeric:tabular-nums }
+.ot-full { background:var(--ws-card); color:var(--ws-text) }
+.ot-full::backdrop { background:color-mix(in srgb, var(--ws-text) 55%, transparent) }
+.ot-full-bar, .ot-full-foot p, .ot-full .ot-nav { color:var(--ws-text) }
+.ot-full-close { color:var(--ws-text); background:var(--ws-hover) }
+.ot-full-close:hover, .ot-full .ot-nav:hover { background:var(--ws-hover) }
+.ot-full .ot-img-stage { opacity:1 }  
+.ot-img-frame { will-change:auto }
+.ot-img-stage[data-zoomed] .ot-img-frame { will-change:transform }
+.ot-img-foot { gap:6px }
+.ot-yt-main { overflow:auto; overscroll-behavior:contain }
+.ot-yt-stage { flex:none; min-height:200px; max-height:none }
+.ot-yt-stage[data-tall] { aspect-ratio:9 / 16; max-height:480px }
+ 
+.ot-yt-box, .ot-yt-box.tall { inset:0; width:100%; height:100%; aspect-ratio:auto; transform:none }
+.ot-yt-box { background:var(--ot-stage) }
+.ot-yt-facade { background:var(--ws-card); color:var(--ws-text) }
+.ot-yt-play { top:42%; background:var(--ws-primary-soft); color:var(--ws-on-primary-soft) }
+.ot-yt-facade:hover .ot-yt-play { background:var(--ws-hover); transform:none }
+.ot-yt-name { position:absolute; top:64%; left:20px; right:20px; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; font-size:calc(.8125rem * var(--ws-font-scale, 1)); line-height:1.4 }
+.ot-yt-resume { background:var(--ws-card-raised); color:var(--ws-text); border:1px solid var(--ws-hair) }
+.ot-yt-connection { flex:none; display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px 12px; padding:8px 12px; color:var(--ws-muted); font-size:calc(.6875rem * var(--ws-font-scale, 1)); border-top:1px solid var(--ws-hair) }
+.ot-yt-connection a { display:inline-flex; gap:5px; align-items:center; color:var(--ws-muted); text-decoration:none; min-height:28px }
+.ot-yt-connection svg { width:13px; height:13px }
+.ot-playlist-note { flex:none; margin:0; padding:8px 12px; color:var(--ws-muted); font-size:calc(.75rem * var(--ws-font-scale, 1)); line-height:1.45 }
+.ot-yt-below { flex:none; min-height:0; overflow:visible }
+.ot-yt-compose { flex-wrap:wrap; gap:8px }
+.ot-yt-compose .ot-note-in { flex:1 1 120px }
+.ot-yt-compose .ot-primary { min-height:36px }
+.ot-stamp:disabled { background:var(--ws-hover); color:var(--ws-muted); cursor:default }
+.ot-note { padding:20px max(16px, calc((100% - 64ch) / 2)) 52px; line-height:1.7 }
+.ot-note.ot-textarea { line-height:1.7 }
+.ot-text[data-mode=note] .ot-text-scroll { scroll-padding-block:20px }
+.ot-text .ot-prose pre { white-space:pre; overflow-x:auto; max-width:100% }
+.ot-text .ot-heading { overflow:auto }
+.ot-count { max-width:calc(100% - 20px); border-radius:9px; white-space:normal; text-align:right }
+@container ot-media (max-width: 300px) {
+  .ot-empty .ot-linkform { flex-wrap:wrap }
+  .ot-empty .ot-linkform .ot-field { flex-basis:100% }
+  .ot-empty .ot-linkform .ot-primary { width:100% }
+  .ot-img-foot { flex-wrap:wrap; padding:6px 8px }
+  .ot-img-foot .ot-cap { flex-basis:100%; padding-inline:6px }
+  .ot-img-foot .ot-pager { margin-inline:auto }
+  .ot-bar .ot-seg button { padding-inline:7px }
+  .ot-find-count { max-width:40%; overflow:hidden; text-overflow:ellipsis }
+  .tw-public .ot-find-count { flex-basis:100%; padding-left:26px; max-width:100% }
+}
+@container ot-media (max-width: 199px) { .ot-yt-stage { display:none } }
+@keyframes ot-in { from { opacity:0; transform:translateY(3px) } to { opacity:1; transform:none } }
+@keyframes ot-fade { from { opacity:0 } to { opacity:1 } }
+@keyframes ot-pulse { 50% { opacity:.45 } }
+@keyframes ot-indeterminate { from { transform:translateX(-100%) scaleX(.3) } to { transform:translateX(340%) scaleX(.3) } }
+@media (prefers-reduced-motion: reduce) { .ot-pop, .ot-toast, .ot-img-skel, .ot-pdf-skel i, .ot-pdf-bar i, .ot-loading-line { animation:none } .ot-img-frame img { transition:none } .ot-switch, .ot-switch::after { transition:none } }
+
+ 
+.ot-drop-page { display: contents; }
+.tw.tw-mobile:not(.tw-public) .ot-drop-page[data-bar-scroll="full"] {
+  display: flex; flex: 1; min-height: 0; flex-direction: column;
+  overflow-y: auto; overscroll-behavior: contain; justify-content: safe center;
+}
+.tw.tw-mobile:not(.tw-public) .ot-drop-page[data-bar-scroll="full"] > .stu-drop {
+  flex: none; overflow: visible;
+}
+.tw.tw-mobile:not(.tw-public) .ot-empty[data-bar-scroll="full"] {
+  --tw-scroll-start: 20px; --tw-scroll-end: 24px;
+  justify-content: safe center;
+}
+
+ 
+.tw.tw-mobile:not(.tw-public) :is(.ic, .ac, .vc, .dc, .pp, .ds, .co, .sld, .pt, .ra-root, .ve, .ae) > .stu-work[data-bar-scroll="full"] {
+  grid-template-columns: minmax(0, 1fr); grid-template-rows: none;
+  grid-auto-rows: max-content; overflow-y: auto; overscroll-behavior: contain;
+}
+.tw.tw-mobile:not(.tw-public) :is(.ic, .ac, .vc, .dc, .pp, .ds, .co, .sld, .pt, .ra-root, .ve, .ae) > .stu-work[data-bar-scroll="full"] > .stu-inspector {
+  order: 0; border: 0; border-top: 1px solid var(--ws-hair);
+}
+.tw.tw-mobile:not(.tw-public) :is(.ic, .ac, .vc, .dc, .pp, .ds, .co, .sld, .pt, .ra-root, .ve, .ae) > .stu-work[data-bar-scroll="full"] > .stu-inspector > .stu-scroll {
+  flex: none; overflow: visible;
+}
+
+ 
+.tw.tw-mobile:not(.tw-public) .ot-text-scroll[data-bar-scroll="full"] > .ot-heading {
+  flex: 1 0 auto; overflow: visible;
+}
+
+ 
+.tw.tw-mobile:not(.tw-public) .widget-host[data-bar-active] .ot-pdf-scroll[data-bar-scroll="full"] {
+  position: absolute;
+}
+ 
+.tw.tw-mobile:not(.tw-public) .ot[data-full-scroll] .ot-toast { bottom: 14px; }
+.tw.tw-mobile:not(.tw-public) .ot-pdf[data-full-scroll] .ot-toc.sheet { bottom: 0; }
+
+.tw.tw-mobile:not(.tw-public) :is(.pp, .ds, .co, .sld) > .stu-work[data-bar-scroll="full"] > .stu-stage {
+  min-height: 240px; max-height: none; padding: 14px; overflow: visible;
+}
+
+ 
+.ot .tf-bar.tf-mobile-bar { flex-wrap: nowrap; gap: 2px; min-height: 45px; padding: 0 4px; }
+.ot .tf-bar.tf-mobile-bar > .tf-title { flex: 1 1 0; min-width: 0; }
+.ot .tf-bar.tf-mobile-bar > .tf-aside { flex-wrap: nowrap; margin: 0; }
+.ot .tf-bar.tf-mobile-bar :is(.tf-tool, .tf-menu, .stu-icon, .tf-more) { width: 44px; height: 44px; }
+.ot .tf-bar.tf-mobile-bar .ot-more-icon { transform: rotate(90deg); }
+.ot .tf-bar.tf-mobile-bar .ot-seg button { min-height: 44px; }
+.ot .tf-bar.tf-mobile-bar .ot-find { flex-wrap: nowrap; gap: 4px; }
+.ot .tf-bar.tf-mobile-bar .ot-find-in { min-width: 0; }
+.ot .tf-bar.tf-mobile-bar .ot-find-count { flex-basis: auto; max-width: 40%; padding-left: 0; }
+.ot .tf-bar.tf-mobile-bar .ot-find .save-status { display: none; }
+.tw.tw-mobile:not(.tw-public) .ot-pop .ot-row { min-height: 44px; }

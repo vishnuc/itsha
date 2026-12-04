@@ -1,0 +1,15 @@
+ 
+
+ 
+:is(button, a, label, [role^="menuitem"]):has(> .menu-ic) { display: flex; align-items: center; gap: 10px; text-align: start; }
+
+ 
+.menu-ic.menu-ic { width: 16px; height: 16px; flex: none; }
+.menu-ic { color: var(--ws-muted); }
+.danger > .menu-ic { color: inherit; }
+
+ 
+:is(.wr-acts, .wc-actions, .ib-actions) .menu-ic { color: inherit; }
+
+ 
+:is(.assets-panel, .assets-head) .menu-ic { stroke-width: 1.7; }

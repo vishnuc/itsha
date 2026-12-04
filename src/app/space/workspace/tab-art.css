@@ -1,0 +1,24 @@
+ 
+svg.app-art.tw-tab-art[data-art-mode="glyph"] {
+  display: block;
+  flex-shrink: 0;
+  align-self: center;
+  fill: none;
+  stroke: none;
+  opacity: 1;
+  width: 18px;
+  height: 18px;
+}
+
+ 
+.tw-tab > svg.app-art.tw-tab-art,
+.tw-dragchip > svg.app-art.tw-tab-art,
+.public-panel-title > svg.app-art.tw-tab-art,
+.mt .mt-layout-icon[data-layout-panels="1"] > svg.app-art.tw-tab-art,
+.mlp-open > svg.app-art.tw-tab-art {
+  width: 18px;
+  height: 18px;
+}
+
+ 
+.tw-tab > svg.app-art.tw-tab-art { margin-block: -2px; }

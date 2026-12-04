@@ -1,0 +1,20 @@
+ 
+.md-rows{display:flex;flex-direction:column;gap:10px;padding:10px;min-width:0}
+.md-row{border:1px solid var(--ws-hair);border-radius:10px;min-width:0;background:var(--ws-card)}
+.md-row-head{display:flex;align-items:center;gap:2px;padding:4px;min-width:0}
+.md-row-toggle{display:flex;align-items:center;gap:5px;flex:1;min-width:0;min-height:36px;padding:6px;border:0;background:none;color:var(--ws-text);font:inherit;text-align:left;cursor:pointer}
+.md-row-toggle span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.md-row-toggle svg{width:15px;height:15px;flex:none}
+.md-row-actions{display:flex;flex:none;gap:6px}.md-row-actions .stu-icon{width:32px;min-width:32px}
+.md-row-fields{border-top:1px solid var(--ws-hair);min-width:0}.md-row-fields .mk-field{grid-template-columns:minmax(60px,1fr) minmax(0,1.5fr)}
+.md-undo{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ws-muted);font-size:.75rem}
+.md-rows>.stu-btn{align-self:flex-start}.md-row-fields>.md-rows{padding:8px}
+.md-letter-actions{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px}
+.md-row-toggle:disabled{opacity:.4}
+:where(:root[data-ws-touch]) .md-row-toggle{position:relative}
+:where(:root[data-ws-touch]) .md-row-toggle::after{content:"";position:absolute;inset:50% 0 auto;height:max(100%,44px);transform:translateY(-50%)}
+@media(hover:none){.md-row-toggle{position:relative}.md-row-toggle::after{content:"";position:absolute;inset:50% 0 auto;height:max(100%,44px);transform:translateY(-50%)}}
+@container maker (max-width:300px){.md-row-head{flex-wrap:wrap}.md-row-toggle{flex-basis:100%}.md-row-actions{margin-left:auto}.md-row-fields .mk-field:not(.mk-multiline){display:flex;align-items:stretch;flex-direction:column;gap:0}.md-row-fields .mk-field input{text-align:left}}
+
+:where(:root[data-ws-touch]) .md-row-actions .stu-icon::after{left:-2px;width:calc(100% + 4px)}
+@media(hover:none){.md-row-actions .stu-icon{position:relative}.md-row-actions .stu-icon::after{content:"";position:absolute;top:50%;left:-2px;width:calc(100% + 4px);height:max(100%,44px);transform:translateY(-50%)}}

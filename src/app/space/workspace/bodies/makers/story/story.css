@@ -1,0 +1,5 @@
+.b09-story-order { display:flex; align-items:center; flex-wrap:wrap; gap:8px; padding:10px 12px; }
+.b09-story-chapter { border-top:1px solid var(--ws-hair); padding-top:22px; margin-top:22px; }
+@container maker (max-width:380px) {
+  .b09-story-order { gap:6px; padding:8px; }
+}

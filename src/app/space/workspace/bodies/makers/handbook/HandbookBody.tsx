@@ -1,0 +1,17 @@
+"use client";
+import { DocumentPreview as PaperPreview } from "../docs-kit/Preview.tsx";
+import { useTypeset } from "../docs-kit/use-typeset.ts";
+import { DocumentRows as StudioRows } from "../docs-kit/Rows.tsx";
+import { DateField, MakerChoice, MakerField, MakerFrame, MakerGroup, downloadBlob, printDocument, safeFileName, useMakerDoc, type MakerAction } from "../kit.tsx";
+import { useToast } from "../../others/ui.tsx";
+import { readHandbook, type HandbookDoc, type HandbookSection } from "./model.ts";
+import "./handbook.css";
+import { handbookDocument, markdown } from "./document.ts";
+export default function HandbookBody() {
+    const maker = useMakerDoc(readHandbook), { doc, set } = maker, toast = useToast(), typeset = useTypeset(doc), paper = handbookDocument(typeset);
+    const patch = (next: Partial<HandbookDoc>) => set(prev => ({ ...prev, ...next }));
+    const actions: MakerAction[] = [{ label: "Export Word", icon: "download", disabled: maker.loading, onClick: async () => { const { exportWord } = await import("../docs-kit/word.ts"); await exportWord(handbookDocument(doc)); } },
+        { label: "Print or save PDF", icon: "page", onClick: () => printDocument(handbookDocument(doc)) }, { label: "Export Markdown", icon: "download", onClick: () => { downloadBlob(new Blob([markdown(doc)], { type: "text/markdown;charset=utf-8" }), safeFileName(doc.title, "md")); toast.show("Markdown exported."); } }];
+    return <MakerFrame name="SOP & handbook" {...maker} toast={toast} actions={actions} preview={<PaperPreview {...paper}/>} editor={<div className="hb-editor"><MakerGroup title="Handbook"><MakerField label="Title" value={doc.title} maxLength={80} onChange={title => patch({ title })}/><MakerField label="Version" value={doc.version} maxLength={40} onChange={version => patch({ version })}/><DateField label="Date" value={doc.date} onChange={date => patch({ date })}/><MakerChoice label="Paper" value={doc.page} options={[{ value: "a4", label: "A4" }, { value: "letter", label: "US Letter" }]} onChange={page => patch({ page })}/></MakerGroup>
+    <MakerGroup title="Sections"><StudioRows<HandbookSection> label="Section" max={50} items={doc.sections} itemKey={s => s.id} create={() => ({ id: crypto.randomUUID(), title: "", kind: "text", entries: [], owner: "", updated: "" })} onChange={sections => patch({ sections })} renderItem={(section, _i, change) => <><MakerField label="Title" value={section.title} maxLength={160} onChange={title => change({ ...section, title })}/><MakerChoice label="Kind" value={section.kind} options={[{ value: "procedure", label: "Procedure" }, { value: "policy", label: "Policy" }, { value: "text", label: "Text" }, { value: "checklist", label: "Checklist" }]} onChange={kind => change({ ...section, kind })}/><StudioRows<string> label={section.kind === "procedure" ? "Step" : section.kind === "checklist" ? "Check" : "Paragraph"} items={section.entries} max={100} itemKey={(_entry, index) => `${section.id}-entry-${index}`} create={() => ""} onChange={entries => change({ ...section, entries })} renderItem={(entry, _index, update) => <MakerField label="Text" multiline value={entry} maxLength={2000} onChange={update}/>}/><MakerField label="Owner" value={section.owner} maxLength={100} onChange={owner => change({ ...section, owner })}/><DateField label="Updated" value={section.updated} onChange={updated => change({ ...section, updated })}/></>}/><p className="mk-note">Sections flow across pages. Each entry keeps its own paragraph breaks.</p></MakerGroup></div>}/>;
+}

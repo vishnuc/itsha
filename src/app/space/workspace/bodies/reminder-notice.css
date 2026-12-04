@@ -1,0 +1,9 @@
+.reminder-notice-area{flex:none;min-width:0;padding:0 11px 8px}
+.reminder-notice-scope{margin:0;color:var(--ws-muted);font-size:calc(0.625rem * var(--ws-font-scale, 1));line-height:1.5;overflow-wrap:anywhere}
+.reminder-notice{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-top:8px;padding:10px;border:1px solid var(--ws-hair);border-left:3px solid var(--ws-primary);border-radius:8px;background:var(--ws-primary-soft);color:var(--ws-text);font-size:calc(0.6875rem * var(--ws-font-scale, 1));line-height:1.5}
+.reminder-notice>div{min-width:0;flex:1 1 150px}.reminder-notice strong{font-size:calc(0.75rem * var(--ws-font-scale, 1));font-weight:600}
+.reminder-notice ul{margin:5px 0 0;padding-left:16px}.reminder-notice li{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.reminder-notice-more{display:block;margin-top:3px;color:var(--ws-muted)}
+.reminder-notice button{flex:none;min-height:32px;padding:5px 9px;border:1px solid var(--ws-hair);border-radius:6px;background:var(--ws-card);color:var(--ws-text);font:inherit;cursor:pointer}
+.reminder-notice button:hover{background:var(--ws-hover)}
+@media(pointer:coarse){.reminder-notice button{min-height:44px}.reminder-notice-scope{font-size:calc(0.6875rem * var(--ws-font-scale, 1))}}

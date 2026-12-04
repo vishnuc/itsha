@@ -1,0 +1,4 @@
+ 
+.ic { container-name:image-converter; background:var(--ws-card); color:var(--ws-text); font-family:var(--ot-sans); font-size:calc(.8125rem * var(--ws-font-scale, 1)); }
+.ic .ic-file { display:none; }
+.ic-group-label { padding:12px 12px 6px; color:var(--ws-muted); font-size:.85em; font-weight:600; letter-spacing:.04em; text-transform:uppercase; }

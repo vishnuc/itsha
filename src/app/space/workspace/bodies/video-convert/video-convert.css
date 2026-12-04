@@ -1,0 +1,5 @@
+ 
+.vc { container-name:video-convert; font:calc(.8125rem * var(--ws-font-scale, 1)) var(--ot-sans); background:var(--ws-card); color:var(--ws-text); }
+.vc-file { display:none; }
+.vc-sound-formats { margin-top:8px; }
+.vc-spec { padding:12px; color:var(--ws-muted); font-size:.86em; line-height:1.5; }

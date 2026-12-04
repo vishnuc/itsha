@@ -1,0 +1,10 @@
+ 
+@property --ws-new { syntax: "<number>"; inherits: false; initial-value: 0; }
+ 
+[data-just-added] {
+  background-image: linear-gradient(color-mix(in srgb, var(--ws-primary) calc(var(--ws-new) * 16%), transparent),
+    color-mix(in srgb, var(--ws-primary) calc(var(--ws-new) * 16%), transparent)) !important;
+  animation: ws-just-added 1.4s ease-out both;
+}
+@keyframes ws-just-added { 0%, 35% { --ws-new: 1; } 100% { --ws-new: 0; } }
+@media (prefers-reduced-motion: reduce) { [data-just-added] { animation: none; --ws-new: .7; } }

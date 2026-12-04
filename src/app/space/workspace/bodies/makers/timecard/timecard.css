@@ -1,0 +1,9 @@
+.tc-pair { padding:4px 0; }
+.tc-pair+.tc-pair { border-top:1px solid var(--ws-hair); }
+.tc-pair .mk-field label { display:contents; }
+.tc-pair .stu-icon { display:grid; margin:4px 12px 8px auto; }
+.tc-history-row { display:flex; align-items:center; padding-right:8px; }
+.tc-history-row>.ot-row { flex:1; min-width:0; }
+.tc-history-row>.stu-icon { flex:none; }
+.tc-pair .business-review { margin:8px; }
+@container maker (max-width:320px) { .business-editor .tc-pair .mk-field label { display:contents; } }

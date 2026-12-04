@@ -1,0 +1,20 @@
+import type { ToolOptions } from "../../tools.ts";
+import type { TrackerLook } from "../../tracker-format.ts";
+import type { Entry, Summary } from "../tracker-views.tsx";
+export type HeroProps = {
+    sum: Summary;
+    opts: ToolOptions;
+    look: TrackerLook;
+    tags: string[];
+    today: string;
+    now: number;
+    busy: boolean;
+    step: number;
+    latestToday: Entry | null;
+    tally: number;
+    onLog?: (value: number) => void | Promise<boolean>;
+    onTap?: (delta: number) => void;
+    onToggle?: (tag: string | null, daysAgo: number, on: boolean) => void | Promise<boolean>;
+    site?: string | null;
+    onSite?: (tag: string) => void;
+};
