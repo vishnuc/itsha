@@ -165,13 +165,90 @@ You can host `dist/` on any static hosting provider (Amazon S3 + CloudFront, Git
 
 ---
 
+## Security & protecting your instance
+
+### How your data is protected
+
+- **The server stores nothing.** It only serves the app's static files. There is no database, no accounts and no user data on the server.
+- **Each browser has its own workspace.** Data is a local SQLite database in that browser's storage (IndexedDB). Ten people opening the same URL get ten separate, empty workspaces; nobody can see anyone else's data.
+- **No tracking or analytics.** The app makes no calls to Itsha or any other service. External embeds you add yourself (such as YouTube) contact their own providers.
+
+### What you are responsible for
+
+> [!WARNING]
+> - **Shared computers:** anyone who uses the same browser profile can open your workspace. There is no in-app lock. Use your own OS account or browser profile.
+> - **No encryption at rest:** data is protected by your device and browser, not by a password. Use full-disk encryption (FileVault, BitLocker, LUKS).
+> - **Backups:** clearing site data, a browser reset or a lost device deletes everything. Use **Menu → Export backup** regularly and keep the `.sqlite` file somewhere safe.
+> - **HTTPS:** always serve over HTTPS (or `localhost`). Browser storage locking requires a secure context.
+
+### Put a login in front of your instance (optional)
+
+Anyone with your URL can load the app (they only get their own empty workspace). To allow only certain people to open it at all, add a login at the edge. No code changes are needed.
+
+**Cloudflare Access (recommended, free for up to 50 users)**
+
+1. Deploy to Cloudflare (above) or put your domain behind Cloudflare.
+2. In the Cloudflare dashboard open **Zero Trust → Access → Applications → Add an application → Self-hosted**.
+3. Enter your app's domain (for example `workspace.example.com`).
+4. Add a policy: **Action: Allow**, **Include: Emails** → the email addresses allowed in (or "Emails ending in" `@yourcompany.com`).
+5. Save. Visitors now sign in with a one-time email code (or Google/GitHub if you add them) before the app loads.
+
+**Caddy (Docker on EC2 or any VPS)**
+
+```bash
+caddy hash-password --plaintext 'choose-a-strong-password'
+```
+
+```caddyfile
+workspace.example.com {
+  basic_auth {
+    alice <paste-the-hash-from-above>
+  }
+  reverse_proxy 127.0.0.1:8080
+}
+```
+
+Run the container with `-p 127.0.0.1:8080:80` so it is only reachable through Caddy. Caddy gets the HTTPS certificate automatically.
+
+**nginx**
+
+```bash
+sudo apt install apache2-utils
+sudo htpasswd -c /etc/nginx/.htpasswd alice
+```
+
+```nginx
+server {
+  listen 443 ssl;
+  server_name workspace.example.com;
+  # ssl_certificate / ssl_certificate_key from certbot
+
+  auth_basic "Itsha";
+  auth_basic_user_file /etc/nginx/.htpasswd;
+
+  location / {
+    proxy_pass http://127.0.0.1:8080;
+  }
+}
+```
+
+**Vercel / Netlify:** use their built-in password protection (Vercel: *Settings → Deployment Protection*; Netlify: *Site configuration → Access & security → Password protection*). Both are paid features.
+
+Need real accounts, encrypted cloud sync across devices and server-side security? **[Get Itsha Cloud → itsha.com](https://itsha.com)**
+
+### Reporting a vulnerability
+
+Please do not open a public issue. See [SECURITY.md](SECURITY.md).
+
+---
+
 ## FAQ
 
 **Are there accounts or passwords?**
-No. There is no login, username, or password. Each browser stores its own local SQLite database in IndexedDB.
+No. There is no login, username, or password, and the server stores no user data. Each browser keeps its own local SQLite database in IndexedDB. To restrict who can open your instance, see [Security & protecting your instance](#security--protecting-your-instance).
 
 **Where does my data live, and how do I back it up?**
-Everything stays locally in your browser's storage. Clearing site data deletes it. Use **Export local backup** and **Restore local backup** in the menu to save and restore `.sqlite` database files. Local backups are for this self-hosted edition, not the hosted service's import format.
+Everything stays locally in your browser's storage. Clearing site data deletes it. Use **Menu → Export backup** and **Menu → Restore backup** to save and restore `.sqlite` database files. Local backups are for this self-hosted edition, not the hosted service's import format.
 
 **Why aren't sync, AI, or sharing included?**
 Cloud accounts, cross-device sync, AI, friends/sharing, Vault, and mobile apps are part of the hosted service at [itsha.com](https://itsha.com). External embeds (such as YouTube) still contact their own providers when you add them.
